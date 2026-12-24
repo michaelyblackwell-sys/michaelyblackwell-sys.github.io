@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Projects | Michael Blackwell</title>
+<meta name="description" content="Four questions about rent, Medicare, Medicaid and AI, and a comic to flip through.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Projects | Michael Blackwell">
+<meta property="og:description" content="Four questions about rent, Medicare, Medicaid and AI, and a comic to flip through.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/BricolageGrotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main class="board">
+<section class="t t-who"><div><a href="index.html"><img src="assets/logo.svg" alt="Michael Blackwell, home" width="143" height="104"></a><nav aria-label="Links"><a class="go" href="index.html">Home</a></nav></div><h1>Four questions and a comic</h1><p>Play with each one, then open it up.</p></section>
+<section class="t t-rent"><svg class="map" id="map" viewBox="0 0 868 468" aria-hidden="true"></svg>
+<div class="say"><h2>Can a new analyst afford Maryland?</h2><p class="big" id="count" aria-live="polite">10 of 24</p><p id="means">places fit a one-bedroom on their own entry-level pay.</p><a class="go" href="rent-vs-pay.html">See the rent project</a></div>
+<div class="salary"><label for="pay"><b id="paylabel" style="display:block">Or try one salary everywhere</b></label><input type="range" id="pay" min="34000" max="90000" step="500" value="60000"><button id="local" hidden style="position:absolute;right:0;bottom:62px;background:none;border:2px solid;border-radius:24px;height:44px;padding:0 15px">Back to local pay</button></div></section>
+<section class="t t-med"><h2>What is driving Medicare drug spending?</h2><p class="big" id="total" aria-live="polite"></p><p>More use, not higher prices. One coin is $1 billion, and the white ones are GLP-1 drugs, such as Ozempic.</p><div class="coins" id="coins" aria-hidden="true"></div><div class="pills" id="years" role="group" aria-label="Year"></div><a class="go" href="medicare-part-d.html">See the Medicare project</a></section>
+<section class="t t-mcd on-light"><div class="sp"><div><h2>How has Medicaid held up?</h2><p id="hung" aria-live="polite"></p><div class="pills" id="winters" role="group" aria-label="Winter"><button data-v="30">2024</button><button data-v="9">2025</button></div><a class="go" href="medicaid.html">See the Medicaid project</a></div><div class="calls" id="calls" aria-hidden="true"></div></div></section>
+<section class="t t-ai"><div class="sp"><div><h2>How do you roll out an AI copilot?</h2><p><span id="plan" aria-live="polite"></span> A case study at a fictional company.</p><div class="pills" id="waves" role="group" aria-label="Stage"><button data-v="40">Pilot</button><button data-v="380">Everyone</button></div><a class="go" href="ai-rollout.html">See the AI project</a></div><div class="reps" id="reps" aria-hidden="true"></div></div></section>
+<section class="t t-db"><div class="sp"><div><h2>Will the page turn land?</h2><p>Flip through a comic script before anyone draws it.</p><div class="pills"><button id="turnit">Turn the page</button></div><a class="go" href="dummy-book.html">See Dummy Book</a></div><div class="book" id="minibook"></div></div></section>
+</main>
+<script src="assets/data.js"></script><script src="assets/comic/comic.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

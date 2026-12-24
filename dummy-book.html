@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dummy Book | Michael Blackwell</title>
+<meta name="description" content="A tool that turns a Scrivener comic script into a rough comic you can flip through.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Dummy Book | Michael Blackwell">
+<meta property="og:description" content="A tool that turns a Scrivener comic script into a rough comic you can flip through.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/BricolageGrotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="p-db">
+<div class="screen">
+<header class="bar"><a href="index.html"><img src="assets/logo.svg" alt="Michael Blackwell, home" width="63" height="46"></a><a class="go" href="projects.html">All projects</a></header>
+<main class="stage"><div class="txt"><p style="font-weight:600">A tool for comic writers</p><h1>Dummy Book</h1><p class="find">It turns a Scrivener comic script into a rough comic you can flip through, so a writer can feel the page turns before anything is drawn.</p><p>A surprise works best behind a page turn. Add one page too many and it slips onto a right-hand page, where readers see it early. Try it.</p><div class="pills"><button id="addpage" aria-pressed="false">Add a page</button></div><p class="find turnmsg" id="turnmsg" aria-live="polite"></p></div>
+<div class="toy"><div class="book" id="book"></div><div class="flipbar"><button id="prev" aria-label="Previous page">‹</button><p id="where"></p><button id="next" aria-label="Next page">›</button></div></div></main>
+</div>
+<section class="recs"><h2>What it does</h2>
+<div><h3>Puts everyone on the page</h3><p>Each speaker gets a stick figure in a color of their own, so you can see who is talking.</p></div>
+<div><h3>Guards the reveals</h3><p>Mark a reveal, and it warns you when adding or cutting a page moves it off its page turn.</p></div>
+<div><h3>Prints and folds</h3><p>Dialogue is lettered at the size it will print, and the booklet folds into something you can hand to a reader.</p></div>
+</section>
+<section class="src"><p>It runs in a web browser, works offline and has no AI in it. It reads the script and never changes it. The comic is an original sample that comes with the tool, and these are the pages the tool made from it.</p><a class="go" href="https://github.com/michaelyblackwell-sys/dummy-book">Get it on GitHub</a></section>
+<nav class="next" aria-label="Projects"><a href="ai-rollout.html">‹ AI rollout</a><a href="projects.html">All projects</a><a href="rent-vs-pay.html">Rent vs. pay ›</a></nav>
+<script src="assets/comic/comic.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

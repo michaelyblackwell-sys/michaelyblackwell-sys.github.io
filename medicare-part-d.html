@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What is driving Medicare drug spending? | Michael Blackwell</title>
+<meta name="description" content="Medicare Part D drug spending rose 49% from 2020 to 2024. Sort the billions and see why.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="What is driving Medicare drug spending? | Michael Blackwell">
+<meta property="og:description" content="Medicare Part D drug spending rose 49% from 2020 to 2024. Sort the billions and see why.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/BricolageGrotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="p-med">
+<div class="screen">
+<header class="bar"><a href="index.html"><img src="assets/logo-on-navy.svg" alt="Michael Blackwell, home" width="63" height="46"></a><a class="go" href="projects.html">All projects</a></header>
+<main class="stage"><div class="txt"><h1>What is driving Medicare drug spending?</h1><p class="find">More use, not higher prices. Part D spending rose 49% in four years, and drugs that grew mainly on price made up only 4% of the increases.</p>
+<div class="pills" id="sort" role="group" aria-label="Sort the coins"><button data-v="why">Why it grew</button><button data-v="year">Year by year</button><button data-v="deal">Negotiated prices</button></div><p class="note" id="pnote" aria-live="polite"></p></div>
+<div class="toy"><div class="pile" id="pile"></div><div class="years" id="yrbox"><label for="yr"><b id="yrl" style="display:block">2024</b></label><input type="range" id="yr" min="2020" max="2024" step="1" value="2024" aria-label="Year"></div></div></main>
+</div>
+<section class="recs"><h2>What I would do</h2>
+<div><h3>Manage use, not only price</h3><p>Checks on who gets which drug reach most of the growth. Price talks alone would miss it.</p><button data-sort="why">Show me</button></div>
+<div><h3>Budget for <span class="nb">GLP-1s</span> on their own</h3><p>They went from $7.2 billion to $27.9 billion. One more year like 2024 adds about $6.5 billion.</p><button data-sort="year">Show me</button></div>
+<div><h3>Rebuild forecasts for 2027</h3><p>Drugs with negotiated Medicare prices were 36% of 2024 spending, so past growth is a poor guide.</p><button data-sort="deal">Show me</button></div>
+</section>
+<section class="src"><p>Gross spending, before rebates, from the CMS Medicare Part D Spending by Drug file, 2020 to 2024. Each drug is sorted by what explains most of its growth.</p><a class="go" href="https://github.com/michaelyblackwell-sys/medicare-part-d-drug-spending">Data and code on GitHub</a></section>
+<nav class="next" aria-label="Projects"><a href="rent-vs-pay.html">‹ Rent vs. pay</a><a href="projects.html">All projects</a><a href="medicaid.html">Medicaid ›</a></nav>
+<script src="assets/site.js"></script>
+</body>
+</html>
