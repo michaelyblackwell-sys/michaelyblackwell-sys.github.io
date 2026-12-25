@@ -30,21 +30,21 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:
 @keyframes fall{to{transform:translate(14px,240px)}}
 #seats{position:absolute;top:0;left:0;right:0;bottom:0;max-width:1180px;margin:auto;display:flex;justify-content:center;align-items:flex-end;padding:0 6px}
 .seat{position:relative;flex:1 1 0;max-width:164px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;transition:flex-grow .9s,opacity 1.4s,max-width .9s}
-.seat svg{position:relative;overflow:visible;display:block;width:124%;margin:0 -12%;flex:none;max-height:calc(100% - 20px);transition:transform .3s;transform-origin:50% 100%}
-.seat:nth-child(even) svg{transform:translateY(-7%)}
+.seat>svg{position:relative;overflow:visible;display:block;width:124%;margin:0 -12%;flex:none;max-height:calc(100% - 20px);transition:transform .3s;transform-origin:50% 100%}
+.seat:nth-child(even)>svg{transform:translateY(-7%)}
 .seat .shade{position:absolute;bottom:0;width:112%;height:82%;background:#4a0a15;opacity:.42;border-radius:48% 48% 12% 12%/34% 34% 0 0;transform:translate(var(--sx),-9%)}
 .seat:nth-child(4) .shade{display:none}
 .seat b{position:relative;z-index:1;font-weight:500;font-size:14px;font-size:clamp(13px,1.7vw,17px);line-height:1;background:#fff;color:var(--ink);padding:5px 5px 4px;margin-top:-10px;margin-bottom:3px;box-shadow:0 2px 0 #b9c4c9;white-space:nowrap}
-.seat:hover svg,.seat.on svg{transform:translateY(-5%) scale(1.07)}
+.seat:hover>svg,.seat.on>svg{transform:translateY(-5%) scale(1.07)}
 .seat.on b{background:var(--ice);color:#fff}
 .seat:focus-visible{outline-offset:-3px}
-.talking .seat:not(.on) svg{filter:brightness(.72)}
+.talking .seat:not(.on)>svg{filter:brightness(.72)}
 .pupils{transition:transform .5s;transform:translateX(var(--look,0px))}
 .seat.gone{opacity:0;flex-grow:.001;max-width:0;pointer-events:none}
 .pick .seat b{background:var(--wall);color:#fff}
 #wax{position:absolute;left:50%;bottom:0;width:clamp(9px,1.3vw,15px);height:calc(10% + 46% * var(--candle));margin-left:calc(clamp(9px,1.3vw,15px)/-2);background:linear-gradient(90deg,#fff 55%,#cfd9de 55%);border-radius:3px 3px 0 0;transition:height .8s;pointer-events:none;transform:translateX(calc(min(100vw - 12px,1180px)/14))}
 #wax::before{content:'';position:absolute;left:50%;bottom:100%;width:11px;height:21px;margin:0 0 2px -5.5px;background:#fff3c4;border-radius:50% 50% 50% 50%/68% 68% 32% 32%;box-shadow:0 0 0 7px #ffd98a38,0 0 0 20px #ffd98a1c;transform-origin:50% 100%;animation:gut 3.2s ease-in-out infinite}
-.out #wax::before{display:none}.out #seats svg,.out .win{filter:brightness(.6)}
+.out #wax::before{display:none}.out .seat>svg,.out .win{filter:brightness(.6)}
 @keyframes gut{30%{transform:scale(.92,1.06)}55%{transform:scale(1.05,.93) rotate(2deg)}80%{transform:scale(.96,1.03) rotate(-2deg)}}
 
 main{max-width:1180px;margin:auto;padding:22px 18px 34px;padding:22px max(18px,env(safe-area-inset-right)) 34px max(18px,env(safe-area-inset-left));display:grid;gap:28px clamp(28px,5vw,64px);grid-template-columns:minmax(0,1fr)}
@@ -121,14 +121,44 @@ details summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--soft)}
 #clock.soon{background:var(--ink);color:#ffd98a}
 .lens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:560px}.lens button{padding:9px 12px;line-height:1.25;border-color:var(--ink)}.lens b{display:block;font:400 21px/1.2 Gloock,Didot,Georgia,serif}.lens span{font-size:16px}
 
+/* The art styles: a button on the wall, and the picker */
+#look{position:absolute;left:10px;left:max(10px,env(safe-area-inset-left));top:8px;z-index:6;background:#fff;font-size:16px;line-height:1;padding:7px 10px 6px;box-shadow:0 2px 0 #b9c4c9}
+#look::after{content:'';position:absolute;top:-8px;left:-10px;right:-8px;bottom:-10px}
+#look:hover{background:#e3edf2}
+.looks{max-width:420px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.looks button{padding:6px 4px 7px;border-color:var(--line);display:grid;justify-items:center;align-content:end;gap:5px;text-align:center;font-size:16px;line-height:1.15;overflow:hidden}
+.looks svg{display:block;width:64px;overflow:hidden}
+fieldset.looks [aria-pressed=true]{background:#dbe9f0;border-color:var(--ice);color:var(--ink);font-weight:700}
+#looks{margin-bottom:0;border-radius:4px 4px 0 0;max-width:470px;box-shadow:0 0 0 1px var(--line),0 -6px 30px #20141a59}#looks::backdrop{background:none}#looks>div{padding:16px 18px 20px}
+.art-paper .pupils,.art-ink .pupils{transform:translateX(calc(var(--look,0px)*1.6))}
+.art-paper .turned .pupils,.art-ink .turned .pupils{transform:translateX(calc(var(--look,0px)*-1.6))}
+/* In the two later styles everybody's shadow is their own outline, thrown on the wall away from the candle and behind the window */
+.art-paper .win,.art-ink .win{z-index:1;border:0;pointer-events:none;background:none}.art-paper .win::after,.art-ink .win::after{display:none}
+.win svg{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
+.art-paper .seat .shade,.art-ink .seat .shade{display:block;z-index:0;background:none;border-radius:0;opacity:1;width:124%;height:100%;pointer-events:none;transform:translate(calc(var(--sx)*1.2),-6%)}
+.shade svg{overflow:visible;position:absolute;left:0;bottom:19px;width:100%;max-height:calc(100% - 20px)}
+.seat:nth-child(even) .shade svg{transform:translateY(-7%)}
+.art-paper .seat>svg,.art-ink .seat>svg{z-index:2}.art-paper .seat b,.art-ink .seat b{z-index:3}.art-paper #wax,.art-ink #wax{z-index:4}
+.art-paper #room{background:#8a1a29;background:radial-gradient(circle at 54% 62%,#b53b41 0,#b53b41 13%,#a42d38 13.2%,#a42d38 26%,#972430 26.2%,#972430 42%,#8a1a29 42.2%)}
+.art-paper #room::before{top:64%;border-top:6px solid #8f2030;background:repeating-linear-gradient(90deg,#5b0d19 0,#5b0d19 3px,#6f1320 3px,#6f1320 118px);box-shadow:0 -4px 0 #4a081433}
+.art-paper .shade path{fill:#3d0610}.art-paper .seat .shade{opacity:.42}
+.art-paper .win{box-shadow:7px 7px 0 #4a081455}
+.art-paper #wax::before{box-shadow:0 0 0 7px #ffd98a55}
+.art-ink #room{background:#c23f2e}.art-ink #room::before{display:none}
+.art-ink .win i{background:#f4eeda;width:5px;height:5px}
+.art-ink.art-ink .talking .seat:not(.on)>svg{filter:brightness(.8)}
+.art-ink #wax{background:linear-gradient(90deg,#f4eeda 56%,#120e0f 56%);box-shadow:0 0 0 2px #120e0f}
+.art-ink #wax::before{background:#f0c14b;box-shadow:0 0 0 2.5px #120e0f}
+
 </style>
 </head>
 <body>
-<div id="room"><div class="win" id="win"></div><div id="seats"></div><div id="wax"></div><div id="clock" role="timer" hidden></div></div>
+<div id="room"><div class="win" id="win"></div><div id="seats"></div><div id="wax"></div><button type="button" id="look" hidden>Art style</button><div id="clock" role="timer" hidden></div></div>
 <main id="main"><div id="talk" aria-live="polite"><h1>One too many</h1><p>If this doesn’t change in a few seconds, the game can’t run here.</p><p><strong>If you opened it from a file on a phone:</strong> phones only show a preview of a file, so nothing in it works. Ask whoever sent it for the web link, or open the file on a computer.</p><p><strong>If you followed a link inside another app:</strong> open the same link in Safari or Chrome.</p></div><div id="notes"></div></main>
 <footer id="version"></footer>
 <div id="pair" hidden><div></div></div>
 <dialog id="help"><div></div></dialog>
+<dialog id="looks" aria-label="Art style"><div></div></dialog>
 <script>
 // Says so, in plain words, if the game can't start. Written so that very old browsers can read it.
 var STARTED = 0, SAID = 0;
@@ -2879,6 +2909,646 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
     if (gone === YOU) return ENDS.self.map((t) => fill(t, X, { ...more, U: name(X) }));
     return [GUESTS[gone].out, ...nth(ENDS.lost, s).map((t) => fill(t, X, { ...more, U: name(X), X: name(gone) }))];
   }
+  const STYLES = (() => {
+    const K = "#120e0f", CREAM = "#f4eeda", BODY2 = "M-6 264C-2 228 10 208 34 199C54 191 70 187 78 168L122 168C130 187 146 191 166 199C190 208 202 228 206 264Z";
+    const mix = (a, b, t) => {
+      const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), x = p(a), y = p(b);
+      return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join("");
+    };
+    let sd = 1;
+    const rnd = () => {
+      sd = sd * 16807 % 2147483647;
+      return sd / 2147483647;
+    }, seed = (n) => {
+      sd = n * 7919 + 13;
+      for (let i = 0; i < 4; i++) rnd();
+    }, jit = (a) => (rnd() - 0.5) * 2 * a, f = (n) => (Math.round(n * 10) / 10).toString();
+    const sample = (d, step = 4) => {
+      const out = [];
+      let cur = null, p = [0, 0], st2;
+      d.replace(/([MLCZ])([^MLCZ]*)/g, (...m) => {
+        const n = (m[2].match(/-?[\d.]+/g) || []).map(Number);
+        if (m[1] === "M") {
+          cur = { pts: [], closed: false };
+          out.push(cur);
+          p = st2 = [n[0], n[1]];
+          cur.pts.push(p);
+          for (let i = 2; i < n.length; i += 2) seg([n[i], n[i + 1]]);
+        } else if (m[1] === "L") for (let i = 0; i < n.length; i += 2) seg([n[i], n[i + 1]]);
+        else if (m[1] === "C") for (let i = 0; i < n.length; i += 6) {
+          const a = p, b = [n[i], n[i + 1]], c = [n[i + 2], n[i + 3]], e = [n[i + 4], n[i + 5]], L = Math.hypot(b[0] - a[0], b[1] - a[1]) + Math.hypot(c[0] - b[0], c[1] - b[1]) + Math.hypot(e[0] - c[0], e[1] - c[1]), k = Math.max(2, Math.round(L / step));
+          for (let j = 1; j <= k; j++) {
+            const t = j / k, u = 1 - t;
+            cur.pts.push([0, 1].map((q) => u * u * u * a[q] + 3 * u * u * t * b[q] + 3 * u * t * t * c[q] + t * t * t * e[q]));
+          }
+          p = e;
+        }
+        else {
+          if (Math.hypot(p[0] - st2[0], p[1] - st2[1]) > 1) seg(st2);
+          else cur.pts.pop();
+          cur.closed = true;
+        }
+      });
+      function seg(e) {
+        const L = Math.hypot(e[0] - p[0], e[1] - p[1]), k = Math.max(1, Math.round(L / step));
+        for (let j = 1; j <= k; j++) cur.pts.push([p[0] + (e[0] - p[0]) * j / k, p[1] + (e[1] - p[1]) * j / k]);
+        p = e;
+      }
+      return out;
+    };
+    const wave = (lam) => {
+      const a = [...Array(400)].map(() => rnd() * 2 - 1);
+      return (s) => {
+        const x = s / lam + 1, i = Math.floor(x), t = x - i, u = t * t * (3 - 2 * t);
+        return a[i % 400] * (1 - u) + a[(i + 1) % 400] * u;
+      };
+    };
+    const normal = (P, i, closed) => {
+      const n = P.length, a = P[closed ? (i - 1 + n) % n : Math.max(0, i - 1)], b = P[closed ? (i + 1) % n : Math.min(n - 1, i + 1)], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+      return [-(b[1] - a[1]) / L, (b[0] - a[0]) / L];
+    };
+    const shift = (S2, fn) => {
+      let s = 0;
+      const P = S2.pts, n = P.length, tot = P.reduce((q, p, i) => i ? q + Math.hypot(p[0] - P[i - 1][0], p[1] - P[i - 1][1]) : 0, 0);
+      return { closed: S2.closed, pts: P.map((p, i) => {
+        if (i) s += Math.hypot(p[0] - P[i - 1][0], p[1] - P[i - 1][1]);
+        const w = S2.closed ? Math.min(1, (tot - s) / 14) : 1, k = fn(s) * w, v = normal(P, i, S2.closed);
+        return [p[0] + v[0] * k, p[1] + v[1] * k];
+      }) };
+    };
+    const fmt = (n) => {
+      const t = f(n);
+      return t.replace(/^(-?)0\./, "$1.");
+    }, two = (a, b) => fmt(a) + (b < 0 && fmt(b) !== "0" && fmt(b) !== "-0" ? "" : " ") + fmt(b).replace("-0", b > -0.05 ? "0" : "-0");
+    const path = (S2) => {
+      const P = S2.pts.map((p) => [Math.round(p[0] * 10) / 10, Math.round(p[1] * 10) / 10]), n = P.length, mid = (a, b) => [Math.round((a[0] + b[0]) * 5) / 10, Math.round((a[1] + b[1]) * 5) / 10];
+      let c, d;
+      const q = (a, e) => {
+        d += "q" + two(a[0] - c[0], a[1] - c[1]) + " " + two(e[0] - c[0], e[1] - c[1]);
+        c = e;
+      };
+      if (S2.closed) {
+        c = mid(P[n - 1], P[0]);
+        d = "M" + two(c[0], c[1]);
+        for (let i = 0; i < n; i++) q(P[i], mid(P[i], P[(i + 1) % n]));
+        return d + "Z";
+      }
+      c = P[0];
+      d = "M" + two(c[0], c[1]);
+      for (let i = 1; i < n - 1; i++) q(P[i], i === n - 2 ? P[n - 1] : mid(P[i], P[i + 1]));
+      return d;
+    };
+    const el = (d, col) => '<path d="'.concat(d, '" fill="').concat(col, '"/>');
+    const shape = (d, col, amp = 0.5) => sample(d, 5).map((S2) => {
+      const v = wave(20);
+      return el(path(shift(S2, (s) => v(s) * amp)), col);
+    }).join("");
+    const brush = (d, w, col = K, belly = 0.45, ends = 0.12) => sample(d, 4).map((S2) => {
+      const P = S2.pts, n = P.length, v = wave(14), L = [], R2 = [];
+      P.forEach((p, i) => {
+        const t = i / (n - 1), k = w / 2 * (ends + (1 - ends) * Math.pow(t < belly ? t / belly : (1 - t) / (1 - belly), 0.75)) * (1 + 0.12 * v(i * 4)), q = normal(P, i, false);
+        L.push([p[0] + q[0] * k, p[1] + q[1] * k]);
+        R2.push([p[0] - q[0] * k, p[1] - q[1] * k]);
+      });
+      return el(path({ pts: L.concat(R2.reverse()), closed: true }), col);
+    }).join("");
+    const dry = (d, ang, len, n, col = K, w = 1) => {
+      const P = sample(d, 1)[0].pts, v = wave(6), g = wave(2.2), a = ang * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), step = 0.62;
+      let o = "", acc = 0;
+      for (let i = 1; i < P.length; i++) {
+        const e = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]);
+        for (acc += e; acc > step; acc -= step) {
+          const p = P[i], clump = 0.5 + 0.5 * v(i * 1.1), l = len * (0.12 + clump * clump * 0.75 + rnd() * 0.22), k = w * (0.28 + rnd() * 0.34);
+          if (g(i) > 0.55) continue;
+          const cv = jit(0.5);
+          o += "M".concat(f(p[0] - c * 5 - s * k), " ").concat(f(p[1] - s * 5 + c * k), "L").concat(f(p[0] + c * l + s * cv), " ").concat(f(p[1] + s * l - c * cv), "L").concat(f(p[0] - c * 5 + s * k), " ").concat(f(p[1] - s * 5 - c * k), "Z");
+          if (rnd() < 0.04) {
+            const q = l * (1.1 + rnd() * 0.5);
+            o += "M".concat(f(p[0] + c * q), " ").concat(f(p[1] + s * q), "l").concat(f(c * 3 + s * 0.3), " ").concat(f(s * 3 - c * 0.3), "l").concat(f(-c * 3 + s * 0.3), " ").concat(f(-s * 3 - c * 0.3), "Z");
+          }
+        }
+      }
+      return el(o, col);
+    };
+    function eye(x, y, s, o) {
+      const { iris = K, lid = 0, small, wing = 2 } = o, k = small ? 1.12 : 1, w = 11.5 * k, h = 7.6 * k - lid, i = x - s * w, u = x + s * w;
+      const al = "M".concat(i, " ").concat(y + 2, "C").concat(i + s * 5, " ").concat(y - h, " ").concat(x + s * 5, " ").concat(y - h - 1.5, " ").concat(u, " ").concat(y - 1, "C").concat(x + s * 6, " ").concat(y + h * 0.8, " ").concat(x - s * 4, " ").concat(y + h * 0.85, " ").concat(i, " ").concat(y + 2, "Z"), R2 = 5.8 * k;
+      return shape(al, CREAM, 0.2) + '<g class="pupils"><path d="'.concat(path(sample("M".concat(x - R2, " ").concat(y - 0.6, "C").concat(x - R2, " ").concat(y - R2 * 1.5, " ").concat(x + R2, " ").concat(y - R2 * 1.5, " ").concat(x + R2, " ").concat(y - 0.6, "C").concat(x + R2, " ").concat(y + R2 * 1.15, " ").concat(x - R2, " ").concat(y + R2 * 1.15, " ").concat(x - R2, " ").concat(y - 0.6, "Z"), 2)[0]), '" fill="').concat(iris, '"/>').concat(iris === K ? "" : '<circle cx="'.concat(x, '" cy="').concat(y - 0.6, '" r="').concat(f(R2 * 0.55), '" fill="').concat(K, '"/>'), '<circle cx="').concat(f(x - 2 * k), '" cy="').concat(f(y - 2.8 * k), '" r="').concat(f(1.9 * k), '" fill="').concat(CREAM, '"/></g>') + brush("M".concat(i - s * 2, " ").concat(y + 4, "C").concat(i + s * 4, " ").concat(y - h - 1.5, " ").concat(x + s * 5, " ").concat(y - h - 3, " ").concat(u + s * wing, " ").concat(y - 1), small ? 5.6 : 4.8, K, 0.55, 0.32) + (small ? "" : brush("M".concat(x - s * 5, " ").concat(y + h * 0.95, "C").concat(x, " ").concat(y + h * 1.15, " ").concat(x + s * 5, " ").concat(y + h, " ").concat(u - s * 1, " ").concat(y + 1.5), 1.8, K, 0.5, 0.1));
+    }
+    const mir = (d) => {
+      let i = 0;
+      return d.replace(/-?[\d.]+/g, (n) => i++ % 2 ? n : f(200 - n));
+    };
+    const OVAL = "M100 34C130 34 146 56 145 86C145 108 138 126 128 139C120 150 111 156 100 156C89 156 80 150 72 139C62 126 55 108 55 86C54 56 70 34 100 34Z", ROUND = "M100 36C132 36 149 58 148 88C148 108 142 124 131 138C122 149 112 154 100 154C88 154 78 149 69 138C58 124 52 108 52 88C51 58 68 36 100 36Z", LONG = "M100 30C129 30 144 51 143 84C143 104 141 120 135 135C128 150 113 162 100 162C87 162 72 150 65 135C59 120 57 104 57 84C56 51 71 30 100 30Z", SQUARE = "M100 32C131 32 147 54 146 84C146 106 142 122 135 135C127 150 114 158 100 158C86 158 73 150 65 135C58 122 54 106 54 84C53 54 69 32 100 32Z";
+    const POINT = "M76 158C78 169 88 181 100 190L85 220L55 180C63 173 71 167 76 158Z", LAPEL = "M72 166L50 184L60 202L54 208L90 270L97 252Z", WING = "M78 156L100 190L87 208L68 174Z", PAN = "M100 173C84 164 62 166 54 183C62 204 93 203 100 185Z", TIE = "M93 187L107 187L110 198L119 340L81 340L90 198Z", BOW = "M100 187C92 181 82 177 71 178C69 188 69 199 72 209C82 207 92 203 100 199Z", SHIRT = [["shirt", "M74 162L126 162L117 340L83 340Z"]], WINGS = [["col", WING], ["colD", mir(WING)]], LAPELS = [["lap", LAPEL], ["lapD", mir(LAPEL)]];
+    const WEAR = {
+      point: [["skin", "M78 160L122 160L100 194Z"], ["col", POINT], ["colD", mir(POINT)], ["gem", "M93 203C93 193 107 193 107 203C107 213 93 213 93 203Z"]],
+      wide: [["skin", "M78 160L122 160L100 194Z"], ["col", POINT], ["colD", mir(POINT)]],
+      suit: [...SHIRT, ["tie", TIE], ["tieD", "M101 187L107 187L110 198L119 340L101 340Z"], ...WINGS, ...LAPELS],
+      bow: [...SHIRT, ["stud", "M98 226C98 222.6 104 222.6 104 226C104 229.4 98 229.4 98 226Z"], ...WINGS, ...LAPELS, ["tie", BOW], ["tieD", mir(BOW)], ["knot", "M94 185L106 185L107 201L93 201Z"]],
+      pan: [["col", PAN], ["colD", mir(PAN)]],
+      vee: [["skin", "M64 178C72 174 79 168 80 158L120 158C121 168 128 174 136 178L101 238Z"], ["lap", "M64 178C58 181 52 184 46 187L100 256L101 238Z"], ["lapD", "M136 178C142 181 148 184 154 187L102 256L101 238Z"]],
+      roll: [["roll", "M70 158C84 170 116 170 130 158L136 186C120 202 80 202 64 186Z"]],
+      band: [["stripe", "M-6 212C50 206 150 206 206 212L206 220C150 214 50 214 -6 220Z"], ["stripe", "M-6 232C50 226 150 226 206 232L206 240C150 234 50 234 -6 240Z"], ["roll", "M70 160C84 174 116 174 130 160L136 184C120 200 80 200 64 184Z"]]
+    };
+    const G = {
+      agnes: {
+        n: 11,
+        head: OVAL,
+        ear: 1,
+        wear: "point",
+        old: 1,
+        mouth: "smile",
+        glass: "round",
+        tilt: 2,
+        brow: 3,
+        a: ["#ecc7ab", "#b4b8c0", "#5d7690", "#5a6f7d"],
+        e: ["#f0c8a2", CREAM, "#7fa6bd"],
+        gem: "#8e1f2b",
+        back: ["M78 8C78 -14 122 -14 122 8C122 32 78 32 78 8Z"],
+        top: "M53 106C44 62 62 20 100 20C138 20 156 62 147 106C145 84 138 68 122 60C112 55 106 54 100 57C94 54 88 55 78 60C62 68 55 84 53 106Z",
+        edge: "M53 106C44 62 62 21 100 20",
+        sL: ["M59 86C58 62 70 40 92 27", "M72 62C75 48 84 37 97 29", "M88 54C90 45 94 38 100 31", "M85 8C88 -6 106 -7 114 2"],
+        sD: ["M141 84C142 62 130 40 110 27", "M126 58C122 46 116 37 106 30", "M88 16C98 24 110 22 117 11"]
+      },
+      cosima: {
+        n: 12,
+        head: OVAL,
+        wear: "vee",
+        mouth: "lips",
+        tilt: -3,
+        brow: 5,
+        a: ["#b9784f", "#221519", "#0e6470", "#2c1a12"],
+        e: ["#c98a58", K, "#1f8a83"],
+        ring: 1,
+        back: ["M50 66C28 40 44 -13 102 -12C160 -12 174 40 150 70C140 92 62 92 50 66Z"],
+        top: "M53 100C42 52 66 18 102 18C140 20 158 56 147 100C145 78 138 62 124 53C114 47 108 47 106 49C94 65 70 66 61 80C57 86 54 92 53 100Z",
+        edge: "M50 66C28 40 44 -13 100 -12",
+        sL: ["M50 48C42 18 66 -6 100 -5", "M62 46C62 22 82 8 108 8", "M62 72C70 54 88 46 108 40"],
+        sD: ["M150 56C164 28 146 0 118 -5", "M132 42C146 32 142 16 124 9"]
+      },
+      dov: {
+        n: 13,
+        head: LONG,
+        wear: "bow",
+        mouth: "tache",
+        tilt: 3,
+        brow: 5,
+        a: ["#f0d0b6", "#2c2023", "#87672f", "#4a3a2a"],
+        e: ["#f1cfa6", K, "#c08a34"],
+        tie: "#8e1f2b",
+        back: ["M58 58C40 62 34 88 42 108C48 122 58 122 62 112Z", mir("M58 58C40 62 34 88 42 108C48 122 58 122 62 112Z")],
+        top: "M57 80C50 36 74 17 100 17C126 17 150 36 143 80C140 62 134 52 126 45C112 35 88 35 74 45C66 52 60 62 57 80Z",
+        edge: "M56 78C50 38 74 18 98 17",
+        sL: ["M62 60C64 42 80 27 100 24", "M47 76C43 88 45 102 52 112"],
+        sD: ["M138 62C136 44 122 29 106 25", "M153 76C157 88 155 102 148 112"]
+      },
+      edie: {
+        n: 14,
+        head: ROUND,
+        wear: "wide",
+        mouth: "smile",
+        old: 1,
+        tilt: -2,
+        brow: 4,
+        a: ["#dca680", "#d3b166", "#86a9bf", "#4b6b52"],
+        e: ["#e6b080", "#e8bd45", "#8fbcd2"],
+        pale: 1,
+        back: ["M50 66C36 98 38 132 52 148C74 156 126 156 148 148C162 132 164 98 150 66Z"],
+        top: "M50 112C36 60 58 17 102 17C146 17 164 60 150 112C147 98 145 88 142 77L130 86L121 64L106 87L96 65L84 86L74 67L62 92C56 96 52 102 50 112Z",
+        edge: "M54 148C40 134 38 116 46 96C42 54 62 19 98 17",
+        sL: ["M54 92C52 58 72 30 98 23", "M70 74C70 54 84 36 104 27", "M92 72C92 54 100 38 112 29", "M46 104C44 122 48 134 57 144"],
+        sD: ["M146 92C150 60 132 32 110 24", "M132 78C132 56 124 40 114 30", "M154 104C156 122 152 134 143 144"]
+      },
+      fergus: {
+        n: 15,
+        head: SQUARE,
+        ear: 1,
+        wear: "suit",
+        mouth: "flat",
+        tilt: 2,
+        brow: 5,
+        a: ["#f0c9b1", "#a05f42", "#5a5a52", "#5b7a86"],
+        e: ["#f3c8a4", "#c25a2c", "#8b8f7c"],
+        tie: "#2b5a78",
+        tieE: "#3f78a8",
+        back: [],
+        top: "M55 94C44 50 58 15 102 13C148 13 158 52 145 94C145 76 141 66 134 58C116 60 92 54 80 37C75 52 62 60 58 75C56 81 55 87 55 94Z",
+        edge: "M55 90C46 52 58 17 98 13",
+        sL: ["M61 64C60 44 68 30 80 24", "M88 40C98 48 112 52 126 52", "M92 28C104 38 118 41 132 41"],
+        sD: ["M110 20C130 24 143 40 142 68", "M120 30C132 36 138 44 140 54"]
+      },
+      hana: {
+        n: 16,
+        head: ROUND,
+        wear: "pan",
+        mouth: "smile",
+        tilt: -2.5,
+        brow: 0,
+        a: ["#f1d2ae", "#1b1520", "#1b2735", "#2a1c18"],
+        e: ["#f5d6a6", K, "#4b86c4"],
+        blackDress: 1,
+        back: ["M46 66C34 100 38 136 48 153L82 152L82 128L118 128L118 152L152 153C162 136 166 100 154 66Z"],
+        top: "M47 128C32 60 56 17 100 17C144 17 168 60 153 128C149 131 145 129 143 122L143 80C116 85 84 85 57 80L57 122C55 129 51 131 47 128Z",
+        edge: "M47 148C38 124 36 92 46 62C54 34 74 18 98 17",
+        sL: ["M48 110C42 66 62 32 94 24", "M66 74C64 52 76 36 96 31"],
+        sD: ["M152 104C156 68 140 38 112 25"]
+      },
+      nkem: {
+        n: 17,
+        head: OVAL,
+        ear: 1,
+        wear: "suit",
+        mouth: "flat",
+        tilt: -2,
+        glass: "square",
+        brow: 5,
+        a: ["#623d2a", "#17100f", "#39404a", "#20120c"],
+        e: ["#8a5533", K, "#6f94ad"],
+        tie: "#0e6470",
+        tieE: "#1f8a83",
+        back: [],
+        top: "M54 88C46 44 64 21 100 21C136 21 154 44 146 88C143 72 138 62 128 55C112 49 88 49 72 55C62 62 57 72 54 88Z",
+        edge: "M54 86C48 46 66 22 98 21",
+        sL: ["M60 66C62 44 78 30 98 28"],
+        sD: ["M140 66C138 46 124 32 108 28"]
+      },
+      otto: {
+        n: 18,
+        head: ROUND,
+        ear: 1,
+        wear: "band",
+        mouth: "smile",
+        old: 1,
+        tilt: 2.5,
+        brow: 3.4,
+        cheek: 1,
+        a: ["#f3cdb9", "#8b8078", "#b3702f", "#5f7f8c"],
+        e: ["#f5c4a4", "#cfc6b2", "#d9822f"],
+        rollE: K,
+        back: ["M54 70C36 74 32 104 44 122C52 130 58 126 60 116Z", mir("M54 70C36 74 32 104 44 122C52 130 58 126 60 116Z")],
+        top: "",
+        edge: "M52 86C52 58 68 37 98 36",
+        sL: ["M47 82C41 94 43 108 50 119"],
+        sD: ["M153 82C159 94 157 108 150 119"]
+      },
+      tilde: {
+        n: 19,
+        head: LONG,
+        wear: "roll",
+        mouth: "flat",
+        tilt: -2.5,
+        brow: 3.2,
+        a: ["#f5e0cf", "#dccda6", "#1c1d25", "#7f97a3"],
+        e: ["#f8e2c6", "#ecd99a", "#58708f"],
+        pale: 1,
+        blackDress: 1,
+        pin: 1,
+        back: ["M58 48C42 98 42 138 46 168C56 175 70 175 82 170L82 128L118 128L118 170C130 175 144 175 154 168C158 138 158 98 142 48Z"],
+        top: "M100 19C64 17 46 48 48 90C48 108 50 120 53 128C60 106 64 86 74 69C84 56 94 50 100 35C106 50 116 56 126 69C136 86 140 106 147 128C150 120 152 108 152 90C154 48 136 17 100 19Z",
+        edge: "M47 168C42 140 44 116 49 96C46 52 62 21 98 19",
+        sL: ["M55 106C52 70 64 38 94 26", "M66 80C70 58 80 44 95 36", "M50 122C46 138 47 154 51 168"],
+        sD: ["M146 106C148 70 136 38 106 26", "M134 78C130 58 120 44 106 36", "M151 122C154 138 153 154 149 168"]
+      },
+      bram: { n: 4, ear: 1, tilt: 0, e: ["#ecb98c", "#dd6b2f", "#4c7fc6"], head: SQUARE },
+      maud: { n: 6, ear: 1, tilt: 2.5, e: ["#a4613a", CREAM, "#cfa42f"], head: "M100 38C132 38 149 58 148 88C148 108 141 124 130 138C122 148 112 153 100 153C88 153 78 148 70 138C59 124 52 108 52 88C51 58 68 38 100 38Z" },
+      ivo: { n: 9, tilt: -2.5, e: ["#edc79a", K, "#76853a"], head: LONG }
+    };
+    const NEW2 = (g) => !!G[g].wear, SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -16 200 256" aria-hidden="true">';
+    const LENS_ = { round: ["M62 98C62 75.330 96 75.330 96 98C96 120.670 62 120.670 62 98Z", "M104 98C104 75.330 138 75.330 138 98C138 120.670 104 120.670 104 98Z"], square: ["M61 85L96 85L95 109L63 109Z", "M104 85L139 85L137 109L105 109Z"] };
+    const LINE = (d, w, col, op = 1) => '<path d="'.concat(d, '" fill="none" stroke="').concat(col, '" stroke-width="').concat(f(w), '" stroke-linecap="round" stroke-linejoin="round"').concat(op < 1 ? ' opacity="'.concat(op, '"') : "", "/>"), FILL = (d, col, op = 1) => '<path d="'.concat(d, '" fill="').concat(col, '"').concat(op < 1 ? ' opacity="'.concat(op, '"') : "", "/>");
+    const spline = (P) => {
+      let d = "M".concat(f(P[0][0]), " ").concat(f(P[0][1]));
+      for (let i = 0; i < P.length - 1; i++) {
+        const a = P[Math.max(0, i - 1)], b = P[i], c = P[i + 1], e = P[Math.min(P.length - 1, i + 2)];
+        d += "C".concat(f(b[0] + (c[0] - a[0]) / 6), " ").concat(f(b[1] + (c[1] - a[1]) / 6), " ").concat(f(c[0] - (e[0] - b[0]) / 6), " ").concat(f(c[1] - (e[1] - b[1]) / 6), " ").concat(f(c[0]), " ").concat(f(c[1]));
+      }
+      return d;
+    };
+    const lock = (o, i) => spline(o) + spline(i.slice().reverse()).replace("M", "L") + "Z", between = (o, i, t) => spline(o.map((q, k) => [q[0] + (i[k][0] - q[0]) * t, q[1] + (i[k][1] - q[1]) * t]));
+    const P0 = {
+      bram: {
+        a: ["#cf9470", "#6a3420", "#22354f", "#5a6b4a"],
+        brow: 5.2,
+        browY: 80,
+        eyeY: 92,
+        eyeW: 16.5,
+        eo: 0.86,
+        nose: 1.05,
+        mouth: "beard",
+        head: "M100 30C131 30 146 52 145 84C145 104 143 118 138 130C132 146 116 156 100 156C84 156 68 146 62 130C57 118 55 104 55 84C54 52 69 30 100 30Z",
+        top: "M55 92C46 54 58 17 98 14C142 11 156 50 145 92C144 78 141 68 135 61C126 60 112 55 100 47C92 55 76 58 66 62C59 70 57 80 55 92Z",
+        beard: "M54 90C56 100 60 106 66 109C74 112 78 116 82 121C88 115 95 114 100 116C105 114 112 115 118 121C122 116 126 112 134 109C140 106 144 100 146 90C150 126 143 152 124 167C113 175 87 175 76 167C57 152 50 126 54 90Z"
+      },
+      maud: { a: ["#8d5d40", "#e6e9ec", "#211a26", "#2c1a12"], brow: 3.4, browY: 79, eyeY: 93, eyeW: 17, eo: 0.92, nose: 1.2, mouth: "smile", old: 1, head: "M100 34C133 34 148 56 147 86C147 106 142 122 132 135C123 146 112 152 100 152C88 152 77 146 68 135C58 122 53 106 53 86C52 56 67 34 100 34Z" },
+      ivo: {
+        a: ["#d9a780", "#35221d", "#dde3e6", "#4b5f6b"],
+        brow: 4.4,
+        browY: 81.5,
+        eyeY: 93,
+        eyeW: 17.5,
+        eo: 0.8,
+        nose: 1,
+        mouth: "flat",
+        thin: 1,
+        head: "M100 26C128 26 142 48 141 82C141 104 137 124 129 139C121 153 111 160 100 160C89 160 79 153 71 139C63 124 59 104 59 82C58 48 72 26 100 26Z",
+        stubble: "M60 106C64 122 73 129 82 127C86 121 94 119 100 121C106 119 114 121 118 127C127 129 136 122 140 106C139 132 129 160 100 161C71 160 61 132 60 106Z"
+      }
+    };
+    const NECK = "M79 128L121 128L122 170C117 188 83 188 78 170Z";
+    const DARK = { agnes: "#5a4c4a", maud: "#c9cdd2", otto: "#6a5c55", tilde: "#a8926a", edie: "#8a6f3c", fergus: "#7a452e" };
+    function paper(g) {
+      const N = NEW2(g), c = N ? { ...G[g], browY: 80, eyeY: 94, eyeW: 17, eo: G[g].old ? 0.84 : 0.9, nose: g === "nkem" ? 1.15 : 0.98, thin: G[g].mouth === "flat" } : P0[g], [sk, hair, cloth, iris] = c.a, o = [], add = (...x) => o.push(x.join("")), white = g === "maud";
+      sd = 77 + g.length * 13;
+      const dark = mix(sk, "#3a1410", 0.5), deep = mix(sk, "#2a0c12", 0.68), lite = mix(sk, "#ffe9cc", 0.45), hd = mix(hair, "#120a10", c.pale ? 0.3 : 0.5), hdd = mix(hair, "#0c060c", c.pale ? 0.46 : 0.72), hl = mix(hair, "#f0c08a", white ? 0 : c.pale || g === "agnes" ? 0.4 : 0.32);
+      const cut = (n, d, ...x) => add('<clipPath id="~'.concat(n, '"><path d="').concat(d, '"/></clipPath><g clip-path="url(#~').concat(n, ')">'), ...x, "</g>");
+      const HALF = "M122 -30C136 26 137 56 131 74L136 260L220 260L220 -30Z", strands = (L, col, w2, op) => '<g opacity="'.concat(op, '">').concat(L.map((d) => brush(d, w2 * 1.5, col, 0.5, 0.1)).join(""), "</g>");
+      add(SVG);
+      if (g === "ivo") add(FILL("M56 60C44 92 50 120 42 150C38 168 42 184 40 200C54 206 72 200 82 186L118 186C128 200 146 206 160 200C158 184 162 168 158 150C150 120 156 92 144 60C136 22 64 22 56 60Z", hdd));
+      if (N && c.back.length) {
+        const B = c.back.join("");
+        add(FILL(B, hair));
+        cut("b", B, FILL(HALF, hdd, 0.62), strands(c.sL, hl, 5, 0.55), strands(c.sD, hdd, 4, 0.7), g === "agnes" ? "" : FILL("M60 132L140 132L146 190L54 190Z", hdd, 0.7));
+      }
+      const curls = [];
+      if (white) {
+        const ring = (n, a0, a1, rx2, ry, cy, r) => {
+          for (let i = 0; i < n; i++) {
+            const a = (a0 + (a1 - a0) * i / (n - 1)) * Math.PI / 180;
+            curls.push([100 + rx2 * Math.cos(a) + jit(1.6), cy + ry * Math.sin(a) + jit(1.6), r + jit(1.2)]);
+          }
+        };
+        ring(19, 160, 380, 50, 46, 76, 10.5);
+        ring(16, 172, 368, 43, 38, 69, 10);
+        ring(13, 184, 356, 35, 28, 63, 9.4);
+        ring(10, 194, 346, 29, 17, 61, 8.6);
+      }
+      const curl = ([x, yy, q]) => {
+        const k = Math.max(0, Math.min(1, (x - 84) / 62)), t = rnd() * 1.4 - 0.7, arc = (z, a0, a1) => "M".concat(f(x + z * Math.cos(a0 + t)), " ").concat(f(yy + z * Math.sin(a0 + t)), "A").concat(f(z), " ").concat(f(z), " 0 0 1 ").concat(f(x + z * Math.cos(a1 + t)), " ").concat(f(yy + z * Math.sin(a1 + t)));
+        return '<circle cx="'.concat(f(x), '" cy="').concat(f(yy), '" r="').concat(f(q), '" fill="').concat(k > 0.62 ? "#a9b2bd" : "#e6e9ec", '"/>') + LINE(arc(q * 0.74, 0.2, 2.7), q * 0.42, k > 0.62 ? "#8791a0" : "#c3cad2");
+      };
+      if (white) add(FILL("M52 100C44 84 44 60 58 44C74 24 126 24 142 44C156 60 156 84 148 100Z", "#b7bfc9"), curls.slice(0, 19).map(curl).join(""));
+      const right = mix(cloth, "#140a18", 0.38);
+      add(FILL(BODY2, cloth));
+      cut(
+        "d",
+        BODY2,
+        c.wear === "band" ? WEAR.band.filter((w2) => w2[0] === "stripe").map((w2) => FILL(w2[1], "#eed9b0")).join("") : "",
+        FILL("M146 180C178 190 198 206 200 262L122 262C142 236 150 208 146 180Z", c.wear === "band" ? "#140a18" : right, c.wear === "band" ? 0.4 : 1),
+        FILL("M8 224C16 202 34 192 58 186C44 198 32 216 28 262L2 262Z", mix(cloth, "#ffe9cc", g === "ivo" ? 0.5 : 0.16), c.wear === "band" ? 0.5 : 1),
+        ["M40 252C42 228 48 212 58 200", "M160 252C160 230 154 214 144 202"].map((d) => LINE(d, 2.7, mix(cloth, "#140a18", 0.3))).join("")
+      );
+      add(FILL("M-6 255L206 255L206 340L-6 340Z", cloth), FILL("M126 255L206 255L206 340L126 340Z", right));
+      if (white) add(FILL("M66 180C74 176 78 172 80 162L120 162C122 172 126 176 134 180C130 204 116 214 100 214C84 214 70 204 66 180Z", sk));
+      if (g === "ivo") add(FILL("M72 178L80 160L120 160L128 178L101 232Z", sk));
+      if (c.wear === "vee") add(FILL(WEAR.vee[0][1], sk));
+      add(FILL(NECK, sk));
+      cut("n", c.wear === "vee" ? NECK + WEAR.vee[0][1] : NECK, FILL("M70 120L132 120L132 190L116 190C118 176 112 170 100 169C88 168 82 164 78 150Z", dark), c.wear === "vee" ? FILL("M112 170C116 190 112 214 100 240L140 240L140 170Z", dark, 0.8) : "");
+      if (g !== "bram" && (!N || c.wear === "vee")) add(LINE("M96 189C90 186 84 184 77 185", 2.2, dark, 0.8), LINE("M105 189C111 186 117 184 124 185", 2.2, dark, 0.8));
+      if (g === "bram") {
+        const d = "M72 156C84 168 116 168 128 156L133 182C118 197 82 197 67 182Z";
+        add(FILL(d, mix(cloth, "#ffffff", 0.08)));
+        cut("r", d, [...Array(10)].map((_, i) => 68 + i * 7).map((x) => LINE("M".concat(x, " 154C").concat(f(x + (x - 100) * 0.02), " 170 ").concat(f(x + (x - 100) * 0.05), " 182 ").concat(f(x + (x - 100) * 0.08), " 198"), 2.2, mix(cloth, "#0c0612", 0.35), 0.8)).join(""), FILL("M110 150L140 150L140 200L116 200C120 180 118 166 110 150Z", "#0d1424", 0.5), FILL("M66 150L134 150L134 164C112 173 88 173 66 162Z", "#0d1424", 0.55));
+      }
+      if (white) {
+        add(LINE("M66 180C70 206 84 215 100 215C116 215 130 206 134 180", 3, "#0d0911"));
+        for (let i = 0; i <= 14; i++) {
+          const t = i / 14, a = Math.PI * (1 - t), x = 100 + 29 * Math.cos(a), y2 = 172 + 26 * Math.sin(a), r = 3.6 + 1.1 * Math.sin(a);
+          add('<circle cx="'.concat(f(x + 0.8), '" cy="').concat(f(y2 + 1.6), '" r="').concat(f(r), '" fill="#2a0c12" opacity=".45"/><circle cx="').concat(f(x), '" cy="').concat(f(y2), '" r="').concat(f(r), '" fill="').concat(t > 0.62 ? "#c3bfc0" : "#f4efe6", '"/>'));
+        }
+      }
+      if (g === "ivo") {
+        const L = "M78 158C70 164 64 172 62 182L84 212L101 232C92 206 82 184 78 158Z", R2 = "M122 158C130 164 136 172 138 182L118 212L101 232C110 206 118 184 122 158Z";
+        add(FILL("M62 184L84 214L101 236L118 214L138 184L142 194L103 246L58 192Z", mix(cloth, "#3b4652", 0.32)), FILL(L, "#f3f5f5"), FILL(R2, "#b9c3ca"), LINE("M101 234L101 250", 1.6, "#8a96a0"));
+      }
+      if (N) {
+        const W = WEAR[c.wear].filter((w2) => w2[0] !== "stripe" && !(c.wear === "vee" && w2[0] === "skin")), wc = c.wear === "wide" ? ["#d6e4ec", "#9db6c6"] : ["#f3f5f5", "#b9c3ca"], roll = g === "otto" ? "#8f5520" : mix(cloth, "#ffffff", 0.1), col = { skin: dark, shirt: "#e4e9ec", stud: "#7b868f", tie: c.tie, tieD: mix(c.tie || "#000000", "#12060c", 0.4), knot: mix(c.tie || "#000000", "#12060c", 0.22), col: wc[0], colD: wc[1], lap: mix(cloth, "#ffe9cc", 0.12), lapD: mix(cloth, "#140a18", 0.5), gem: c.gem, roll };
+        const under = W.filter((w2) => /^(col|lap)/.test(w2[0])).map((w2) => w2[1]).join("");
+        if (c.wear !== "suit" && c.wear !== "bow") add('<g transform="translate(2 5)">'.concat(FILL(under, "#1a0a14", 0.3), "</g>"));
+        add(W.map((w2) => (w2[0] === "lap" ? '<g transform="translate(3 3)">'.concat(FILL(LAPEL && c.wear !== "vee" ? LAPEL + mir(LAPEL) : "", "#1a0a14", 0.3), "</g>") : "") + (w2[0] === "tie" && c.wear === "bow" ? '<g transform="translate(1 4)">'.concat(FILL(BOW + mir(BOW), "#1a0a14", 0.3), "</g>") : "") + FILL(w2[1], col[w2[0]])).join(""));
+        if (c.wear === "suit" || c.wear === "bow") add(FILL("M77 150L123 150L123 160L100 191L77 160Z", dark), FILL(WING, "#f3f5f5"), FILL(mir(WING), "#b9c3ca"), c.wear === "suit" ? "" : FILL(BOW, c.tie) + FILL(mir(BOW), mix(c.tie, "#12060c", 0.4)) + FILL("M94 185L106 185L107 201L93 201Z", mix(c.tie, "#12060c", 0.22)));
+        if (c.gem) add('<circle cx="98" cy="200" r="2" fill="#e08a8a"/>');
+        if (/roll|band/.test(c.wear)) {
+          const d = W[0][1];
+          cut("r", d, FILL("M110 150L140 150L140 204L116 204C120 180 118 166 110 150Z", "#0a0610", 0.4), FILL("M62 150L138 150L138 167C112 178 88 178 62 165Z", "#0a0610", 0.4));
+        }
+      }
+      if (N ? c.ear : g !== "ivo") for (const s of [-1, 1]) {
+        const x = 100 + s * (N ? 46 : 47.5), d = "M".concat(f(x), " 84C").concat(f(x + s * 9), " 78 ").concat(f(x + s * 12), " 90 ").concat(f(x + s * 8), " 101C").concat(f(x + s * 6), " 109 ").concat(f(x + s), " 112 ").concat(f(x - s * 2), " 106Z");
+        add(FILL(d, s < 0 ? sk : dark), LINE("M".concat(f(x + s * 2), " 90C").concat(f(x + s * 7), " 86 ").concat(f(x + s * 7), " 94 ").concat(f(x + s * 3), " 102"), 1.8, deep, 0.6));
+      }
+      if (c.ring) add(["M52 110L57 110L59 136L50 136Z", mir("M52 110L57 110L59 136L50 136Z")].map((d, i) => FILL(d, i ? "#b9a57a" : "#f0dca6")).join(""));
+      add(FILL(c.head, sk));
+      cut(
+        "h",
+        c.head,
+        FILL("M118 22C126 52 134 66 130 82C128 92 136 98 131 108C124 118 124 132 114 144C110 152 104 160 96 166L170 166L170 22Z", dark, 0.95),
+        FILL("M134 20C142 60 144 96 140 124L130 170L172 170L172 20Z", deep, 0.55),
+        FILL(g === "otto" ? "M64 66C72 48 92 40 106 44C98 56 78 58 68 74Z" : "M70 52C80 43 96 42 104 47C98 60 80 60 72 66Z", lite, 0.55),
+        FILL("M62 98C68 92 80 93 85 99C80 106 70 107 62 98Z", lite, 0.5),
+        FILL("M59 86C66 78 86 79 92 88L88 90C80 84 68 86 62 92Z", dark, 0.75),
+        FILL("M108 88C114 79 134 78 141 86L138 92C132 86 120 84 112 90Z", deep, 0.7),
+        c.cheek ? '<circle cx="68" cy="117" r="10" fill="#e0796a" opacity=".55"/><circle cx="132" cy="117" r="10" fill="#9c3f3a" opacity=".5"/>' : "",
+        c.stubble ? FILL(c.stubble, mix(sk, "#2c1a22", 0.42), 0.62) : "",
+        c.old ? ["M79 116C75 121 73 126 74 132", "M121 116C125 121 127 126 126 132", "M60 102C66 107 74 107 80 104", "M121 104C127 107 134 107 140 102"].concat(g === "edie" ? [] : "M80 66C92 63 108 63 120 66").map((d) => LINE(d, 1.8, deep, 0.5)).join("") : "",
+        N && c.top ? '<g transform="translate(3 7)">'.concat(FILL(c.top, dark, 0.75), "</g>") : ""
+      );
+      add('<g transform="translate('.concat(f(100 - 100 * c.nose), " 0) scale(").concat(c.nose, ' 1)">'), FILL("M101 84C104 98 110 108 114 114C115 120 108 122 100 122L97 119C101 112 102 98 101 84Z", deep, 0.62), FILL("M97 86C95 98 93 108 91 114L99 116C101 106 100 94 97 86Z", lite, 0.42), FILL("M90 116C93 121 97 119 100 120C104 119 108 121 111 116C109 124 104 122 100 123C96 122 92 124 90 116Z", deep, 0.9), "</g>");
+      const y = c.eyeY, w = c.eyeW / 2, eo = c.eo;
+      for (const s of [-1, 1]) {
+        const x = 100 + s * 20.5, i = x - s * w, u = x + s * w, sm = c.mouth === "smile" ? 1.2 : 0, p = (...n) => n.map(f).join(" "), al = "M".concat(p(i, y + 1.4), "C").concat(p(i + s * 4, y - 5 * eo, x + s * 4, y - 6.2 * eo, u, y - 0.6), "C").concat(p(x + s * 5, y + 4.6 * eo - sm, x - s * 3, y + 5.2 * eo - sm, i, y + 1.4), "Z");
+        add(FILL(al, s > 0 ? "#cfc6bf" : "#efe9e0"));
+        cut("e" + (s > 0 ? 1 : 0), al, '<g class="pupils"><circle cx="'.concat(x, '" cy="').concat(f(y - 0.6), '" r="4.6" fill="').concat(iris, '"/><circle cx="').concat(x, '" cy="').concat(f(y - 0.6), '" r="4.6" fill="none" stroke="#1a1012" stroke-width="1"/><circle cx="').concat(x, '" cy="').concat(f(y - 0.6), '" r="2.3" fill="#120a0c"/></g>'));
+        add('<circle cx="'.concat(f(x - 1.6), '" cy="').concat(f(y - 2.3), '" r="1.1" fill="#fff"/>'), LINE("M".concat(p(i, y + 1.4), "C").concat(p(i + s * 4, y - 5 * eo, x + s * 4, y - 6.2 * eo, u + s * (g === "cosima" ? 3.4 : 0.8), y - (g === "cosima" ? 2.6 : 0.8))), g === "cosima" ? 3 : 2.1, mix(mix(hair, "#0c060c", 0.72), "#1a0c10", 0.6)), LINE("M".concat(p(i + s, y - 4), "C").concat(p(i + s * 5, y - 9, x + s * 5, y - 9.6, u, y - 4.4)), 1.5, deep, 0.7), LINE("M".concat(p(i + s * 5, y + 5 - sm), "C").concat(p(x, y + 6 - sm, x + s * 4, y + 4.6 - sm, u, y)), 1, deep, 0.55));
+        const by = c.browY, bw = c.brow;
+        if (bw) add(FILL("M".concat(p(i - s * 1.5, by + 2), "C").concat(p(i + s * 5, by - bw * 0.9, x + s * 5, by - bw * 1.3, u + s * 3.5, by + 1), "C").concat(p(x + s * 5, by - bw * 0.35, x - s * 2, by + bw * 0.3, i - s, by + 2 + bw * 0.55), "Z"), DARK[g] || mix(hair, "#0c060c", 0.72)));
+      }
+      const lip = c.mouth === "lips" ? "#a01f34" : mix(sk, "#9c2f33", white ? 0.42 : 0.4), lipD = mix(lip, "#2a0c12", 0.42);
+      if (/smile|flat|lips/.test(c.mouth)) {
+        const m = c.mouth === "smile" ? 1 : 0, L = 85 - m * 3, R2 = 115 + m * 3, my = 131, cy = my - m * 4, t = c.mouth === "lips" ? 1.35 : c.thin ? 0.75 : 1;
+        add(FILL("M".concat(L, " ").concat(cy, "C92 ").concat(f(my - 4.5 * t), " 97 ").concat(f(my - 5 * t), " 100 ").concat(f(my - 3 * t), "C103 ").concat(f(my - 5 * t), " 108 ").concat(f(my - 4.5 * t), " ").concat(R2, " ").concat(cy, "C108 ").concat(my + 1 + m, " 92 ").concat(my + 1 + m, " ").concat(L, " ").concat(cy, "Z"), lipD, 0.92), FILL("M".concat(L + 1, " ").concat(cy + 0.4, "C92 ").concat(my + 1 + m, " 108 ").concat(my + 1 + m, " ").concat(R2 - 1, " ").concat(cy + 0.4, "C110 ").concat(f(my + 7.5 * t + m), " 90 ").concat(f(my + 7.5 * t + m), " ").concat(L + 1, " ").concat(cy + 0.4, "Z"), lip, 0.95), LINE("M".concat(L - 1, " ").concat(cy - 0.3, "C92 ").concat(my + 1 + m, " 108 ").concat(my + 1 + m, " ").concat(R2 + 1, " ").concat(cy - 0.3), 1.7, mix(lipD, "#1a0608", 0.6)), FILL("M100 ".concat(my + 1 + m, "C106 ").concat(my + 1 + m, " 112 ").concat(my, " ").concat(R2 - 1, " ").concat(cy + 0.4, "C110 ").concat(f(my + 7 * t + m), " 104 ").concat(f(my + 6.6 * t + m), " 100 ").concat(f(my + 6.4 * t + m), "Z"), lipD, 0.55));
+        if (m) add(LINE("M".concat(L - 2, " ").concat(cy - 2.6, "C").concat(L - 3.6, " ").concat(cy, " ").concat(L - 2.4, " ").concat(cy + 2, " ").concat(L - 0.6, " ").concat(cy + 2.4, "M").concat(R2 + 2, " ").concat(cy - 2.6, "C").concat(R2 + 3.6, " ").concat(cy, " ").concat(R2 + 2.4, " ").concat(cy + 2, " ").concat(R2 + 0.6, " ").concat(cy + 2.4), 1.3, deep, 0.75));
+      }
+      if (c.mouth === "tache") {
+        const d = "M100 125C92 118 80 120 70 131C80 138 92 138 100 132C108 138 120 138 130 131C120 120 108 118 100 125Z";
+        add(FILL("M90 138C96 136 104 136 110 138C106 143 94 143 90 138Z", lipD), '<g transform="translate(1 3)">'.concat(FILL(d, deep, 0.5), "</g>"), FILL(d, hair), LINE("M78 129C84 125 91 124 97 128", 2.4, mix(hair, "#f0c08a", 0.28)), FILL("M100 125C108 118 120 120 130 131C120 138 108 138 100 132Z", hdd, 0.6));
+      }
+      if (c.beard) {
+        add(FILL(c.beard, hair));
+        cut("q", c.beard, FILL("M120 96C126 120 120 146 100 176L160 176L160 90Z", hd), FILL("M60 104C64 126 72 146 84 160C68 152 58 130 60 104Z", hl, 0.55), ["M66 112C64 134 72 154 84 168", "M76 116C74 136 80 156 90 171", "M87 118C86 138 91 156 95 172", "M98 118C98 138 98 156 100 173", "M110 118C111 138 107 156 105 172", "M122 114C124 134 118 154 111 170", "M134 110C137 130 130 152 118 167"].map((d, i) => LINE(d, 2.4, i > 3 ? hdd : hd, 0.8)).join(""));
+        add(FILL("M86 129C94 125 106 125 114 129C110 139 90 139 86 129Z", hdd), FILL("M91 131C96 130 104 130 109 131C105 135 95 135 91 131Z", mix(sk, "#7a3028", 0.5)), LINE("M88 130.6C95 128.6 105 128.6 112 130.6", 1.5, mix(lipD, "#1a0608", 0.6)), FILL("M100 119C92 113 80 118 73 131C82 133 93 131 100 127C107 131 118 133 127 131C120 118 108 113 100 119Z", mix(hair, "#f0b27a", 0.08)), FILL("M100 119C108 113 120 118 127 131C118 133 107 131 100 127Z", hd, 0.75));
+      }
+      if (g === "bram") {
+        add(FILL(c.top, hair));
+        cut("t", c.top, FILL("M126 10C134 36 134 56 132 62L150 100L150 10Z", hdd, 0.7), FILL("M62 60C64 40 78 26 98 22C86 34 76 46 72 60Z", hl, 0.6), FILL("M100 47C104 36 114 28 130 28C120 36 114 46 114 56Z", hd, 0.8));
+      }
+      if (N && c.top) {
+        add(FILL(c.top, hair));
+        cut("t", c.top, FILL(HALF, hdd, 0.7), strands(c.sL, hl, g === "hana" || g === "nkem" ? 8 : 6, 0.7), strands(c.sD, c.pale ? hd : hdd, 4.5, 0.8));
+      }
+      if (c.pin) add(LINE("M123 70L146 50", 6, "#5f0f1c"), LINE("M123 68L146 48", 5, "#b3283b"));
+      if (g === "ivo") {
+        const O1 = [[104, 18], [77, 20], [55, 40], [47, 70], [47, 98], [42, 124], [42, 148], [40, 168], [52, 187]], I1 = [[104, 33], [90, 42], [76, 60], [66, 82], [62, 104], [64, 124], [62, 144], [65, 164], [54, 187]], m = (z) => z.map(([x, q], k) => [208 - x - (k > 0 ? 3 : 0) + (k > 5 ? 2 : 0), q + (k > 5 ? 2 : 0)]), O2 = m(O1), I2 = m(I1), L = lock(O1, I1), R2 = lock(O2, I2);
+        cut("k", c.head, FILL("M104 35C89 46 73 72 66 128L50 134L50 16L150 16L150 134L139 122C133 74 119 47 104 35Z", dark, 0.8));
+        add(FILL(L, hair), FILL(R2, hd));
+        cut("l", L, LINE(between(O1, I1, 0.3), 7, hl, 0.75), LINE(between(O1, I1, 0.86), 5, hd, 0.9));
+        cut("m", R2, LINE(between(O2, I2, 0.32), 6, hair), LINE(between(O2, I2, 0.9), 5, hdd));
+      }
+      if (white) {
+        cut("k", c.head, FILL("M54 88C60 72 74 66 100 64C126 66 140 72 146 88L146 30L54 30Z", dark, 0.7));
+        add(curls.slice(19).map(curl).join(""));
+      }
+      if (c.glass) {
+        const r = LENS_[c.glass], sq = c.glass === "square", q = sq ? ["#eef2f4", "#a9b6bf"] : ["#2a1a1f", "#1a0f14"], arms = ["M62 94L54 91", "M138 94L146 91"];
+        add('<g transform="translate(1 3)" opacity=".3">'.concat(r.map((d) => LINE(d, 3.6, "#1a0a14")).join(""), "</g>"), r.map((d, i) => FILL(d, "#ffffff", i ? 0.06 : 0.14) + LINE(d, sq ? 4.2 : 3.6, q[i]) + LINE(arms[i], 3, q[i])).join(""), LINE("M96 95C98 92 102 92 104 95", 3.4, q[0]));
+      }
+      add("</svg>");
+      return o.join("");
+    }
+    const FM = "M124 26C130 50 126 68 118 80C110 84 106 88 106 94C109 104 113 112 115 118C114 125 104 127 95 124C104 130 114 128 120 130C126 136 120 146 106 156L164 160L164 26Z", FI = "M112 26C124 48 124 70 116 82C109 86 105 90 105 96C107 106 111 113 113 119C112 126 103 128 95 125C102 131 112 129 117 132C120 140 114 154 100 166L164 166L164 26Z", FB = "M118 26C126 48 126 68 118 80C110 84 105 88 105 94C107 103 111 110 113 115C113 122 104 124 95 121C102 127 112 125 122 128L110 162L164 162L164 26Z";
+    function ink(g, small) {
+      var _a;
+      const c = G[g], [sk, hair, key] = c.e, N = NEW2(g), o = [], add = (...x) => o.push(x.join("")), black = hair === K, mouth = N ? c.mouth : { bram: "beard", maud: "smile", ivo: "flat" }[g];
+      seed(c.n);
+      const clip = (n, d, x) => '<clipPath id="~'.concat(n, '"><path d="').concat(d, '"/></clipPath><g clip-path="url(#~').concat(n, ')">').concat(x, "</g>"), dr = (...a) => small ? "" : dry(...a), turn = '<g transform="rotate('.concat(c.tilt, ' 100 150)">'), HALF = "M118 -30C130 26 128 50 122 68L128 260L220 260L220 -30Z";
+      const hairIn = (n, d, w = 6) => shape(d, hair, 0.7) + (black ? "" : clip(n, d, shape(HALF, K, 1) + dr("M122 -10C131 28 129 48 122 68", 186, 14, 30)));
+      const strands = (n, d) => clip(n, d, c.sL.map((q, i) => brush(q, (black ? [8, 4, 5, 3][i] : [5.4, 6, 5, 5][i]) * (small ? 1.15 : 1), black ? key : K, 0.5)).join("") + (small ? c.sD.slice(0, 1) : c.sD).map((q, i) => brush(q, black ? 3 : 3.4, black ? key : hair, 0.5)).join(""));
+      add(SVG);
+      if (g === "ivo") add(turn, shape("M54 70C48 110 30 146 32 196C50 210 74 204 84 186L116 186C126 204 150 210 168 196C170 146 152 110 146 70Z", K, 1), "</g>");
+      if (N && c.back.length) {
+        const B = c.back.join("");
+        add(turn, hairIn("b", B), g === "agnes" ? "" : clip("b2", B, black ? "" : shape("M62 130L140 130L146 180L70 180Z", K, 1)), strands("b3", B), g === "agnes" ? brush("M88 26C74 22 78 8 79 6C80 -13 119 -13 121 7", small ? 5 : 3.4, K, 0.5, 0.4) : "", "</g>");
+      }
+      const dress = N && c.blackDress;
+      add(shape(BODY2, g === "ivo" ? CREAM : key, 0.8));
+      if (c.wear === "band") add(clip("w", BODY2, WEAR.band.filter((w) => w[0] === "stripe").map((w) => shape(w[1], CREAM, 0.6)).join("")));
+      if (g === "maud" || dress) add(clip("d", BODY2, shape(dress ? "M78 172C52 194 34 206 28 226C24 240 24 254 26 270L212 270L210 232C196 206 160 200 122 172Z" : "M78 172C66 196 52 206 44 224C38 240 38 254 40 270L212 270L210 232C196 206 160 200 122 172Z", K, 1) + dr(dress ? "M58 192C38 208 27 226 26 262" : "M66 196C50 210 42 228 40 262", 190, 17, dress ? 24 : 44) + brush("M150 262C152 240 160 226 176 216", 4, key, 0.4) + (dress ? brush("M58 262C58 246 62 232 70 222", 3.4, key, 0.4) : "")));
+      else if (g === "ivo") add(clip("d", BODY2, shape("M124 184C146 194 174 200 190 220C198 234 202 250 202 270L112 270C130 244 136 214 124 184Z", key, 1) + dr("M130 200C134 222 126 250 114 266", 195, 16, 34, key) + shape("M150 200C160 218 160 244 154 270L212 270L210 236C200 216 178 204 150 200Z", K, 1) + dr("M152 202C162 222 160 246 155 266", 195, 15, 34) + brush("M42 270C38 248 44 228 58 212", 7, K, 0.35) + (small ? "" : brush("M70 268C64 252 64 240 70 228", 3.4, K, 0.4))));
+      else add(clip("d", BODY2, shape("M122 176C142 194 172 200 186 216C196 230 198 246 198 270L104 270C124 250 134 220 122 176Z", K, 1) + dr("M126 190C132 218 124 246 108 266", 200, 20, 46) + brush("M38 270C36 246 42 226 58 210", 9, K, 0.35) + (small ? "" : brush("M66 262C62 250 62 240 66 230", 3.5, K, 0.4) + (N ? "" : brush("M80 266C78 256 78 250 80 242", 3, K, 0.4)))));
+      add(FILL("M-6 257L206 257L206 340L-6 340Z", g === "ivo" ? CREAM : key), FILL(g === "maud" || dress ? "M32 254L206 254L206 340L32 340Z" : g === "ivo" ? "M155 254L206 254L206 340L155 340Z" : "M106 254L198 254L198 340L106 340Z", K), g === "ivo" ? FILL("M114 257L155 257L155 340L114 340Z", key) : "");
+      if (g === "maud") add(shape("M68 190C76 182 78 174 80 164L120 164C122 174 126 184 132 190C126 208 114 217 100 217C86 217 74 208 68 190Z", sk));
+      if (g === "ivo") add(shape("M72 180L80 160L120 160L128 180L101 234Z", sk));
+      if (c.wear === "vee") add(shape(WEAR.vee[0][1], sk));
+      add(shape("M79 130L121 130L122 176C114 190 86 190 78 176Z", sk));
+      if (g === "maud") add(shape("M78 146C90 160 112 160 122 146L132 190C126 208 114 217 104 217C112 200 112 184 102 176C92 170 82 166 78 158Z", K, 0.6), dr("M104 178C112 188 112 202 106 214", 190, 13, 20));
+      if (/roll|band/.test(c.wear)) add(shape("M78 144C88 160 112 160 122 144L123 178L100 180C96 170 86 166 78 162Z", K, 0.5));
+      if (g === "ivo" || c.wear === "vee") add(shape(g === "ivo" ? "M78 150C90 166 112 166 122 146L130 182L101 236C110 212 112 192 102 182C92 176 82 172 78 164Z" : "M78 146C90 162 112 162 122 146L137 178L101 238C110 214 112 192 102 180C92 172 82 168 78 160Z", K, 0.6), dr("M102 184C111 196 110 212 104 228", 190, 11, 18));
+      if (g === "ivo") add(shape("M77 158C68 166 61 175 59 187L84 217L100 236C92 208 82 186 77 158Z", CREAM, 0.5), shape("M123 158C131 166 139 175 141 187L118 217L102 236C110 208 118 186 123 158Z", key, 0.5), brush("M59 187C68 200 84 216 101 238", 4.6, K, 0.6), brush("M141 187C132 200 118 218 101 238", 5, K, 0.6), brush("M77 158C68 166 61 175 59 187", 2.6, K, 0.5), brush("M101 236C102 246 101 256 102 268", 3, K, 0.5));
+      if (c.wear === "vee") add(shape(WEAR.vee[1][1], key, 0.5), brush("M64 178C74 200 88 222 101 240", 3.4, K, 0.6), brush("M46 187C62 208 82 236 100 257", 4.4, K, 0.6), brush("M136 178C126 200 114 222 102 240", 3.4, key, 0.6));
+      if (N && !/vee|roll|band/.test(c.wear)) {
+        const W = WEAR[c.wear], has = (n) => W.filter((w) => w[0] === n).map((w) => w[1]);
+        if (/suit|bow/.test(c.wear)) add(has("shirt").map((d) => shape(d, CREAM, 0.5) + clip("s", d, shape("M106 180C112 210 110 240 102 272L140 272L140 180Z", K, 0.8))).join(""));
+        if (c.wear === "suit") add(shape(TIE, c.tieE, 0.5), clip("i", TIE, shape("M103 180C107 210 107 240 102 272L130 272L130 180Z", K, 0.6)), brush("M91 199C96 203 104 203 109 199", 3, K, 0.5), brush("M93 188C89 200 86 236 84 270", 3, K, 0.5));
+        if (c.wear === "bow") add(shape(has("stud")[0], K, 0.2));
+        if (/suit|bow/.test(c.wear)) add(shape("M77 150L123 150L123 160L100 192L77 160Z", sk, 0.3));
+        add(shape("M78 144C90 158 112 158 122 144L122 178L100 194C94 182 84 172 78 160Z", K, 0.5));
+        const L = has("col")[0], R2 = has("colD")[0];
+        add(
+          shape(L, c.wear === "wide" ? "#dcebee" : CREAM, 0.5),
+          shape(R2, K, 0.5),
+          clip("o", R2, brush(c.wear === "pan" ? "M104 188C116 198 134 196 144 184" : /suit|bow/.test(c.wear) ? "M101 191L114 207" : "M102 192L117 219", small ? 6 : 8, CREAM, 0.5, 0.5)),
+          brush(c.wear === "pan" ? "M54 183C62 204 93 203 100 185" : /suit|bow/.test(c.wear) ? "M68 174L87 208L100 190" : "M55 180L85 220L100 190", small ? 5 : 4, K, 0.5, 0.4),
+          brush(c.wear === "pan" ? "M100 173C84 164 62 166 54 183" : "M77 159C72 167 64 173 56 180", 2.4, K, 0.5)
+        );
+        if (/suit|bow/.test(c.wear)) add(shape(LAPEL, key, 0.5), brush("M72 166L50 184L60 202L54 208L90 270", small ? 5 : 4, K, 0.5, 0.5), brush("M72 166C80 200 90 232 97 254", 3, K, 0.5, 0.4), shape(mir(LAPEL), K, 0.5), brush(mir("M50 184L60 202L54 208L88 268"), 2.6, key, 0.5, 0.3));
+        if (c.wear === "bow") add(shape(BOW, "#c43f2e", 0.5), brush("M73 194C82 191 90 191 96 193", 3, K, 0.5), shape(mir(BOW), K, 0.5), brush("M106 188C114 183 122 181 128 181", 4, "#c43f2e", 0.5), brush("M106 199C114 203 121 205 127 206", 2.4, "#c43f2e", 0.5), brush("M100 187C92 181 82 177 71 178C69 188 69 199 72 209C82 207 92 203 100 199", 2.6, K, 0.5, 0.5), shape("M94 185L106 185L107 201L93 201Z", "#c43f2e", 0.4), brush("M103 186L104 201", 5, K, 0.5, 0.6));
+        if (c.gem) add(shape("M91 203C91 190.5 109 190.5 109 203C109 215.5 91 215.5 91 203Z", K, 0.3), shape("M93.5 202C93.5 193.5 105 193.5 105 202C105 210.5 93.5 210.5 93.5 202Z", "#c43f2e", 0.2));
+      }
+      if (g === "bram" || /roll|band/.test(c.wear)) {
+        const d = "M70 158C84 170 116 170 130 158L136 186C120 202 80 202 64 186Z", col = g === "otto" ? "#7c4a1c" : key;
+        add(shape(d, col, 0.5), clip("r", d, brush("M130 156L137 187C124 200 110 203 98 204", 7, K, 0.5, 0.8) + shape("M104 150L140 150L140 204L96 204C110 190 112 172 104 150Z", K) + shape("M66 154L134 154L134 170C112 180 88 178 67 168Z", K) + (N ? brush("M72 176C80 183 90 186 100 186", 3, K, 0.5) : [74, 82, 90, 98].map((x) => brush("M".concat(x, " 166C").concat(x - 1, " 178 ").concat(x - 2, " 188 ").concat(x - 3, " 202"), small ? 4 : 3, K, 0.3)).join(""))), brush("M64 186C80 202 108 202 128 194", 3.6, K, 0.5));
+      }
+      if (g === "maud") for (let i = 0; i <= 10; i++) {
+        const t = i / 10, a = Math.PI * (1 - t), x = 100 + 30 * Math.cos(a), y = 178 + 27 * Math.sin(a), r = 4.6 + 1.4 * Math.sin(a), q = r + 1.5, e = (z, dx = 0) => "M".concat(x - z + dx, " ").concat(y, "C").concat(x - z + dx, " ").concat(y - z * 1.33, " ").concat(x + z + dx, " ").concat(y - z * 1.33, " ").concat(x + z + dx, " ").concat(y, "C").concat(x + z + dx, " ").concat(y + z * 1.33, " ").concat(x - z + dx, " ").concat(y + z * 1.33, " ").concat(x - z + dx, " ").concat(y, "Z");
+        add(shape(e(q), K, 0.3), t > 0.8 ? shape(e(r * 0.62, -1.6), CREAM, 0.2) : shape(e(r * (t > 0.5 ? 0.78 : 0.92), t > 0.5 ? -1 : -0.4), CREAM, 0.2));
+      }
+      add(turn);
+      if (c.ear) add(shape("M56 84C46 78 40 92 45 104C48 113 54 116 58 108Z", sk), brush("M55 92C48 90 48 100 53 106", 3.4, K, 0.5), shape("M145 84C155 78 160 92 155 104C152 113 146 116 142 108Z", K), brush("M156 88C158 94 156 102 152 108", 2.6, sk, 0.5));
+      if (c.ring) add(shape("M50 108L56 108L59 138L47 138Z", CREAM, 0.4), brush("M56 109L59 138L47 138", 2.8, K, 0.6, 0.4), shape("M146 108L150 108L152 136L145 136Z", CREAM, 0.3));
+      const face2 = g === "maud" ? FM : g === "ivo" ? FI : g === "bram" ? FB : c.head === ROUND || mouth === "smile" ? FM : mouth === "tache" ? FB : FI, soft = face2 === FM;
+      add(shape(c.head, sk, 0.4), clip("h", c.head, brush("M118 26C142 34 150 58 148 88C147 112 140 128 130 142C122 154 112 162 102 164", 10, K, 0.5, 0.6) + shape(face2, K, 0.5) + (c.cheek ? shape("M58 118C58 107 76 107 76 118C76 129 58 129 58 118Z", "#dd6a4e", 0.6) : "") + dr(soft ? "M124 40C129 54 126 68 118 80" : "M118 38C125 54 125 70 117 82", 182, 14, 26) + (face2 === FB ? "" : dr("M118 134C120 142 114 150 106 157", 178, 13, 18)) + shape("M112 108C118 104 128 103 136 105C134 114 128 122 121 127C116 122 113 115 112 108Z", sk, 0.5) + dr("M134 106C132 114 128 121 122 126", 20, 9, 12, sk, 1.2)));
+      const lid = (_a = { ivo: 1.8, maud: 1, agnes: 1.2, otto: 1.4, tilde: 1.8, nkem: 1.2, cosima: 0.8, edie: 1 }[g]) != null ? _a : 0.6, wing = g === "cosima" ? 5 : 2;
+      add(eye(79, 98, -1, { small, lid, wing }), shape("M108 97C113 87 128 85 137 94C130 105 116 107 108 97Z", sk, 0.3), eye(122, 98, 1, { small, lid, wing }));
+      const white = g === "maud", bw = !N ? white ? 6 : 9 : { agnes: 5, otto: 5.4, tilde: 4.6, edie: 6.4, cosima: 6 }[g] || 8.4;
+      if (g !== "hana") add(brush(g === "bram" || g === "fergus" ? "M95 85C88 77 74 74 61 82" : g === "ivo" || g === "nkem" || g === "dov" ? "M96 88C88 81 74 79 62 85" : "M94 84C86 76 74 75 63 81", small ? Math.max(6, bw) : bw, white ? CREAM : K, 0.4, 0.22), brush("M109 82C117 76 128 76 139 82", 5, white ? CREAM : g === "bram" || g === "fergus" ? hair : sk, 0.4, 0.15));
+      {
+        const n = face2 === FB ? -3 : 0;
+        add(brush("M97 ".concat(124 + n, "C91 ").concat(126.5 + n, " 87.5 ").concat(122 + n, " 90 ").concat(117.5 + n), small ? 4 : 3, K, 0.4, 0.3));
+      }
+      if ((white || c.old) && !small) add(brush("M62 108C68 113 75 113 80 110", 2.4, K, 0.5), brush("M76 120C72 126 72 132 75 137", 2.6, K, 0.5), g === "edie" ? "" : brush("M72 66C80 63 90 63 98 65", 2, K, 0.5));
+      if (mouth === "smile") add(brush("M80 133C90 142 106 143 118 135", small ? 6 : 5, K, 0.55), shape("M88 140C95 144 104 144 110 140C106 148 93 148 88 140Z", "#c4472f", 0.3), brush("M78 130C77 133 78 136 81 137", 2.6, K, 0.5));
+      if (mouth === "flat") add(brush("M83 139.5C91 141.5 104 141.5 116 138", small ? 5.4 : 4.6, K, 0.45), brush("M92 149C97 151 102 151 106 149", 3.4, K, 0.5));
+      if (mouth === "lips") add(shape("M80 137C88 131 95 129 100 132C105 129 111 131 118 136C110 148 90 149 80 137Z", "#c8352b", 0.3), brush("M79 137C90 140 108 140 119 136", small ? 4 : 3.2, K, 0.5, 0.3), small ? "" : brush("M92 154C97 156 102 156 106 154", 2.6, K, 0.5));
+      if (mouth === "tache") {
+        const d = "M100 128C92 120 79 122 66 135C78 142 92 142 100 136C108 142 122 142 134 135C121 122 108 120 100 128Z";
+        add(shape(d, K, 0.4), brush("M76 132C83 127 91 126 97 130", 3, key, 0.5), brush("M106 130C114 126 122 129 129 134", 2.6, key, 0.5), brush("M90 146C96 149 104 149 110 146", small ? 5 : 4, K, 0.5));
+      }
+      if (g === "ivo" && !small) add(clip("j", LONG, brush("M55 108C60 138 78 164 104 164", 9, K, 0.6, 0.3) + dry("M62 122C66 140 82 156 104 161", 292, 11, 60, K, 0.9)));
+      if (g === "bram") {
+        const d = "M54 92C58 104 63 111 71 115C77 118 81 122 85 126C90 121 95 120 100 121C105 120 110 121 116 126C121 121 126 118 131 114C139 109 143 102 146 92C152 128 146 154 127 169C119 177 110 175 101 180C92 175 82 178 73 169C54 154 48 128 54 92Z";
+        add(
+          shape(d, hair, 0.8),
+          clip("q", d, shape("M112 100C120 130 118 156 100 190L166 190L166 84C140 90 124 96 112 100Z", K, 1) + dr("M116 122C118 142 114 162 104 178", 200, 17, 34) + ["M63 118C62 138 70 154 82 168", "M76 143C76 152 83 162 92 172", "M88 146C88 156 93 166 98 176"].map((q, i) => brush(q, [6, 5, 4.4][i] * (small ? 1.2 : 1), K, 0.5)).join("") + (small ? "" : brush("M134 112C140 130 134 150 122 164", 3.4, hair, 0.5) + brush("M124 132C126 146 120 158 114 168", 2.6, hair, 0.5)) + brush("M147 90C153 128 147 154 128 170C120 178 110 176 101 181", 10, K, 0.5, 0.6)),
+          shape("M87 141C94 138 106 138 113 141C109 149 91 149 87 141Z", K, 0.4),
+          shape("M91 142.5C96 141 104 141 108 142.5C104 146.4 95 146.4 91 142.5Z", "#e9a183", 0.2),
+          shape("M100 128C92 121 79 125 71 140C82 144 93 141 100 135C107 141 118 144 129 140C121 125 108 121 100 128Z", hair, 0.4),
+          shape("M101 126C110 124 122 128 129 140C118 144 107 141 100 136Z", K, 0.4),
+          brush("M101 136C92 143 79 144 66 137", small ? 6 : 6.4, K, 0.4, 0.25),
+          small ? "" : brush("M95 129C88 130 82 133 77 138", 2.2, K, 0.4) + brush("M99 131C96 133 93 135 90 138", 1.8, K, 0.4),
+          brush("M108 130C116 130 122 134 126 139", 2.8, hair, 0.5),
+          brush("M92 124C96 127 104 127 110 124", 3, K, 0.5)
+        );
+      }
+      if (N && c.top) add(hairIn("t", c.top), strands("t2", c.top), black ? "" : brush(c.edge, small ? 5 : 3.2, K, 0.6));
+      if (g === "otto") add(brush(c.edge, small ? 4.6 : 3, K, 0.5));
+      if (c.pin) add(brush("M120 73L150 46", 10, K, 0.5, 0.6), brush("M123 70L147 49", 5.4, "#c43f2e", 0.5, 0.7));
+      if (g === "bram") {
+        const d = "M54 98C44 58 56 20 98 15C144 11 158 50 146 98C145 82 142 72 136 63C126 63 112 57 101 48C92 57 77 60 66 65C59 74 56 84 54 98Z";
+        add(shape(d, hair, 0.7), clip("t", d, brush("M112 13C146 16 158 52 146 100", 9, K, 0.5, 0.6) + shape("M108 8C132 26 134 48 124 60L156 110L166 8Z", K, 1) + dr("M112 14C130 28 132 46 126 58", 190, 22, 34) + ["M62 82C60 62 66 46 80 32", "M78 60C80 48 90 36 106 28", "M92 55C96 44 106 36 118 32"].map((q, i) => brush(q, [6, 7, 6][i], K, 0.6)).join("") + (small ? "" : brush("M128 26C140 38 144 54 142 72", 3, hair, 0.5) + brush("M118 22C132 30 138 42 138 56", 2, hair, 0.5))), brush("M55 96C46 64 52 34 78 20", small ? 5 : 3, K, 0.6));
+      }
+      if (g === "ivo") add(shape("M104 22C76 16 52 36 50 72C49 104 40 128 34 158C32 176 36 188 42 198C62 194 68 172 66 150C68 128 58 116 62 94C66 70 82 50 105 40Z", K, 0.8), shape("M103 22C130 16 150 36 150 72C151 104 160 128 166 158C168 176 164 188 158 198C138 194 134 172 136 150C132 128 142 116 138 94C134 70 122 50 103 40Z", K, 0.8), small ? brush("M88 30C64 42 58 66 58 92", 7, key, 0.4) : brush("M92 28C66 38 58 62 58 92", 9, key, 0.4) + brush("M84 40C70 52 64 70 62 88", 2.4, key, 0.4) + brush("M54 112C50 132 44 146 45 172", 7, key, 0.4) + brush("M62 128C62 146 58 164 52 182", 2.6, key, 0.5) + dry("M56 86L62 92", 100, 14, 9, key, 0.9) + brush("M124 32C138 44 144 62 145 84", 3, key, 0.5));
+      if (g === "maud") {
+        add(shape(CURLS, CREAM, 0.7), clip("t", CURLS, brush("M118 36C132 30 147 41 145 56C157 58 162 75 153 85C160 95 156 108 145 108", 5, K, 0.5, 0.7) + shape("M116 20C126 38 112 54 124 66C120 74 128 84 134 92L150 118L172 110L166 20Z", K, 1.2) + dr("M118 28C124 40 114 54 122 66", 190, 15, 24)));
+        const curl = (x, y, r, s, col, w) => brush("M".concat(x - r * s, " ").concat(y + r * 0.7, "C").concat(x - r * 1.3 * s, " ").concat(y - r * 0.9, " ").concat(x + r * 0.9 * s, " ").concat(y - r * 1.4, " ").concat(x + r * 1.05 * s, " ").concat(y, "C").concat(x + r * s, " ").concat(y + r * 0.8, " ").concat(x - r * 0.1 * s, " ").concat(y + r * 0.9, " ").concat(x - r * 0.1 * s, " ").concat(y + r * 0.1), w, col, 0.4, 0.15);
+        add([[62, 66, 7, 1], [82, 50, 7.5, -1], [103, 43, 6.5, 1], [88, 66, 4.6, 1], [52, 92, 5.4, -1], [106, 60, 4.6, -1]].slice(0, small ? 3 : 6).map((q) => curl(...q, K, small ? 5 : 3.8)).join(""), [[134, 50, 6.5, -1], [147, 72, 6, 1], [131, 70, 4.6, 1], [148, 94, 5, -1]].slice(0, small ? 2 : 4).map((q) => curl(...q, CREAM, small ? 4.4 : 3.2)).join(""), brush("M56 108C43 107 39 92 47 84C37 74 43 57 56 56C54 41 70 31 82 37C90 25 110 25 118 36", small ? 5.6 : 3.4, K, 0.5));
+      }
+      if (c.glass) {
+        const r = LENS_[c.glass], sq = c.glass === "square", w = small ? 5 : 4;
+        add(r.map((d, i) => LINE(d, sq ? w + 3.4 : w, K) + (sq || i ? LINE(d, sq ? w : w * 0.62, CREAM) : "")).join(""), LINE("M96 95C98 92 102 92 104 95", w, sq ? CREAM : K), brush("M62 94L52 90", 4, K, 0.5, 0.7), brush("M138 94L148 90", 4, CREAM, 0.5, 0.5));
+      }
+      add("</g></svg>");
+      return o.join("");
+    }
+    const CURLS = "M56 108C43 107 39 92 47 84C37 74 43 57 56 56C54 41 70 31 82 37C90 25 110 25 118 36C132 30 147 41 145 56C157 58 162 75 153 85C160 95 156 108 145 108C148 96 144 86 138 80C132 82 126 78 124 72C116 77 108 74 104 68C96 75 86 75 80 70C76 79 68 82 63 80C57 87 54 96 56 108Z";
+    function shadow(g, small) {
+      const c = G[g], t = c.tilt * Math.PI / 180, hair = (N) => N ? c.back.concat(c.top || []) : { bram: ["M54 98C44 58 56 20 98 15C144 11 158 50 146 98Z"], maud: [CURLS], ivo: ["M100 18C68 16 50 40 50 76C49 106 38 130 34 160C32 180 36 190 42 198L158 198C164 190 168 180 166 160C162 130 151 106 150 76C150 40 132 16 100 18Z"] }[g];
+      seed(c.n + 50);
+      const parts = hair(NEW2(g)).concat(c.head, c.ear ? ["M56 84C46 78 40 92 45 104C48 113 54 116 58 108Z", "M145 84C155 78 160 92 155 104C152 113 146 116 142 108Z"] : []);
+      let out = '<g transform="rotate('.concat(c.tilt, ' 100 150)">').concat(parts.map((d) => shape(d, K, 1)).join(""));
+      if (!small) {
+        const far = {};
+        parts.forEach((d) => sample(d, 2).forEach((S2) => S2.pts.forEach((p) => {
+          const a = Math.round(Math.atan2(p[1] - 80, p[0] - 100) * 28), r = Math.hypot(p[0] - 100, p[1] - 80);
+          if (a > -48 && a < 3 && (!far[a] || far[a][2] < r)) far[a] = [p[0], p[1], r];
+        })));
+        const L = Object.keys(far).map(Number).sort((a, b) => a - b).map((a) => "".concat(f(far[a][0]), " ").concat(f(far[a][1])));
+        if (L.length > 4) out += dry("M" + L.join("L"), 335, 12, 1, K, 1);
+      }
+      return SVG + out + "</g>" + shape("M79 130L121 130L122 176L78 176ZM-6 256L206 256L206 340L-6 340Z" + BODY2, K, 1) + "</svg>";
+    }
+    const view2 = {
+      paper: () => [
+        '<rect width="250" height="205" fill="#34607c"/><circle cx="52" cy="46" r="17" fill="#dfe9ee"/><circle cx="59" cy="42" r="15" fill="#34607c"/>' + [["M-5 128C50 96 96 118 140 104C186 90 220 108 255 98L255 210L-5 210Z", "#6f9ab3"], ["M-5 152C40 138 90 124 138 142C190 160 220 132 255 134L255 210L-5 210Z", "#a9c5d3"], ["M-5 182C60 158 120 176 160 170C205 162 230 172 255 166L255 210L-5 210Z", "#e6eff3"]].map(([d, c]) => '<g transform="translate(0 -5)">'.concat(FILL(d, "#1d3a4e", 0.28), "</g>") + FILL(d, c)).join(""),
+        FILL("M0 0L250 0L250 205L0 205ZM10 -5L10 193L240 193L240 -5Z", "#5f0f1c").replace("<path", '<path fill-rule="evenodd"') + FILL("M10 0L16 0L16 193L10 193ZM129 0L134 0L134 193L129 193ZM10 98L240 98L240 103L10 103Z", "#14232e", 0.35) + FILL("M121 0L129 0L129 193L121 193ZM10 90L240 90L240 98L10 98Z", "#5f0f1c") + FILL("M0 193L250 193L250 205L0 205Z", "#7a1828")
+      ],
+      ink: () => {
+        seed(23);
+        return ['<rect width="250" height="205" fill="#4d86b8"/>' + shape("M-8 158C60 128 130 176 258 146L258 215L-8 215Z", CREAM, 1.4), shape("M-4 -6L10 -6L11 194L-4 206Z", K, 1) + shape("M234 -6L256 -6L256 208L235 194Z", K, 1) + shape("M-4 190L256 188L256 212L-4 212Z", K, 1) + brush("M124 -20C125 60 123 130 124 204", 13, K, 0.5, 0.7) + brush("M-10 95C70 97 180 92 260 95", 12, K, 0.5, 0.7)];
+      }
+    };
+    const windows = (as) => view2[as]().map((s) => '<svg viewBox="0 0 250 205" preserveAspectRatio="none" aria-hidden="true">'.concat(s, "</svg>"));
+    return { paper, ink, shadow, windows };
+  })();
   const FACE = {
     oval: "M50 17C67 17 74 31 73 47C72 63 61 76 50 76C39 76 28 63 27 47C26 31 33 17 50 17Z",
     long: "M50 14C66 14 71 29 70 46C69 65 59 80 50 80C41 80 31 65 30 46C29 29 34 14 50 14Z",
@@ -3011,8 +3681,30 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
   };
   const MOUTH = ["", '<path d="M43 63q7 6 14 0" fill="none" stroke="#6b2a2a" stroke-width="2" stroke-linecap="round"/>', '<path d="M42 63q4-4 8-1q4-3 8 1q-8 8-16 0Z" fill="#a01f34"/>', '<path d="M44 65h12" stroke="#6b2a2a" stroke-width="2" stroke-linecap="round"/>'];
   const BODY = "M4 150V122C6 96 24 88 40 82H60C76 88 94 96 96 122V150Z";
-  let uid = 0;
-  function bust(g, side) {
+  const ARTS = { first: "Original", paper: "Cut paper", ink: "Brush and black" }, ART = "otm-art", drawn = {};
+  let art = "first", uid = 0;
+  try {
+    const a = localStorage.getItem(ART);
+    if (Object.keys(ARTS).includes(a)) art = a;
+  } catch {
+  }
+  const once = (k, make) => drawn[k] || (drawn[k] = make());
+  const place = (s, side, tag) => {
+    const id = "k" + uid++, [, top, rest] = /^(<svg[^>]*>)([^]*)<\/svg>$/.exec(s.replace(/~/g, id));
+    return top.replace("<svg", "<svg ".concat(tag).concat(side < 0 ? ' class="turned"' : "")) + (side < 0 ? '<g transform="matrix(-1 0 0 1 200 0)">'.concat(rest, "</g>") : rest) + "</svg>";
+  };
+  function bust(g, side, small, as) {
+    const a = as || art, tag = as ? "" : 'data-p="'.concat(g, " ").concat(side, " ").concat(small ? 1 : "", '"'), lite = small || (self.innerWidth || 1200) < 760;
+    if (a === "first") return first(g, side).replace("<svg", "<svg " + tag);
+    return place(a === "ink" ? once("ink" + g + !!lite, () => STYLES.ink(g, lite)) : once(a + g, () => STYLES[a](g)), side, tag);
+  }
+  const shade = (g, side) => art === "first" ? "" : place(once("shade" + g + (art === "paper" || self.innerWidth < 760), () => STYLES.shadow(g, art === "paper" || self.innerWidth < 760)), side, "");
+  const outside = () => {
+    if (art === "first") return flakes;
+    const [a, b] = once("win" + art, () => STYLES.windows(art));
+    return a + flakes + b;
+  };
+  function first(g, side) {
     const L = LOOK[g], k = "c" + uid++, f = FACE[L.f], dark = L.h, sh = side < 0 ? "M-5-15H44C36 20 50 50 40 150H-5Z" : "M105-15H56C64 20 50 50 60 150H105Z";
     return '<svg viewBox="0 -8 100 128" aria-hidden="true"><defs><clipPath id="'.concat(k, '"><path d="').concat(f, '"/><path d="').concat(BODY, '"/><g>').concat(L.back).concat(L.front, '</g></clipPath></defs>\n<g fill="').concat(dark, '">').concat(L.back, '</g><path d="').concat(BODY, '" fill="').concat(L.c, '"/><path d="M41 62H59V84C55 91 45 91 41 84Z" fill="').concat(L.s, '"/><path d="M41 72C46 80 54 80 59 72V79C54 85 46 85 41 79Z" fill="#2a0a12" opacity=".3"/>\n<path d="').concat(f, '" fill="').concat(L.s, '"/>').concat(L.beard ? '<g fill="'.concat(dark, '">').concat(L.beard, "</g>") : "", '\n<g class="eyes" fill="#1d1418"><g class="pupils"><ellipse cx="40" cy="48" rx="2.7" ry="3.2"/><ellipse cx="60" cy="48" rx="2.7" ry="3.2"/></g></g>\n<path d="M35 40q5-3 10-1M55 39q5-2 10 1" fill="none" stroke="').concat(g === "otto" || g === "agnes" || g === "maud" ? "#5b4a48" : dark, '" stroke-width="2.2" stroke-linecap="round"/><path d="M50 49l-3 8h5" fill="none" stroke="#2a0a12" stroke-opacity=".4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>\n').concat(L.beard && L.m === 0 ? '<path d="M44 66h12" stroke="#2a0a12" stroke-width="2.2" stroke-linecap="round"/>' : MOUTH[L.m], '<g fill="').concat(dark, '">').concat(L.front, "</g>").concat(L.over, "\n").concat(side ? '<path d="'.concat(sh, '" clip-path="url(#').concat(k, ')" fill="#2a0612" opacity=".34"/>') : "", "</svg>");
   }
@@ -3309,8 +4001,8 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
     function end2(xi, O2, W2) {
       const tally = {};
       for (const m of Object.values(O2)) tally[m.g] = (tally[m.g] || 0) + 1;
-      const top = Math.max(0, ...Object.values(tally)), first = Object.keys(tally).filter((g) => tally[g] === top);
-      return Object.assign(G, { phase: "end", waiting: [], extra: xi < 0 ? null : seatOf[ids[xi]], extraId: ids[xi], framed: xi < 0 || !W2[ids[xi]] ? [] : W2[ids[xi]].p, votes: ids.filter((id) => O2[id]).map((id) => [seatOf[id], O2[id].g]), gone: first.length === 1 ? first[0] : null });
+      const top = Math.max(0, ...Object.values(tally)), first2 = Object.keys(tally).filter((g) => tally[g] === top);
+      return Object.assign(G, { phase: "end", waiting: [], extra: xi < 0 ? null : seatOf[ids[xi]], extraId: ids[xi], framed: xi < 0 || !W2[ids[xi]] ? [] : W2[ids[xi]].p, votes: ids.filter((id) => O2[id]).map((id) => [seatOf[id], O2[id].g]), gone: first2.length === 1 ? first2[0] : null });
     }
   }
   const $ = (i) => document.getElementById(i), OLD = "one-too-many", KEY = ONLINE ? OLD + "-online" : OLD;
@@ -3387,10 +4079,38 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
   const at = (e, i) => placeOf(night, e, i), evt = (e) => EVENINGS[night.nights[e].id];
   const many = (n, w) => n + " " + w + (n === 1 ? "" : "s");
   function seats() {
-    uid = 0;
     const half = 3;
-    $("seats").innerHTML = night.seats.map((g, i) => '<button class="seat" data-g="'.concat(g, '" style="--sx:').concat((i <= half ? -1 : 1) * 16, '%"><span class="shade"></span>').concat(bust(g, i <= half ? -1 : 1), "<b>").concat(GUESTS[g].n).concat(table ? table.tag(g) : "", "</b></button>")).join("");
+    $("seats").innerHTML = night.seats.map((g, i) => '<button class="seat" data-g="'.concat(g, '" style="--sx:').concat((i <= half ? -1 : 1) * 16, '%"><span class="shade" data-s="').concat(g, " ").concat(i <= half ? -1 : 1, '">').concat(shade(g, i <= half ? -1 : 1), "</span>").concat(bust(g, i <= half ? -1 : 1), "<b>").concat(GUESTS[g].n).concat(table ? table.tag(g) : "", "</b></button>")).join("");
   }
+  const looks = () => '<fieldset class="looks"><legend>Art style</legend>'.concat(Object.keys(ARTS).map((k) => '<button type="button" data-art="'.concat(k, '" aria-pressed="').concat(k === art, '">').concat(bust("cosima", 1, 1, k), "<span>").concat(ARTS[k], "</span></button>")).join(""), "</fieldset>");
+  function restyle(to) {
+    if (to) {
+      art = to;
+      try {
+        localStorage.setItem(ART, to);
+      } catch {
+      }
+    }
+    document.body.className = "art-" + art;
+    $("win").innerHTML = outside();
+    document.querySelectorAll("[data-s]").forEach((s) => {
+      const [g, side] = s.dataset.s.split(" ");
+      s.innerHTML = shade(g, +side);
+    });
+    document.querySelectorAll("svg[data-p]").forEach((s) => {
+      const [g, side, small] = s.getAttribute("data-p").split(" "), t = document.createElement("div");
+      t.innerHTML = bust(g, +side, small);
+      s.parentNode.replaceChild(t.firstChild, s);
+    });
+    document.querySelectorAll("[data-art]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.art === art));
+  }
+  const open1 = (D) => {
+    if (!D.open) {
+      if (D.showModal) D.showModal();
+      else D.setAttribute("open", "");
+    }
+    D.scrollTop = 0;
+  };
   const ticking = () => table ? table.ends && table.ends() : S.cur.sat && !st.over && LENS[lenOf(S.cur)].time ? S.cur.t0 + LENS[lenOf(S.cur)].time * 1e3 : 0;
   const total = () => 1e3 * (table ? LENS.blitz.timeOn : LENS.blitz.time);
   const burnt = () => {
@@ -3511,14 +4231,9 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
   function help() {
     const D = $("help"), R2 = table && table.rules && table.rules();
     D.firstElementChild.innerHTML = '<h2 tabindex="-1">How to play</h2>'.concat(R2 || RULES(), '<div class="row"><button class="go" id="shut">Back to the table</button>').concat(R2 ? "" : '<button class="quiet" id="hints">'.concat(hinting() ? "Turn the hints off" : "Turn the hints on", "</button>"), "</div>");
-    if (!D.open) {
-      if (D.showModal) D.showModal();
-      else D.setAttribute("open", "");
-    }
-    D.scrollTop = 0;
+    open1(D);
   }
-  const shut = () => {
-    const D = $("help");
+  const shut = (D = $("help")) => {
     if (D.close) D.close();
     else D.removeAttribute("open");
   };
@@ -3562,13 +4277,13 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
   };
   function home() {
     const n = S.cur.n, own = st.over ? "Night ".concat(n, " is over. See how it ended, or start the next one.") : S.cur.sat ? blitz() ? "Carry on with night ".concat(n, ". The clock’s still running.") : "Carry on with night ".concat(n, ". You’ve ").concat(st.left ? many(st.left, "question") + " left" : "no questions left, and somebody has to leave", ".") : n > 1 ? "Start night ".concat(n, ".") : "Seven guests, and you ask the questions.";
-    return '<h1 tabindex="-1" id="top">One too many</h1><p class="say">Seven people came to dinner. Only six were invited.</p>\n<div class="modes">'.concat(back(), '<button data-o="door"><b>Play with friends</b><span>Open a table and give them its code, or join theirs. You’ll need the internet.</span></button><button id="own"><b>Play on your own</b><span>').concat(own, "</span></button></div>").concat(ledger());
+    return '<h1 tabindex="-1" id="top">One too many</h1><p class="say">Seven people came to dinner. Only six were invited.</p>\n<div class="modes">'.concat(back(), '<button data-o="door"><b>Play with friends</b><span>Open a table and give them its code, or join theirs. You’ll need the internet.</span></button><button id="own"><b>Play on your own</b><span>').concat(own, "</span></button></div>").concat(looks()).concat(ledger());
   }
   function intro() {
     const n = S.cur.n, lost = S.lost.length, again = n > 1;
-    const first = '<p class="say">You invited six people to dinner. There are seven at the table, and you remember inviting every one of them.</p>\n<p class="goal">Find the one who wasn’t invited, and ask them to leave.</p>\n<p>They’ve been friends for years, since long before any of them met you. Whoever wasn’t invited has got into everybody’s memories, and can’t keep the places straight. So ask them all about '.concat(S.cur.opts.evs === 1 ? "one old evening" : "the same evening", ", and look for somebody who’s remembered in two places at once.</p>\n<p>Take care, though. People do mix things up, and people do lie about themselves. You get one try.</p>");
+    const first2 = '<p class="say">You invited six people to dinner. There are seven at the table, and you remember inviting every one of them.</p>\n<p class="goal">Find the one who wasn’t invited, and ask them to leave.</p>\n<p>They’ve been friends for years, since long before any of them met you. Whoever wasn’t invited has got into everybody’s memories, and can’t keep the places straight. So ask them all about '.concat(S.cur.opts.evs === 1 ? "one old evening" : "the same evening", ", and look for somebody who’s remembered in two places at once.</p>\n<p>Take care, though. People do mix things up, and people do lie about themselves. You get one try.</p>");
     const more = '<p class="say">'.concat(S.cur.after === "lost" ? "Six invitations again. You’ve a feeling that the table used to be longer." : S.cur.after === "found" ? "Six invitations, six places, and you counted them twice. When you come back from the kitchen there are seven." : "You invited six people. There are seven.", "</p>\n<p>Find the one who wasn’t invited, and ask them to leave. ").concat(S.cur.candle < LENS[lenOf(S.cur)].q ? "The candle’s a little shorter tonight." : "There’s a new candle.", "</p>");
-    return '<h1 tabindex="-1" id="top">'.concat(again ? "Night " + n : "One too many", "</h1>").concat(again ? more : first).concat(lengths(lenOf(S.cur)), '<div class="row"><button class="go" id="sit">Sit down to dinner</button><button class="quiet" data-h="1">How to play</button>').concat(friends(), "</div>").concat(ledger());
+    return '<h1 tabindex="-1" id="top">'.concat(again ? "Night " + n : "One too many", "</h1>").concat(again ? more : first2).concat(lengths(lenOf(S.cur)), '<div class="row"><button class="go" id="sit">Sit down to dinner</button><button class="quiet" data-h="1">How to play</button>').concat(friends(), "</div>").concat(looks()).concat(ledger());
   }
   const ledger = () => S.n && !table ? '<p class="ledger">'.concat(many(S.n, "night"), ". ").concat(S.found ? "You’ve been right " + (S.found === 1 ? "once" : S.found === 2 ? "twice" : S.found + " times") : "You haven’t been right yet", ".").concat(S.lost.length ? " You don’t know anybody called ".concat([...new Set(S.lost)].map(name).join(" or "), ".") : "", "</p>") : "";
   function end() {
@@ -3615,6 +4330,13 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
     const b = ev.target.closest("button");
     if (!b) return;
     const d = b.dataset;
+    if (d.art) return restyle(d.art);
+    if (b.id === "look") {
+      const D = $("looks");
+      D.firstElementChild.innerHTML = "".concat(looks(), '<div class="row"><button class="go" id="looked">Done</button></div>');
+      return open1(D);
+    }
+    if (b.id === "looked") return shut($("looks"));
     if (d.h) return help();
     if (b.id === "shut") return shut();
     if (b.id === "hints") {
@@ -3733,7 +4455,8 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
       if (f) f.focus({ preventScroll: true });
     }
   });
-  $("win").innerHTML = flakes;
+  restyle();
+  $("look").hidden = false;
   $("version").textContent = ONLINE ? "Online version: play with friends, or on your own" : "Solo version: works with no internet";
   function solo() {
     table = null;
@@ -3867,11 +4590,11 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
   function hosting(r, id) {
     const ready = () => {
       if (R !== r) return;
-      const first = !r.live;
+      const first2 = !r.live;
       r.live = r.shown = true;
       r.status = "";
       if (!r.log.some((m) => m.k === "join" && m.id === r.me)) append({ k: "join", id: r.me, name: r.name });
-      else if (first) sync();
+      else if (first2) sync();
     };
     const dial = () => {
       if (R !== r) return;
@@ -4474,9 +5197,9 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
     return p ? "".concat(name(g), " (").concat(R.T.people[p.id].name, ")") : name(g);
   };
   const speech = (e, n) => account({ ...R.G.base, nights: R.G.base.nights.map((v, i) => i === e ? { ...v, notes: { [n.by]: n } } : v) }, e, n.by);
-  const said = (e, ns) => ns.map((n) => '<div class="who small">'.concat(bust(n.by, 0), '<div><p class="line"><b>').concat(pn(n.by), "</b>“").concat(quote(speech(e, n)), "”</p></div></div>")).join("");
+  const said = (e, ns) => ns.map((n) => '<div class="who small">'.concat(bust(n.by, 0, 1), '<div><p class="line"><b>').concat(pn(n.by), "</b>“").concat(quote(speech(e, n)), "”</p></div></div>")).join("");
   const others = () => R.T.start.players.filter((p) => p.id !== R.me).map((p) => p.g);
-  const choose = (act, list) => '<div class="faces">'.concat(list.map((g) => '<button data-o="'.concat(act, '" data-v="').concat(g, '">').concat(bust(g, 0), "<span>").concat(pn(g), "</span></button>")).join(""), "</div>");
+  const choose = (act, list) => '<div class="faces">'.concat(list.map((g) => '<button data-o="'.concat(act, '" data-v="').concat(g, '">').concat(bust(g, 0, 1), "<span>").concat(pn(g), "</span></button>")).join(""), "</div>");
   const waiting = () => {
     const w = (R.G.waiting || []).filter((i) => i !== R.me).map((i) => R.T.people[i].name + (R.T.people[i].here ? "" : ", who’s lost the connection"));
     return w.length ? '<p class="beat">Waiting for '.concat(w.join(" and "), ".</p>") : '<p class="beat">Just a moment.</p>';
@@ -4551,7 +5274,7 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
     const here = T.all.filter((p) => p.here), link = location.protocol.startsWith("http") ? location.origin + location.pathname + location.search + "#" + R.code : "";
     return "".concat(net(), '<h1 tabindex="-1" id="top">Table ').concat(R.code, '</h1><p class="say">').concat(link ? 'Send your friends this link. It opens in their browser, with nothing to download.</p><p><a class="link" href="'.concat(esc(link), '" target="_blank" rel="noopener">').concat(esc(link), '</a></p><div class="row">').concat(phone() ? '<button class="go" data-o="share">Send the link</button><button class="quiet" data-o="copy">Copy it</button>' : '<button class="go" data-o="copy">Copy the link</button>', "</div>").concat(R.host && phone() ? "<p><strong>Keep this page on your screen until they’re in.</strong> Your phone closes the table while you’re in another app, and opens it again when you come back.</p>" : "", "<p>Or they can type in the code: <strong>").concat(R.code, "</strong>") : "Your friends open their own copy of the game, choose Play with friends and join with <strong>".concat(R.code, "</strong>."), '</p>\n<ul class="flat">').concat(T.all.map((p) => "<li><strong>".concat(p.name, "</strong>").concat(p.id === R.me ? " (you)" : "", " is ").concat(p.g ? name(p.g) : "choosing").concat(p.here ? "" : ", and has lost the connection", ".</li>")).join(""), "</ul>\n").concat(takeOff(T), '<p>Who do you want to be?</p><div class="faces">').concat(Object.keys(GUESTS).map((g) => {
       const p = T.all.find((p2) => p2.g === g);
-      return '<button data-o="guest" data-v="'.concat(g, '" aria-pressed="').concat((p == null ? void 0 : p.id) === R.me, '" ').concat(p && p.id !== R.me ? "disabled" : "", ">").concat(bust(g, 0), "<span>").concat(name(g), "</span></button>");
+      return '<button data-o="guest" data-v="'.concat(g, '" aria-pressed="').concat((p == null ? void 0 : p.id) === R.me, '" ').concat(p && p.id !== R.me ? "disabled" : "", ">").concat(bust(g, 0, 1), "<span>").concat(name(g), "</span></button>");
     }).join(""), "</div>\n").concat(R.host ? "".concat(lengths(howLong(), true), '<div class="modes"><button data-o="together" ').concat(here.length < 2 ? "disabled" : "", '><b>Hunt together</b><span>One of the seven guests wasn’t invited. You share the candle and the notes, and vote on who leaves. Two players or more.</span></button><button data-o="secret" ').concat(here.length < 3 ? "disabled" : "", "><b>One of us wasn’t invited</b><span>One of you is secretly the extra guest, and only their own screen says so. Three players or more.</span></button></div>") : '<p class="beat">Waiting for '.concat(T.host.name, " to start.</p>"), '\n<div class="row"><button class="quiet" data-o="out">Leave the table</button></div>');
   }
   function paint(focus = false) {
