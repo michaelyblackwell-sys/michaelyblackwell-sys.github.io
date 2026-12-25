@@ -34,6 +34,16 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bac
 .way.held i{transition:none;cursor:grabbing}.way:not(.held):hover i{transform:translateX(10px)}
 .way:focus-visible{outline-offset:10px}
 
+/* seven guests at a table, one of them ducking out of sight: the way to the game */
+.play{display:block;width:min(100%,380px);margin-top:34px;color:var(--navy);text-decoration:none;font-size:20px}
+.play b{font-weight:600}
+.seven{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));height:62px;padding:0 4px;margin-bottom:12px;border-bottom:2px solid var(--navy);overflow:hidden}
+.seven i{height:62px;background:url(guests.svg) 0 100%/700% auto no-repeat;transform:translateY(3px);transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.seven i:nth-child(2){background-position-x:16.667%}.seven i:nth-child(3){background-position-x:33.333%}.seven i:nth-child(4){background-position-x:50%}.seven i:nth-child(5){background-position-x:66.667%;animation:duck 9s 2s infinite}.seven i:nth-child(6){background-position-x:83.333%}.seven i:nth-child(7){background-position-x:100%}
+.play:hover i{transform:none}.play:hover b{text-decoration:underline;text-underline-offset:4px}
+@keyframes duck{0%,58%,100%{transform:translateY(3px)}63%,86%{transform:translateY(100%)}}
+@media(prefers-reduced-motion:reduce){.seven i{animation:none}}
+
 /* the board */
 .board{display:grid;height:100vh;min-height:950px;grid-template:repeat(14,minmax(0,1fr))/repeat(12,minmax(0,1fr))}.nb{white-space:nowrap}
 .t{position:relative;overflow:hidden;padding:22px 24px;font-size:17px}
