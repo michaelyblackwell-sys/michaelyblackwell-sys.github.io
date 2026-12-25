@@ -17,6 +17,16 @@ const up=()=>{if(x0===null)return;x0=null;way.classList.remove('held');c.style.t
 c.addEventListener('pointerup',up);c.addEventListener('pointercancel',()=>{dx=0;up()});
 way.addEventListener('click',e=>{if(moved){e.preventDefault();moved=0}})}
 
+// Landing page: every nine seconds one of the seven guests ducks under the table, and comes back up drawn in a different style.
+const seven=document.querySelector('.seven');
+if(seven){const looks=['guests.svg','guests-paper.png','guests-ink.png'],row=[...seven.children],now=row.map(()=>0),still=matchMedia('(prefers-reduced-motion: reduce)');let last=-1;
+const pick=a=>a[Math.floor(Math.random()*a.length)],later=(f,ms)=>setTimeout(f,ms);
+const duck=()=>{if(still.matches||document.hidden)return later(duck,9000);
+const i=pick(row.map((_,n)=>n).filter(n=>n!==last)),to=pick([0,1,2].filter(n=>n!==now[i])),g=row[i],img=new Image();
+const go=()=>{last=i;g.className='down';later(()=>{now[i]=to;g.style.backgroundImage=`url(${img.src})`;g.className='up';later(()=>{g.className='';later(duck,5220)},1260)},2520)};
+img.onload=go;img.onerror=()=>later(duck,9000);img.src='assets/'+looks[to]};
+later(duck,7220)}
+
 // Rent map: opens on each area's own entry-level pay (the finding). A salary, slid or typed, switches to one salary everywhere.
 // The board (projects.html) has the map and slider only. The rent page adds the salary box and a card for each county.
 const map=$('map');
