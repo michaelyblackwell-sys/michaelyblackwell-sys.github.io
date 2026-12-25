@@ -916,6 +916,7 @@ function connect() {
   const r = R; if (!r) return; r.conn = null; { const old = r.peer, rel = r.relay; r.peer = r.relay = null; old?.destroy(); rel?.close(); } clearInterval(r.beat); clearTimeout(r.timer); r.timer = 0; r.sent.clear(); r.live = false;
   const again = (text, ms = 3000) => { if (R !== r || r.timer) return; r.status = text; paint(); r.timer = setTimeout(() => { r.timer = 0; if (R === r) connect(); }, ms); };
   const id = 'one-too-many-' + r.code.toLowerCase(), opts = self.PEER_OPTIONS || { config: { iceServers: ICE } }, peer = r.peer = r.host ? new Peer(id, opts) : new Peer('otm-' + random(12), opts), mine = () => R === r && r.peer === peer;
+  peer.on('open', () => tell('direct', 'ready')); peer.on('error', e => tell('direct', e.type));
   peer.on('disconnected', () => { if (mine() && !peer.destroyed) setTimeout(() => { if (mine() && !peer.destroyed && peer.disconnected) jsonSafe(() => peer.reconnect()); }, 2000); });
   if (r.host) {
     const ready = () => { if (!mine() || r.live) return; r.live = true; r.status = ''; if (!r.log.some(m => m.k === 'join' && m.id === r.me)) append({ k: 'join', id: r.me, name: r.name }); else sync(); };
@@ -941,7 +942,8 @@ function connect() {
 }
 // When two browsers can't reach each other directly, their moves go through a free public message service instead (MQTT).
 // Host and guests each listen on addresses made from the table's code. token is null for the host.
-const RELAYS = self.RELAY_URLS || ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
+const TEST = location.search === '?test', told = {}, tell = (k, v) => { if (!TEST) return; told[k] = v; $('version').textContent = JSON.stringify(told); }; // ?test shows how the connections are doing
+const RELAYS = self.RELAY_URLS || ['wss://mqtt.eclipseprojects.io/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
 function relay(code, token, ready, got) {
   const key = sha('one-too-many table ' + code), base = 'one-too-many/' + sha(key).slice(0, 24) + '/', me = token && idOf(token) + random(3), enc = new TextEncoder(), dec = new TextDecoder(), socks = [], conns = new Map(); let shut = false;
   const mask = (bytes, salt) => { const pad = stream(key + salt, Math.min(bytes.length, 4096)); return bytes.map((v, i) => v ^ pad[i % 4096]); };
@@ -956,9 +958,9 @@ function relay(code, token, ready, got) {
       for (;;) { let n = 0, k = 1, x = 1; for (; ; k++) { if (k >= buf.length) return; n += (buf[k] & 127) * x; x *= 128; if (!(buf[k] & 128)) break; if (k > 4) return ws.close(); } if (buf.length < k + 1 + n) return;
         const type = buf[0] >> 4, b = buf.slice(k + 1, k + 1 + n); buf = buf.slice(k + 1 + n);
         if (type === 2 && !b[1]) { ws.send(pack(0x82, [0, 1, ...str(base + (me || 'host')), 0])); ping = setInterval(() => ws.readyState === 1 && ws.send(new Uint8Array([0xC0, 0])), 25000); }
-        else if (type === 9) { up = conn('host'); ready(up); }
+        else if (type === 9) { tell(url, 'ready'); up = conn('host'); ready(up); }
         else if (type === 3) { const at = 2 + (b[0] << 8 | b[1]), text = dec.decode(mask(b.slice(at + 8), dec.decode(b.slice(at, at + 8)))); if (me) got(up, text); else { const i = text.indexOf(' '), g = text.slice(0, i); if (!/^p[0-9a-f]{16}$/.test(g)) continue; let c = conns.get(g + url); if (!c || !c.open) conns.set(g + url, c = conn(g)); got(c, text.slice(i + 1)); } } } };
-    ws.onclose = () => { clearInterval(ping); if (!shut) setTimeout(() => open(url), 5000); };
+    ws.onclose = e => { tell(url, 'closed ' + e.code); clearInterval(ping); if (!shut) setTimeout(() => open(url), 5000); };
   };
   RELAYS.forEach(open);
   return { close() { shut = true; socks.forEach(w => w.close()); } };
@@ -1098,7 +1100,7 @@ function door() {
 }
 function lobby() {
   const T = R.T; if (!T || !T.all.length) return lone();
-  const here = T.all.filter(p => p.here), link = location.protocol.startsWith('http') ? location.origin + location.pathname + '#' + R.code : '';
+  const here = T.all.filter(p => p.here), link = location.protocol.startsWith('http') ? location.origin + location.pathname + location.search + '#' + R.code : '';
   return `${net()}<h1 tabindex="-1" id="top">Table ${R.code}</h1><p class="say">${link ? `Send your friends this link. It opens in their browser, with nothing to download.</p><p><a class="link" href="${esc(link)}" target="_blank" rel="noopener">${esc(link)}</a></p><div class="row"><button class="go" data-o="copy">Copy the link</button></div><p>Or they can type in the code: <strong>${R.code}</strong>` : `Your friends open their own copy of the game, choose Play with friends and join with <strong>${R.code}</strong>.`}</p>
 <ul class="flat">${T.all.map(p => `<li><strong>${p.name}</strong>${p.id === R.me ? ' (you)' : ''} is ${p.g ? name(p.g) : 'choosing'}${p.here ? '' : ', and has lost the connection'}.</li>`).join('')}</ul>
 <p>Who do you want to be?</p><div class="faces">${Object.keys(GUESTS).map(g => { const p = T.all.find(p => p.g === g); return `<button data-o="guest" data-v="${g}" aria-pressed="${p?.id === R.me}" ${p && p.id !== R.me ? 'disabled' : ''}>${bust(g, 0)}<span>${name(g)}</span></button>`; }).join('')}</div>
