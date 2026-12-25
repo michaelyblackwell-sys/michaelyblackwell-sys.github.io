@@ -117,11 +117,14 @@ dialog ol,dialog ul{margin:-6px 0 0;padding-left:1.2em;display:grid;gap:6px;line
 footer{max-width:1180px;margin:auto;padding:0 18px 100px;color:var(--soft);font-size:16px}
 a.link{color:var(--ice)}
 details summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--soft)}
+#clock{position:absolute;right:max(10px,env(safe-area-inset-right));top:10px;z-index:2;background:#fff;color:var(--ink);font-weight:700;font-size:24px;line-height:1;padding:7px 10px 6px;box-shadow:0 2px 0 #b9c4c9;font-variant-numeric:tabular-nums}
+#clock.soon{background:var(--ink);color:#ffd98a}
+.lens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:560px}.lens button{padding:9px 12px;line-height:1.25;border-color:var(--ink)}.lens b{display:block;font:400 21px/1.2 Gloock,Didot,Georgia,serif}.lens span{font-size:16px}
 
 </style>
 </head>
 <body>
-<div id="room"><div class="win" id="win"></div><div id="seats"></div><div id="wax"></div></div>
+<div id="room"><div class="win" id="win"></div><div id="seats"></div><div id="wax"></div><div id="clock" role="timer" hidden></div></div>
 <main id="main"><div id="talk" aria-live="polite"><h1>One too many</h1><p>If this doesn’t change in a few seconds, the game can’t run here.</p><p><strong>If you opened it from a file on a phone:</strong> phones only show a preview of a file, so nothing in it works. Ask whoever sent it for the web link, or open the file on a computer.</p><p><strong>If you followed a link inside another app:</strong> open the same link in Safari or Chrome.</p></div><div id="notes"></div></main>
 <footer id="version"></footer>
 <div id="pair" hidden><div></div></div>
@@ -2633,6 +2636,7 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
     hall: ["You go to count the coats in the hall. You get to five and lose your place.", "Somebody has laid an extra fork. It matches the others.", "All seven of them laugh at something. You didn’t hear what it was.", "The window has gone white. There are no tracks in the lane, and you didn’t hear anybody arrive.", "You look for the list you made, of who to invite. You find it. The last line is in your handwriting, and it’s wet.", "For a moment nobody’s talking, and you can hear seven people breathing, and you.", "A chair creaks. Everyone was sitting still.", "You notice that you’ve been saying “all seven of you” without any trouble."]
   };
   const ENDS = {
+    late: ["The candle goes out. Somebody laughs, and somebody else says that they know where the matches are.", "{X} finds them. {He} knows which drawer they’re in, and by the time it’s light again there were always seven of you."],
     found: [
       ["{X} doesn’t argue. {He} folds {his} napkin into quarters and lays it down. “I did like {E},” {he} says. “I’d have liked to have been there.”", "The door closes. There are no marks in the snow on the step. “Who are we waiting for?” says {A}, and nobody’s sure.", "There are six plates, and six chairs, and one glass too many, with the print of a mouth on it."],
       ["“Which one was it?” asks {X}. You tell {him}, and {he} nods, as if you’d shown {him} a dropped stitch. “There are so many of you,” {he} says, “and you all wanted me somewhere different.”", "When {he}’s gone, nobody mentions it. But all through pudding they keep on turning to say something to the person at their side, and finding that there’s only the wall."],
@@ -2664,6 +2668,7 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
     }
     return a;
   };
+  const LENS = { blitz: { evs: 1, q: 99, time: 300, timeOn: 480 }, short: { evs: 2, q: 11 }, full: { evs: 3, q: 12 } };
   function makeNight(seed, opts = {}) {
     for (let i = 0; ; i++) {
       const n = deal7(seed + i * 104729 | 0, opts), s = suspects(n);
@@ -2671,14 +2676,14 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
     }
   }
   function deal7(seed, opts) {
-    const r = rng(seed), { slips = 1, avoid = [], notExtra = null } = opts;
+    const r = rng(seed), { slips = 1, avoid = [], notExtra = null, evs: E = 3 } = opts;
     const pool = Object.keys(GUESTS).filter((g) => !avoid.includes(g));
     const seats2 = opts.seats || shuffle(r, pool).slice(0, 7);
     const X = opts.you ? YOU : opts.extra || pick(r, seats2.filter((g) => g !== notExtra));
     const real = seats2.filter((g) => g !== X);
-    const evs = shuffle(r, Object.keys(EVENINGS)).slice(0, 3);
-    const order = shuffle(r, [0, 1, 2]), lieAt = order[0], slipAt = order.slice(1, 1 + slips);
-    const liar = pick(r, real), slipped = [];
+    const evs = shuffle(r, Object.keys(EVENINGS)).slice(0, E), order = shuffle(r, [...evs.keys()]);
+    const lies = E > 1 || r() < 0.5, lieAt = lies ? order[0] : -1, slipAt = E > 1 ? order.slice(1, 1 + slips) : lies ? [] : [0];
+    const liar = lies ? pick(r, real) : null, slipped = [];
     const nights = evs.map((id, e) => {
       const where = {}, sp = shuffle(r, [0, 1, 2]);
       shuffle(r, real).forEach((g, i) => where[g] = sp[i % 3]);
@@ -2736,7 +2741,7 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
       return { id, where, notes: N };
     });
     const openers = Object.fromEntries(seats2.map((g) => [g, shuffle(r, [0, 1, 2])]));
-    return { seed, opts, seats: seats2, extra: X, liar, slipped, nights, openers, say: Math.floor(r() * 1e6) };
+    return { seed, opts, seats: seats2, extra: X, liar, slipped, noise: (lies ? 1 : 0) + slipAt.length, nights, openers, say: Math.floor(r() * 1e6) };
   }
   const puts = (n) => {
     const o = { [n.by]: n.at, [n.w]: n.at };
@@ -2757,7 +2762,7 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
     return { type: told2 ? "told" : "lie", about: lie.by, gives: lie.by, holds: lie === a ? g2 : g1 };
   }
   function play(night2, moves, candle) {
-    const st2 = { left: candle, heard: {}, done: {}, told: 0, notes: [0, 1, 2].map(() => []), scenes: [], over: null };
+    const st2 = { left: candle, heard: {}, done: {}, told: 0, notes: night2.nights.map(() => []), scenes: [], over: null };
     const live = { ...night2, nights: night2.nights.map((v) => ({ ...v, notes: { ...v.notes } })) };
     for (const m of moves) {
       if (st2.over) break;
@@ -2765,6 +2770,10 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
         st2.over = m.g === night2.extra ? "found" : "lost";
         st2.gone = m.g;
         st2.scenes.push({ m });
+        continue;
+      }
+      if (m.t === "time") {
+        st2.over = "late";
         continue;
       }
       if (st2.left < 1) continue;
@@ -2793,7 +2802,7 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
     return st2;
   }
   function suspects(night2) {
-    const allowed = 1 + (night2.opts.slips || 1), who = night2.seats.concat(YOU);
+    const allowed = night2.noise, who = night2.seats.concat(YOU);
     return who.filter((x) => {
       let bad = 0;
       for (const { notes: notes2 } of night2.nights) {
@@ -2856,7 +2865,8 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
   }
   function ending(night2, gone) {
     const X = night2.extra, rest = night2.seats.filter((g) => g !== gone && g !== X), s = night2.say, [A, B] = [nth(rest, s), nth(rest, s + 1)].map(name);
-    const E = EVENINGS[night2.nights[s % 3].id].t.replace(/^The/, "the"), more = { A, B, E };
+    const E = EVENINGS[night2.nights[s % night2.nights.length].id].t.replace(/^The/, "the"), more = { A, B, E };
+    if (!gone) return ENDS.late.map((t) => fill(t, X, more));
     if (gone === X && X === YOU) {
       const w = [0, 1].map((e) => {
         const n = Object.values(night2.nights[e].notes).find((n2) => n2.w === YOU);
@@ -3087,19 +3097,19 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
   const CARD = (i) => Big(i + 2) * Big(i + 2);
   const G2 = Big(4);
   const memo = {};
-  function baseNight(seed, seats2) {
-    const k = seed + seats2.join();
+  function baseNight(seed, seats2, E = 3) {
+    const k = seed + seats2.join() + E;
     if (memo.k === k) return memo.b;
     for (let i = 0; ; i++) {
-      const b = dealBase(seed + i * 7907 | 0, seats2);
+      const b = dealBase(seed + i * 7907 | 0, seats2, E);
       if (b.nights.every((v) => seats2.every((x) => seats2.every((p) => x === p || ways(v.notes, seats2, x, p).length)))) {
         memo.k = k;
         return memo.b = b;
       }
     }
   }
-  function dealBase(seed, seats2) {
-    const r = rng(seed), evs = shuffle(r, Object.keys(EVENINGS)).slice(0, 3);
+  function dealBase(seed, seats2, E) {
+    const r = rng(seed), evs = shuffle(r, Object.keys(EVENINGS)).slice(0, E);
     const nights = evs.map((id) => {
       const where = {}, sp = shuffle(r, [0, 1, 2]), N = {};
       shuffle(r, seats2).forEach((g, i) => where[g] = sp[i % 3]);
@@ -3148,7 +3158,9 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
   }
   const ROUND1 = 96 + 14, ROUND2 = 14;
   function secretState(start, list, me, mine) {
-    const ids = start.players.map((p) => p.id), seatOf = Object.fromEntries(start.players.map((p) => [p.id, p.g])), n = ids.length, mi = ids.indexOf(me), my = seatOf[me], base = baseNight(start.seed, start.seats);
+    const ids = start.players.map((p) => p.id), seatOf = Object.fromEntries(start.players.map((p) => [p.id, p.g])), n = ids.length, mi = ids.indexOf(me), my = seatOf[me], evs = start.evs || 3, base = baseNight(start.seed, start.seats, evs);
+    const late = list.some((m) => m.k === "time"), closed = list.findIndex((m) => m.k === "close");
+    let deck, keys = {};
     const sec = (l) => sha(mine.key + "|" + start.no + "|" + l), owe = [], G = { ids, seatOf, base, my, owe, phase: "deal", evs: [], role: null };
     const all = (k, f = () => true) => {
       const o = {};
@@ -3156,10 +3168,11 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
       return o;
     }, full = (o) => Object.keys(o).length === n;
     const give = (m) => {
-      if (mi >= 0) owe.push(m);
+      if (mi >= 0 && (!late || m.k === "open" || m.k === "show")) owe.push(m);
       return G;
     };
     const wait = (o) => {
+      if (late) return finish();
       G.waiting = ids.filter((i) => !(i in o));
       return G;
     };
@@ -3167,7 +3180,7 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
     if (!pub[me] && mi >= 0) give({ k: "pub", v: hex(pow(G2, priv)) });
     if (!full(pub)) return wait(pub);
     const A = expo(sec("a")), ex = [...Array(n)].map((_, j) => expo(sec("b" + j)));
-    let deck = ids.map((_, i) => hex(CARD(i)));
+    deck = ids.map((_, i) => hex(CARD(i)));
     for (const pass of [1, 2]) for (let i = 0; i < n; i++) {
       const m = list.find((m2) => m2.k === "deck" + pass && m2.from === ids[i] && Array.isArray(m2.d) && m2.d.length === n && m2.d.every(okNum));
       if (m) {
@@ -3175,10 +3188,9 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
         continue;
       }
       if (i === mi) give({ k: "deck" + pass, d: pass === 1 ? shuffle(rng(parseInt(sec("shuf").slice(0, 8), 16)), deck.map((c) => hex(pow(num(c), A)))) : deck.map((c, j) => hex(pow(pow(num(c), inv(A, MQ)), ex[j]))) });
-      G.waiting = [ids[i]];
-      return G;
+      return wait(Object.fromEntries(ids.filter((d) => d !== ids[i]).map((d) => [d, 1])));
     }
-    const keys = all("keys", (m) => Array.isArray(m.d) && m.d.length === n);
+    keys = all("keys", (m) => Array.isArray(m.d) && m.d.length === n);
     if (!keys[me] && mi >= 0) give({ k: "keys", d: ex.map((x, j) => j === mi ? "" : hex(inv(x, MQ))) });
     if (!full(keys)) return wait(keys);
     const openCard = (j, own) => {
@@ -3203,7 +3215,7 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
       return t;
     };
     const enc = (c) => c ? [start.seats.indexOf(c[0]) + 1, c[1]] : [0, 0], dec = (b) => b[0] >= 1 && b[0] <= 7 ? [start.seats[b[0] - 1], b[1] & 3] : null;
-    for (let e = 0; e < 3; e++) {
+    for (let e = 0; e < evs; e++) {
       const E = { e, told: [], npc: null, mem: null };
       G.evs.push(E);
       G.e = e;
@@ -3275,12 +3287,31 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
     if (!O[me] && mi >= 0) give({ k: "open", g: mv, salt: sec("salt") });
     if (!full(O)) return wait(O);
     const W = all("show", (m) => okNum(m.v) && Array.isArray(m.p));
-    if (!W[me] && mi >= 0) give({ k: "show", v: hex(inv(ex[mi], MQ)), p: [0, 1, 2].map((e) => mine.picks[start.no + "." + e]) });
+    if (!W[me] && mi >= 0) give({ k: "show", v: hex(inv(ex[mi], MQ)), p: base.nights.map((_, e) => mine.picks[start.no + "." + e]) });
     if (!full(W)) return wait(W);
-    const xi = ids.findIndex((id, j) => openCard(j, num(W[id].v)) === CARD(0)), tally = {};
-    for (const m of Object.values(O)) tally[m.g] = (tally[m.g] || 0) + 1;
-    const top = Math.max(...Object.values(tally)), first = Object.keys(tally).filter((g) => tally[g] === top);
-    return Object.assign(G, { phase: "end", waiting: [], extra: seatOf[ids[xi]], extraId: ids[xi], framed: xi < 0 ? [] : W[ids[xi]].p, votes: ids.map((id) => [seatOf[id], O[id].g]), gone: first.length === 1 ? first[0] : null });
+    return end2(ids.findIndex((id, j) => openCard(j, num(W[id].v)) === CARD(0)), O, W);
+    function finish() {
+      const V3 = all("vote", (m) => typeof m.h === "string"), mv2 = mine.picks[start.no + ".v"], dealt = full(keys);
+      const O2 = all("open", (m) => V3[m.from] && sha(m.salt + m.g) === V3[m.from].h && Object.values(seatOf).includes(m.g) && (closed < 0 || list.indexOf(m) < closed)), W2 = all("show", (m) => okNum(m.v) && Array.isArray(m.p));
+      if (V3[me] && !O2[me] && mv2) give({ k: "open", g: mv2, salt: sec("salt") });
+      if (mi >= 0 && dealt && !W2[me]) give({ k: "show", v: hex(inv(ex[mi], MQ)), p: base.nights.map((_, e) => mine.picks[start.no + "." + e]) });
+      if (closed < 0 && !(dealt && full(W2) && Object.keys(V3).every((i) => i in O2))) {
+        G.phase = "late";
+        G.waiting = [];
+        return G;
+      }
+      let xi = dealt ? ids.findIndex((id, j) => W2[id] && openCard(j, num(W2[id].v)) === CARD(0)) : -1;
+      const quiet = ids.filter((i) => !W2[i]);
+      if (xi < 0 && dealt && quiet.length === 1) xi = ids.indexOf(quiet[0]);
+      G.quiet = dealt ? quiet : [];
+      return end2(xi, O2, W2);
+    }
+    function end2(xi, O2, W2) {
+      const tally = {};
+      for (const m of Object.values(O2)) tally[m.g] = (tally[m.g] || 0) + 1;
+      const top = Math.max(0, ...Object.values(tally)), first = Object.keys(tally).filter((g) => tally[g] === top);
+      return Object.assign(G, { phase: "end", waiting: [], extra: xi < 0 ? null : seatOf[ids[xi]], extraId: ids[xi], framed: xi < 0 || !W2[ids[xi]] ? [] : W2[ids[xi]].p, votes: ids.filter((id) => O2[id]).map((id) => [seatOf[id], O2[id].g]), gone: first.length === 1 ? first[0] : null });
+    }
   }
   const $ = (i) => document.getElementById(i), OLD = "one-too-many", KEY = ONLINE ? OLD + "-online" : OLD;
   try {
@@ -3297,10 +3328,12 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
     }
   };
   let night, st, face = null, view = "talk", sel = [], fit = false;
-  const LONG = 12;
-  function deal() {
-    const n = S.n + 1, you = !!S.taught && (n >= 5 && !S.seen && (n === 5 || Math.random() < 0.3) || n > 5 && S.seen && Math.random() < 0.08);
-    S.cur = { n, seed: Math.random() * 2 ** 31 | 0, opts: { slips: S.streak > 1 ? 2 : 1, avoid: S.lost.slice(-3), notExtra: S.last, you }, candle: LONG - Math.min(S.streak, 2), moves: [], sat: 0 };
+  const LENGTHS = { blitz: ["Blitz", "5 minutes", "8 minutes"], short: ["Short", "about 8 minutes", "about 15 minutes"], full: ["Full", "about 15 minutes", "about 30 minutes"] };
+  const lenOf = (c) => LENS[c && c.len] ? c.len : "full", evenings = (n) => ["", "one old evening", "two old evenings", "three old evenings"][n];
+  const lengths = (now, on) => '<fieldset class="lens"><legend>How long have you got?</legend>'.concat(Object.entries(LENGTHS).map(([k, t]) => '<button data-len="'.concat(k, '" aria-pressed="').concat(k === now, '"><b>').concat(t[0], "</b><span>").concat(t[on ? 2 : 1], "</span></button>")).join(""), '</fieldset><p class="beat">').concat(now === "blitz" ? "One old evening and as many questions as you like, but the clock won’t stop." : "".concat(now === "short" ? "Two old evenings and 11" : "Three old evenings and 12", " questions").concat(on ? " in a hunt together" : "", ". No clock."), "</p>");
+  function deal(len = LENS[S.len] ? S.len : "short") {
+    const n = S.n + 1, L = LENS[len], you = !!S.taught && L.evs > 1 && (n >= 5 && !S.seen && (n === 5 || Math.random() < 0.3) || n > 5 && S.seen && Math.random() < 0.08);
+    S.cur = { n, seed: Math.random() * 2 ** 31 | 0, len, after: S.cur && S.cur.after, opts: { slips: L.evs > 2 && S.streak > 1 ? 2 : 1, avoid: S.lost.slice(-3), notExtra: S.last, you, evs: L.evs }, candle: L.q - (L.evs > 2 ? Math.min(S.streak, 2) : 0), moves: [], sat: 0 };
     keep();
   }
   const NEW = { n: 0, streak: 0, found: 0, lost: [], last: null, seen: 0, cur: null };
@@ -3316,7 +3349,7 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
     if (!GUESTS[S.last] && S.last !== YOU) S.last = null;
     for (const k of ["n", "streak", "found"]) if (!(S[k] >= 0)) S[k] = 0;
     try {
-      if (!S.cur || !Array.isArray(S.cur.moves) || !(S.cur.candle > 0)) throw 0;
+      if (!S.cur || !Array.isArray(S.cur.moves) || !(S.cur.candle > 0) || !S.cur.sat && !S.cur.len) throw 0;
       load();
     } catch {
       deal();
@@ -3343,7 +3376,7 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
         if (night.extra === YOU) S.seen = 1;
       } else {
         S.streak = 0;
-        if (m.g !== YOU) S.lost.push(m.g);
+        if (m.g && m.g !== YOU) S.lost.push(m.g);
       }
     }
     keep();
@@ -3358,10 +3391,39 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
     const half = 3;
     $("seats").innerHTML = night.seats.map((g, i) => '<button class="seat" data-g="'.concat(g, '" style="--sx:').concat((i <= half ? -1 : 1) * 16, '%"><span class="shade"></span>').concat(bust(g, i <= half ? -1 : 1), "<b>").concat(GUESTS[g].n).concat(table ? table.tag(g) : "", "</b></button>")).join("");
   }
+  const ticking = () => table ? table.ends && table.ends() : S.cur.sat && !st.over && LENS[lenOf(S.cur)].time ? S.cur.t0 + LENS[lenOf(S.cur)].time * 1e3 : 0;
+  const total = () => 1e3 * (table ? LENS.blitz.timeOn : LENS.blitz.time);
+  const burnt = () => {
+    var _a;
+    const e = ticking();
+    return e ? Math.max(0, Math.min(1, (e - Date.now()) / total())) : (_a = st.frac) != null ? _a : LENS[lenOf(S.cur)].time ? st.over ? 0 : 1 : st.left / LENS[lenOf(S.cur)].q;
+  };
+  function showClock() {
+    const e = ticking(), c = $("clock"), left2 = Math.max(0, Math.ceil((e - Date.now()) / 1e3));
+    c.hidden = !e;
+    if (!e) return left2;
+    c.textContent = "".concat(Math.floor(left2 / 60), ":").concat(String(left2 % 60).padStart(2, "0"));
+    c.className = left2 <= 30 ? "soon" : "";
+    if (left2 % 5 === 0) $("room").style.setProperty("--candle", burnt());
+    return left2;
+  }
+  setInterval(() => {
+    if (!S || !ticking()) return;
+    const left2 = showClock();
+    if (table) return table.tick();
+    if (left2 > 0) return;
+    move({ t: "time" });
+    $("help").open && shut();
+    view = "end";
+    sel = [];
+    face = null;
+    draw();
+  }, 500);
   function room() {
     const lead = view === "talk" && face && S.cur.sat ? face : null, li = night.seats.indexOf(lead);
-    $("room").className = [lead && "talking", view === "leave" && "pick", !st.left && !st.over && "out", st.over && st.gone !== YOU && "six"].filter(Boolean).join(" ");
-    $("room").style.setProperty("--candle", st.left / LONG);
+    $("room").className = [lead && "talking", view === "leave" && "pick", !st.left && !st.over && "out", st.over && st.gone && st.gone !== YOU && "six"].filter(Boolean).join(" ");
+    $("room").style.setProperty("--candle", burnt());
+    showClock();
     [...$("seats").children].forEach((b, i) => {
       const g = b.dataset.g;
       b.classList.toggle("on", g === face && (view === "talk" || view === "leave"));
@@ -3384,30 +3446,31 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
       box.innerHTML = table.notes();
       return;
     }
-    box.innerHTML = "<header><h2>What they remember</h2><p>Three evenings, years before any of them met you. When two memories don’t agree, tap both.</p></header>" + night.nights.map((v, e) => "<section><h3>".concat(evt(e).t, "</h3>").concat(st.notes[e].length ? "<ul>".concat(st.notes[e].map((g) => '<li><button id="n'.concat(e).concat(g, '" data-e="').concat(e, '" data-n="').concat(g, '" aria-pressed="').concat(sel.some((s) => s.e === e && s.g === g), '">').concat(note(e, g), "</button></li>")).join(""), "</ul>") : '<p class="none">You haven’t asked anyone about it yet.</p>', "</section>")).join("");
+    box.innerHTML = "<header><h2>What they remember</h2><p>".concat(evenings(night.nights.length).replace("old ", "").replace(/^./, (c) => c.toUpperCase()), ", years before any of them met you. When two memories don’t agree, tap both.</p></header>") + night.nights.map((v, e) => "<section><h3>".concat(evt(e).t, "</h3>").concat(st.notes[e].length ? "<ul>".concat(st.notes[e].map((g) => '<li><button id="n'.concat(e).concat(g, '" data-e="').concat(e, '" data-n="').concat(g, '" aria-pressed="').concat(sel.some((s) => s.e === e && s.g === g), '">').concat(note(e, g), "</button></li>")).join(""), "</ul>") : '<p class="none">You haven’t asked anyone about it yet.</p>', "</section>")).join("");
   }
+  const blitz = () => !!LENS[lenOf(S.cur)].time;
   function pair() {
     const p = $("pair");
     p.hidden = sel.length < 2;
     if (p.hidden) return;
     const [a, b] = sel, done = st.done[a.e + [a.g, b.g].sort().join()];
-    p.firstElementChild.innerHTML = "<span>".concat(done ? "You’ve already put these two side by side." : !st.left ? "The candle’s out. There’s no time left for this." : "".concat(name(a.g), " and ").concat(name(b.g), ", on ").concat(evt(a.e).t.replace(/^The/, "the")), '</span><span class="row">').concat(done || !st.left ? "" : '<button class="go" id="put">Put them side by side <span>(uses 1 question)</span></button>', '<button class="quiet" id="unpair">Never mind</button></span>');
+    p.firstElementChild.innerHTML = "<span>".concat(done ? "You’ve already put these two side by side." : !st.left ? "The candle’s out. There’s no time left for this." : "".concat(name(a.g), " and ").concat(name(b.g), ", on ").concat(evt(a.e).t.replace(/^The/, "the")), '</span><span class="row">').concat(done || !st.left ? "" : '<button class="go" id="put">Put them side by side' + (blitz() ? "" : " <span>(uses 1 question)</span>") + "</button>", '<button class="quiet" id="unpair">Never mind</button></span>');
   }
   const head = (g) => '<div class="who">'.concat(bust(g, 0), '<div><h2 tabindex="-1" id="top">').concat(GUESTS[g].n, "</h2><p>").concat(GUESTS[g].who, "</p></div></div>");
   const asks = (g) => '<div class="asks">'.concat(night.nights.map((v, e) => {
     const had = st.heard[e + g];
     return had ? '<button class="had" data-re="'.concat(e, '">').concat(evt(e).t, "<small>Hear it again</small></button>") : st.left ? '<button data-ask="'.concat(e, '">').concat(evt(e).t, "<small>").concat(evt(e).q, "</small></button>") : "";
   }).join(""), "</div>");
-  const bar = () => "".concat(table ? table.bar() : "", '<div id="bar"><span>').concat(st.left ? "<strong>".concat(many(st.left, "question"), "</strong> left") : "<strong>The candle’s out.</strong> Somebody has to leave.", '</span><span class="row"><button class="quiet" data-h="1">How to play</button>').concat(friends(), '<button class="quiet" id="leave">Ask someone to leave</button></span></div>');
+  const bar = () => "".concat(table ? table.bar() : "", '<div id="bar"><span>').concat(blitz() ? "Ask as much as you like, before the clock runs out." : st.left ? "<strong>".concat(many(st.left, "question"), "</strong> left") : "<strong>The candle’s out.</strong> Somebody has to leave.", '</span><span class="row"><button class="quiet" data-h="1">How to play</button>').concat(friends(), '<button class="quiet" id="leave">Ask someone to leave</button></span></div>');
   const lines = (L) => L.map((l) => l.who ? '<p class="line say"><b>'.concat(name(l.who), "</b>“").concat(quote(l.t), "”</p>") : '<p class="beat">'.concat(l.t, "</p>")).join("");
   const quote = (t) => t.replace(/“/g, "‘").replace(/”/g, "’");
   function hall() {
     const k = S.cur.moves.length;
-    return !st.over && (k === 3 || k === 7 || k === 10) ? '<p class="beat">'.concat(nth(SAY.hall, night.say + k), "</p>") : "";
+    return !blitz() && !st.over && (k === 3 || k === 7 || k === 10) ? '<p class="beat">'.concat(nth(SAY.hall, night.say + k), "</p>") : "";
   }
   const hinting = () => table ? table.hints : !S.taught;
   const open_ = () => {
-    for (let e = 0; e < 3; e++) for (const a of st.notes[e]) for (const b of st.notes[e]) {
+    for (let e = 0; e < st.notes.length; e++) for (const a of st.notes[e]) for (const b of st.notes[e]) {
       if (a >= b || st.done[e + [a, b].sort().join()]) continue;
       const x = clash(st.now[e][a], st.now[e][b])[0];
       if (x && x !== YOU && !(st.firm || []).includes(x)) return { e, a, b, x };
@@ -3436,12 +3499,15 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
         const w = (g) => at(c.e, puts(st.now[c.e][g])[c.x]);
         t = "These don’t agree. On ".concat(evt(c.e).t.replace(/^The/, "the"), ", ").concat(c.a === c.x ? name(c.a) + " says " + PRO[GUESTS[c.a].p][0] + " was" : name(c.a) + " has " + name(c.x), " ").concat(w(c.a), ", and ").concat(c.b === c.x ? name(c.b) + " says " + PRO[GUESTS[c.b].p][0] + " was" : name(c.b) + " has " + name(c.x), " ").concat(w(c.b), ". Tap both of those notes, then put them side by side.");
       } else if (c) t = "Somebody’s in two places on ".concat(evt(c.e).t.replace(/^The/, "the"), ". Can you see who? Tap the two notes that don’t agree.");
-      else if (!most) t = face ? "Pick one of the three evenings to ask ".concat(name(face), " about. Then ask other people about the same one.") : "Start with anybody.";
+      else if (!most) t = face ? asked.length < 2 ? "Ask ".concat(name(face), " about it. Then ask other people about the same evening.") : "Pick one evening to ask ".concat(name(face), " about. Then ask other people about the same one.") : "Start with anybody.";
       else t = "Now ask other people about ".concat(evt(e).t.replace(/^The/, "the"), ", and stay on that one evening until two of them don’t agree.");
     }
     return '<p class="hint"><b>'.concat(what && what.put ? "What that tells you" : "What to do next", "</b>").concat(t, "</p>");
   }
-  const RULES = () => "<p><strong>Find the one guest who wasn’t invited, and ask them to leave.</strong> You get one try.</p>\n<h3>What you do</h3><ol><li>Ask guests where they were on three old evenings.</li><li>Look in your notes for somebody who’s in two different places on the same evening.</li><li>Tap those two notes and put them side by side, to see who gives way.</li><li>When you’re sure, press “Ask someone to leave”.</li></ol>\n<h3>What it means</h3><ul><li><b>One of them gives way:</b> it was an honest mix-up.</li><li><b>Somebody’s wrong about where they were themselves, and won’t admit it:</b> they’re lying, but over something of their own. They were invited.</li><li><b>Two people are both certain about the same person, in different places:</b> that person’s the extra guest.</li></ul>\n<h3>Worth knowing</h3><ul><li>The extra guest is always remembered right beside whoever’s talking. Anybody who was seen somewhere else, from a distance, was really there.</li><li>Each night has one liar and one or two mix-ups, so don’t send out the first person who looks wrong.</li><li>Asking uses up one question. So does putting two notes side by side. Hearing something again is free.</li></ul>";
+  const RULES = () => {
+    const E = night.nights.length, B = blitz();
+    return "<p><strong>Find the one guest who wasn’t invited, and ask them to leave.</strong> You get one try.</p>\n<h3>What you do</h3><ol><li>Ask guests where they were on ".concat(evenings(E), ".</li><li>Look in your notes for somebody who’s in two different places on the same evening.</li><li>Tap those two notes and put them side by side, to see who gives way.</li><li>When you’re sure, press “Ask someone to leave”.</li></ol>\n<h3>What it means</h3><ul><li><b>One of them gives way:</b> it was an honest mix-up.</li><li><b>Somebody’s wrong about where they were themselves, and won’t admit it:</b> they’re lying, but over something of their own. They were invited.</li><li><b>Two people are both certain about the same person, in different places:</b> that person’s the extra guest.</li></ul>\n<h3>Worth knowing</h3><ul><li>The extra guest is always remembered right beside whoever’s talking. Anybody who was seen somewhere else, from a distance, was really there.</li><li>").concat(E === 1 ? "One other person’s wrong too. They’re either lying about something of their own or honestly mixed up, so" : "Each night has one liar and ".concat(E === 2 ? "one mix-up" : "one or two mix-ups", ", so"), " don’t send out the first person who looks wrong.</li><li>").concat(B ? "The clock gives you ".concat(table ? 8 : 5, " minutes, and it doesn’t stop. ").concat(table ? "When it runs out, whoever has the most votes leaves. If it’s a tie, nobody does." : "If it runs out, nobody leaves, and you’ve lost.") : "Asking uses up one question. So does putting two notes side by side. Hearing something again is free.", "</li></ul>");
+  };
   function help() {
     const D = $("help"), R2 = table && table.rules && table.rules();
     D.firstElementChild.innerHTML = '<h2 tabindex="-1">How to play</h2>'.concat(R2 || RULES(), '<div class="row"><button class="go" id="shut">Back to the table</button>').concat(R2 ? "" : '<button class="quiet" id="hints">'.concat(hinting() ? "Turn the hints off" : "Turn the hints on", "</button>"), "</div>");
@@ -3475,7 +3541,7 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
       return;
     }
     if (view === "leave") {
-      const ask = (h, t, out, yes) => "".concat(h, '<p class="say">').concat(t, " ").concat(table ? "It happens once you’ve all voted and most of you agree." : "You only get to do this once.", '</p><div class="row"><button class="go" data-out="').concat(out, '">').concat(table ? "Vote for " + (out === YOU ? "me" : name(out)) : yes, '</button><button class="quiet" id="stay">Not yet</button></div>');
+      const ask = (h, t, out, yes) => "".concat(h, '<p class="say">').concat(t, " ").concat(table ? "It happens once you’ve all voted and most of you agree".concat(blitz() ? ", or when the clock runs out" : "", ".") : "You only get to do this once.", '</p><div class="row"><button class="go" data-out="').concat(out, '">').concat(table ? "Vote for " + (out === YOU ? "me" : name(out)) : yes, '</button><button class="quiet" id="stay">Not yet</button></div>');
       T.innerHTML = bar() + (face === YOU ? ask('<h2 tabindex="-1" id="top">Your own chair</h2>', "You could get up now, and leave the seven of them to it.", YOU, "Yes, I’ll go") : face ? ask(head(face), "Ask ".concat(GUESTS[face].n, " to leave?"), face, "Yes, ask ".concat(GUESTS[face].n, " to leave")) : '<h2 tabindex="-1" id="top">Who wasn’t invited?</h2><p class="say">Choose somebody at the table. If you’re wrong, one of your friends goes out into the snow, and the other one stays.</p><div class="row"><button class="quiet" id="stay">Not yet</button>'.concat(table ? "" : '<button class="quiet" data-g="you">It’s me. I’ll go.</button>', "</div>"));
       return;
     }
@@ -3495,25 +3561,25 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
     return s ? '<button data-o="seat" data-v="'.concat(s.code, '"><b>Back to table ').concat(s.code, "</b><span>Your seat’s still yours.</span></button>") : "";
   };
   function home() {
-    const n = S.cur.n, own = st.over ? "Night ".concat(n, " is over. See how it ended, or start the next one.") : S.cur.sat ? "Carry on with night ".concat(n, ". You’ve ").concat(st.left ? many(st.left, "question") + " left" : "no questions left, and somebody has to leave", ".") : n > 1 ? "Start night ".concat(n, ".") : "Seven guests, and you ask the questions.";
+    const n = S.cur.n, own = st.over ? "Night ".concat(n, " is over. See how it ended, or start the next one.") : S.cur.sat ? blitz() ? "Carry on with night ".concat(n, ". The clock’s still running.") : "Carry on with night ".concat(n, ". You’ve ").concat(st.left ? many(st.left, "question") + " left" : "no questions left, and somebody has to leave", ".") : n > 1 ? "Start night ".concat(n, ".") : "Seven guests, and you ask the questions.";
     return '<h1 tabindex="-1" id="top">One too many</h1><p class="say">Seven people came to dinner. Only six were invited.</p>\n<div class="modes">'.concat(back(), '<button data-o="door"><b>Play with friends</b><span>Open a table and give them its code, or join theirs. You’ll need the internet.</span></button><button id="own"><b>Play on your own</b><span>').concat(own, "</span></button></div>").concat(ledger());
   }
   function intro() {
     const n = S.cur.n, lost = S.lost.length, again = n > 1;
-    const first = '<p class="say">You invited six people to dinner. There are seven at the table, and you remember inviting every one of them.</p>\n<p class="goal">Find the one who wasn’t invited, and ask them to leave.</p>\n<p>They’ve been friends for years, since long before any of them met you. Whoever wasn’t invited has got into everybody’s memories, and can’t keep the places straight. So ask them all about the same evening, and look for somebody who’s remembered in two places at once.</p>\n<p>Take care, though. People do mix things up, and people do lie about themselves. You get one try.</p>';
-    const more = '<p class="say">'.concat(S.cur.after === "lost" ? "Six invitations again. You’ve a feeling that the table used to be longer." : S.cur.after === "found" ? "Six invitations, six places, and you counted them twice. When you come back from the kitchen there are seven." : "You invited six people. There are seven.", "</p>\n<p>Find the one who wasn’t invited, and ask them to leave. ").concat(S.cur.candle < LONG ? "The candle’s a little shorter tonight." : "There’s a new candle.", "</p>");
-    return '<h1 tabindex="-1" id="top">'.concat(again ? "Night " + n : "One too many", "</h1>").concat(again ? more : first, '<div class="row"><button class="go" id="sit">Sit down to dinner</button><button class="quiet" data-h="1">How to play</button>').concat(friends(), "</div>").concat(ledger());
+    const first = '<p class="say">You invited six people to dinner. There are seven at the table, and you remember inviting every one of them.</p>\n<p class="goal">Find the one who wasn’t invited, and ask them to leave.</p>\n<p>They’ve been friends for years, since long before any of them met you. Whoever wasn’t invited has got into everybody’s memories, and can’t keep the places straight. So ask them all about '.concat(S.cur.opts.evs === 1 ? "one old evening" : "the same evening", ", and look for somebody who’s remembered in two places at once.</p>\n<p>Take care, though. People do mix things up, and people do lie about themselves. You get one try.</p>");
+    const more = '<p class="say">'.concat(S.cur.after === "lost" ? "Six invitations again. You’ve a feeling that the table used to be longer." : S.cur.after === "found" ? "Six invitations, six places, and you counted them twice. When you come back from the kitchen there are seven." : "You invited six people. There are seven.", "</p>\n<p>Find the one who wasn’t invited, and ask them to leave. ").concat(S.cur.candle < LENS[lenOf(S.cur)].q ? "The candle’s a little shorter tonight." : "There’s a new candle.", "</p>");
+    return '<h1 tabindex="-1" id="top">'.concat(again ? "Night " + n : "One too many", "</h1>").concat(again ? more : first).concat(lengths(lenOf(S.cur)), '<div class="row"><button class="go" id="sit">Sit down to dinner</button><button class="quiet" data-h="1">How to play</button>').concat(friends(), "</div>").concat(ledger());
   }
   const ledger = () => S.n && !table ? '<p class="ledger">'.concat(many(S.n, "night"), ". ").concat(S.found ? "You’ve been right " + (S.found === 1 ? "once" : S.found === 2 ? "twice" : S.found + " times") : "You haven’t been right yet", ".").concat(S.lost.length ? " You don’t know anybody called ".concat([...new Set(S.lost)].map(name).join(" or "), ".") : "", "</p>") : "";
   function end() {
     const found = st.over === "found", x = st.gone;
-    const h = found ? x === YOU ? "Seven were invited" : "".concat(name(x), " wasn’t invited") : x === YOU ? "You leave your own table" : night.extra === YOU ? "".concat(name(x), " was invited") : "".concat(name(x), " was invited");
-    return '<div class="end"><h1 tabindex="-1" id="top">'.concat(h, '</h1><p class="goal">').concat(found ? "You were right." : night.extra === YOU ? "You were wrong." : "You were wrong. It was ".concat(name(night.extra), "."), "</p>").concat(ending(night, x).map((t) => "<p>".concat(t, "</p>")).join("")).concat(gaveAway(), "</div>").concat(fit ? how() : "", '<div class="row">').concat(table ? table.again() : '<button class="go" id="next">Lay the table again</button>').concat(fit ? "" : '<button class="quiet" id="how">How it fitted together</button>').concat(friends(), "</div>").concat(ledger());
+    const h = !x ? "The candle’s out" : found ? x === YOU ? "Seven were invited" : "".concat(name(x), " wasn’t invited") : x === YOU ? "You leave your own table" : night.extra === YOU ? "".concat(name(x), " was invited") : "".concat(name(x), " was invited");
+    return '<div class="end"><h1 tabindex="-1" id="top">'.concat(h, '</h1><p class="goal">').concat(found ? "You were right." : !x ? "You ran out of time. It was ".concat(name(night.extra), ".") : night.extra === YOU ? "You were wrong." : "You were wrong. It was ".concat(name(night.extra), "."), "</p>").concat(ending(night, x).map((t) => "<p>".concat(t, "</p>")).join("")).concat(gaveAway(), "</div>").concat(fit ? how() : "", '<div class="row">').concat(table ? table.again() : '<button class="go" id="next">Lay the table again</button>').concat(fit ? "" : '<button class="quiet" id="how">How it fitted together</button>').concat(friends(), "</div>").concat(ledger());
   }
   function gaveAway() {
     const X = night.extra;
     if (X === YOU && st.over !== "found") return "";
-    for (let e = 0; e < 3; e++) {
+    for (let e = 0; e < night.nights.length; e++) {
       const w = Object.values(night.nights[e].notes).filter((n) => n.w === X), a = w[0], b = w.find((n) => n.at !== a.at);
       if (b) return '<p class="hint"><b>What gave '.concat(X === YOU ? "you" : name(X), " away</b>On ").concat(evt(e).t.replace(/^The/, "the"), ", ").concat(name(a.by), " had ").concat(X === YOU ? "you" : name(X), " ").concat(at(e, a.at), " and ").concat(name(b.by), " had ").concat(X === YOU ? "you" : name(X), " ").concat(at(e, b.at), ", at the same moment.</p>");
     }
@@ -3566,8 +3632,20 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
       face = null;
       return draw();
     }
+    if (d.len) {
+      if (table) return table.length(d.len);
+      S.len = d.len;
+      deal(d.len);
+      load();
+      face = null;
+      seats();
+      draw("still", false);
+      const f = document.querySelector("[data-len=".concat(d.len, "]"));
+      return f && f.focus({ preventScroll: true });
+    }
     if (b.id === "sit") {
       S.cur.sat = 1;
+      S.cur.t0 = Date.now();
       keep();
       face = null;
       return draw();
@@ -3594,7 +3672,7 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
     }
     if (b.id === "next") {
       const o = st.over;
-      deal();
+      deal(LENS[S.len] ? S.len : void 0);
       S.cur.after = o;
       keep();
       load();
@@ -3682,7 +3760,7 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
       return null;
     }
   };
-  const SEAT = "otm-seat-", HOLD = "otm-tab-", TAB = random(6), WEEK = 6e8, V = 2;
+  const SEAT = "otm-seat-", HOLD = "otm-tab-", TAB = random(6), WEEK = 6e8, V = 3;
   const seat = (code) => {
     const s = jsonSafe(() => JSON.parse(localStorage.getItem(SEAT + code)));
     return s && s.token && s.key && s.code === code ? s : null;
@@ -3858,7 +3936,7 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
         if (t - c.last > 16e3) {
           c.close();
           dropped(c);
-        } else jsonSafe(() => tx(c, { ping: 1 }));
+        } else jsonSafe(() => tx(c, { ping: 1, left: left() }));
       }
     }, 4e3);
   }
@@ -4092,7 +4170,7 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
     if (d.bye) return dropped(c);
     if (typeof d.hello !== "string" && !(c.pid && R.conns.get(c.pid) === c)) return d.who ? 0 : tx(c, { who: 1 });
     if (d.ping) {
-      if (d.n < R.log.length && Date.now() - R.wrote > 3e3) tx(c, { all: R.log, v: V });
+      if (d.n < R.log.length && Date.now() - R.wrote > 3e3) tx(c, { all: R.log, v: V, left: left() });
       return;
     }
     if (typeof d.hello === "string") {
@@ -4104,7 +4182,7 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
       }
       const T = room_(), known = T.people[id] && !T.people[id].out;
       if (!known && T.all.filter((p) => p.here).length >= MAX) return tx(c, { full: 1 });
-      if (known && T.people[id].here && c.pid === id && R.conns.get(id) === c) return tx(c, { all: R.log, v: V });
+      if (known && T.people[id].here && c.pid === id && R.conns.get(id) === c) return tx(c, { all: R.log, v: V, left: left() });
       const old = R.conns.get(id);
       if (old && old !== c && old.go === d.go && old.open) return;
       c.pid = id;
@@ -4113,9 +4191,9 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
       if (old && old !== c) old.close();
       if (!known) append({ k: "join", id, name: String(d.name || "Somebody").slice(0, 14) });
       else if (!T.people[id].here) append({ k: "back", id });
-      return tx(c, { all: R.log, v: V });
+      return tx(c, { all: R.log, v: V, left: left() });
     }
-    if (d.more && c.pid) return tx(c, { all: R.log, v: V });
+    if (d.more && c.pid) return tx(c, { all: R.log, v: V, left: left() });
     if (c.pid && R.conns.get(c.pid) === c && d.put && FROM_GUESTS.includes(d.put.k) && JSON.stringify(d.put).length < 6e3) append({ ...d.put, from: c.pid });
   }
   function dropped(c) {
@@ -4124,14 +4202,24 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
       append({ k: "gone", id: c.pid });
     }
   }
+  const lastOf = () => {
+    for (let i = R.log.length - 1; i >= 0; i--) if (R.log[i].k === "start" || R.log[i].k === "lobby") return R.log[i];
+  }, left = () => {
+    const s = lastOf();
+    return s && s.len === "blitz" ? s.t0 + LENS.blitz.timeOn * 1e3 - Date.now() : void 0;
+  };
   function append(m) {
     R.log.push(m);
     R.wrote = Date.now();
     saveRoom();
-    for (const c of R.conns.values()) jsonSafe(() => tx(c, { add: m, i: R.log.length - 1 }));
+    for (const c of R.conns.values()) jsonSafe(() => tx(c, { add: m, i: R.log.length - 1, left: left() }));
     sync();
   }
   function guestGot(d) {
+    if (typeof d.left === "number") {
+      const t = Date.now() + d.left;
+      if (!(Math.abs(t - R.ends) < 1500)) R.ends = t;
+    }
     if (d.full) return leave("That table’s full. Seven is the most it seats.");
     if (d.out) return leave("The host has taken you off the table. You can join again with the same code.");
     if (d.old || d.all && d.v !== V) return leave("You and the host have different copies of the game. ".concat((d.old || 0) > V ? "Reload this page to get the newer one." : "Ask the host to reload theirs, and then join again."));
@@ -4195,8 +4283,46 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
     return T;
   }
   const TABLE = {
+    ends: () => {
+      if (!R || !R.T || !R.T.start || R.T.start.len !== "blitz" || R.over) return 0;
+      if (R.host) R.ends = Date.now() + left();
+      return R.ends || 0;
+    },
+    tick: () => {
+      const r = R, T = r.T, ms = r.ends - Date.now(), has = (k) => T.list.some((m) => m.k === k), G = r.G;
+      if (!r.live && r.host) return;
+      if (T.start.mode === "together") {
+        if (r.host) {
+          if (ms <= 0 && !has("time")) append({ k: "time" });
+        } else if (ms < -3e3 && !r.called) {
+          r.called = true;
+          sync();
+        }
+        return;
+      }
+      if (r.host && ms <= 0 && !has("time")) return append({ k: "time" });
+      if (r.host && ms < -4e3 && !has("close")) return append({ k: "close" });
+      if (!G || !G.my || ms <= 0) return;
+      if (G.phase === "pick" && !G.picked && ms < PICKBY) {
+        const o = others();
+        r.picks[T.start.no + "." + G.e] = o[Math.random() * o.length | 0];
+        saveRoom();
+        return sync();
+      }
+      if (G.phase === "tell" && ms < TELLBY && !G.evs[G.e].told.some((n) => n.by === G.my) && !r.sent.has("auto" + T.start.no + G.e)) {
+        r.sent.add("auto" + T.start.no + G.e);
+        G.role === "extra" ? tellLie(G, madeUp(G)) : tellMine(G);
+      }
+    },
+    length: (k) => {
+      R.len = k;
+      jsonSafe(() => localStorage.setItem("otm-len", k));
+      paint();
+      const f = document.querySelector("[data-len=".concat(k, "]"));
+      if (f) f.focus({ preventScroll: true });
+    },
     hints: !jsonSafe(() => JSON.parse(localStorage.getItem(KEY)).taught),
-    rules: () => R && R.T && R.T.start && R.T.start.mode === "secret" ? SECRET_RULES : "",
+    rules: () => R && R.T && R.T.start && R.T.start.mode === "secret" ? secretRules(R.T.start) : "",
     post,
     tag: (g) => {
       var _a, _b, _c, _d;
@@ -4211,9 +4337,12 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
   };
   const others_ = (T) => R.host ? T.all.filter((p) => p.id !== R.me && !(T.start && T.start.mode === "secret")) : [];
   const takeOff = (T) => others_(T).length ? '<details><summary>Somebody shouldn’t be here?</summary><div class="row">'.concat(others_(T).map((p) => '<button class="quiet" data-o="off" data-v="'.concat(p.id, '">Take ').concat(p.name).concat(p.g ? " (" + name(p.g) + ")" : "", " off the table</button>")).join(""), "</div></details>") : "";
+  const PICKBY = 42e4, TELLBY = 24e4;
+  const howLong = () => LENS[R.len] ? R.len : R.len = ((k) => LENS[k] ? k : "short")(jsonSafe(() => localStorage.getItem("otm-len")));
   const rulesLink = '<button class="quiet" data-h="1">How to play</button>';
   const net = () => R.status ? '<p class="net">'.concat(R.status, "…</p>") : "";
-  const SECRET_RULES = "<p><strong>One player wasn’t invited, and only they know it. After three evenings you vote on who leaves.</strong></p>\n<h3>If you were invited</h3><ul><li>Each evening your screen shows what you remember. Press “Tell the table”, and everybody sees it. You can’t change it, and it isn’t always right.</li><li>Each evening two players end up in two places at once. One’s the extra guest. The other’s been set up by them.</li><li>If you’re one of the two, you know that you’re real, so it’s the other one. Now convince the rest.</li><li>The extra guest has to make up where they were. Watch for a story that nobody backs up, and for whoever goes last.</li></ul>\n<h3>If you weren’t</h3><ul><li>Pick somebody to set up. The same person every time looks best.</li><li>Say you were somewhere that fits what’s been said.</li><li>You win if somebody else is sent out, or if the vote’s tied.</li></ul>";
+  const after_ = (E) => E === 1 ? "one evening" : E === 2 ? "two evenings" : "three evenings";
+  const secretRules = ({ evs: E = 3, len }) => "<p><strong>One player wasn’t invited, and only they know it. After ".concat(after_(E), " you vote on who leaves.</strong></p>\n<h3>If you were invited</h3><ul><li>").concat(E > 1 ? "Each evening your" : "Your", " screen shows what you remember. Press “Tell the table”, and everybody sees it. You can’t change it, and it isn’t always right.</li><li>").concat(E > 1 ? "Each evening two" : "Two", " players end up in two places at once. One’s the extra guest. The other’s been set up by them.</li><li>If you’re one of the two, you know that you’re real, so it’s the other one. Now convince the rest.</li><li>The extra guest has to make up where they were. Watch for a story that nobody backs up, and for whoever goes last.</li></ul>\n<h3>If you weren’t</h3><ul><li>Pick somebody to set up.").concat(E > 1 ? " The same person every time looks best." : "", "</li><li>Say you were somewhere that fits what’s been said.</li><li>You win if somebody else is sent out, or if the vote’s tied.</li></ul>").concat(len === "blitz" ? "<h3>The clock</h3><ul><li>You’ve 8 minutes for the whole game. If you haven’t picked somebody by 7:00, or told the table by 4:00, it’s done for you.</li><li>When the clock runs out, only the votes that are in count.</li></ul>" : "");
   let lastStart = null, lastN = 0;
   function sync() {
     R.T = room_();
@@ -4236,6 +4365,7 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
       R.draft = {};
       lastN = 0;
       R.G = null;
+      R.over = R.called = false;
     }
     if (!N.start) {
       delete TABLE.notes;
@@ -4252,9 +4382,18 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
     const moves = [], who = [], votes = {};
     N.split = false;
     let over = false;
-    for (const m of N.list) {
+    for (const m of R.called && !N.list.some((m2) => m2.k === "time") ? N.list.concat({ k: "time" }) : N.list) {
       if (over) break;
-      if (m.k === "move" && m.m && (m.m.t === "ask" || m.m.t === "put") && [0, 1, 2].includes(m.m.e) && [m.m.g, m.m.a, m.m.b].every((g) => g === void 0 || N.start.cur.seatset.includes(g))) {
+      if (m.k === "time") {
+        const n = {};
+        Object.values(votes).forEach((g2) => n[g2] = (n[g2] || 0) + 1);
+        const top = Math.max(0, ...Object.values(n)), g = Object.keys(n).filter((g2) => n[g2] === top);
+        moves.push(g.length === 1 ? { t: "leave", g: g[0] } : { t: "time" });
+        who.push(null);
+        over = true;
+        continue;
+      }
+      if (m.k === "move" && m.m && (m.m.t === "ask" || m.m.t === "put") && Number.isInteger(m.m.e) && m.m.e >= 0 && m.m.e < LENS[lenOf(N.start.cur)].evs && [m.m.g, m.m.a, m.m.b].every((g) => g === void 0 || N.start.cur.seatset.includes(g))) {
         moves.push(m.m);
         who.push(m.from);
       }
@@ -4276,6 +4415,7 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
     S = { n: 0, streak: 0, found: 0, lost: [], last: null, cur: { ...N.start.cur, n: 1, sat: 1, moves } };
     load();
     if (fresh) seats();
+    R.over = !!st.over;
     if (st.over) {
       N.votes = {};
       if (view !== "end") {
@@ -4303,7 +4443,7 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
     N.news = R.news;
     draw(fresh ? null : "still", fresh);
   }
-  const okStart = (s) => Array.isArray(s.seats) && s.seats.length === 7 && new Set(s.seats).size === 7 && s.seats.every((g) => Object.hasOwn(GUESTS, g)) && s.players.every((p) => s.seats.includes(p.g));
+  const okStart = (s) => [1, 2, 3].includes(s.evs) && Array.isArray(s.seats) && s.seats.length === 7 && new Set(s.seats).size === 7 && s.seats.every((g) => Object.hasOwn(GUESTS, g)) && s.players.every((p) => s.seats.includes(p.g));
   function secret(N, fresh) {
     var _a, _b;
     if (!okStart(N.start)) return;
@@ -4318,8 +4458,9 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
     }
     night = { ...G.base, extra: G.extra };
     const end2 = G.phase === "end";
-    S = { n: 0, streak: 0, lost: [], cur: { sat: 0, n: 1, moves: [] } };
-    st = { left: end2 ? 0 : LONG * (1 - (G.phase === "vote" ? 2.7 : G.e || 0) / 3), over: end2 ? "x" : null, gone: end2 ? G.gone : void 0, now: [], notes: [], heard: {}, done: {} };
+    S = { n: 0, streak: 0, lost: [], cur: { sat: 0, n: 1, moves: [], len: N.start.len } };
+    R.over = end2;
+    st = { left: 1, frac: end2 ? 0 : 1 - (G.phase === "vote" || G.phase === "late" ? N.start.evs - 0.3 : G.e || 0) / N.start.evs, over: end2 ? "x" : null, gone: end2 ? G.gone : void 0, now: [], notes: [], heard: {}, done: {} };
     TABLE.talk = secretTalk;
     TABLE.notes = null;
     view = end2 ? "end" : "talk";
@@ -4340,15 +4481,31 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
     const w = (R.G.waiting || []).filter((i) => i !== R.me).map((i) => R.T.people[i].name + (R.T.people[i].here ? "" : ", who’s lost the connection"));
     return w.length ? '<p class="beat">Waiting for '.concat(w.join(" and "), ".</p>") : '<p class="beat">Just a moment.</p>';
   };
+  const tellMine = (G) => {
+    const m = G.evs[G.e].mem;
+    post({ k: "tell", e: G.e, at: m.at, w: m.w, s: m.s, sAt: m.sAt, i: m.i });
+  };
+  const tellLie = (G, D) => {
+    const told2 = G.evs[G.e].told, free = (n, f) => {
+      var _a;
+      return (_a = shuffle(Math.random, [...Array(n).keys()]).find((i) => !told2.some((t) => f(t) === i))) != null ? _a : 0;
+    };
+    post({ k: "tell", e: G.e, at: D.at, w: D.w, s: D.s || null, sAt: D.s ? D.sAt : null, i: [0, free(3, (t) => t.at === D.at ? t.i[1] : -1), free(4, (t) => t.at === D.at ? t.i[2] : -1), free(2, (t) => t.s && t.sAt === D.sAt ? t.i[3] : -1)] });
+  };
+  const madeUp = (G) => {
+    const told2 = G.evs[G.e].told, back2 = told2.find((t) => t.w !== G.my) || { at: 0, w: others()[0] };
+    return { at: back2.at, w: told2.length ? back2.by : back2.w };
+  };
   function secretTalk() {
     const G = R.G, N = R.T, e = G.e, X = G.role === "extra", stop = R.host && G.phase !== "end" ? '<div class="row"><button class="quiet" data-o="lobby">End this dinner</button>' + rulesLink + "</div>" : G.phase !== "end" ? '<div class="row">' + rulesLink + "</div>" : "", H = (t) => '<h2 tabindex="-1" id="top">'.concat(t, "</h2>");
     if (!G.my) return net() + H("They’ve already sat down") + '<p class="say">You’ll be at the next dinner. Stay on this page.</p>';
     if (G.phase === "deal") return net() + H("Everybody’s sitting down") + waiting() + stop;
-    const who = '<p class="with">You’re '.concat(name(G.my), ". ").concat(X ? "You weren’t invited." : "You were invited.", "</p>"), prev = G.phase === "pick" && e ? G.evs[e - 1] : G.phase === "vote" ? G.evs[2] : null;
+    if (G.phase === "late") return net() + H("Time’s up") + '<p class="beat">Opening the votes.</p>';
+    const who = '<p class="with">You’re '.concat(name(G.my), ". ").concat(X ? "You weren’t invited." : "You were invited.", "</p>"), prev = G.phase === "pick" && e ? G.evs[e - 1] : G.phase === "vote" ? G.evs[N.start.evs - 1] : null, clock = N.start.len === "blitz";
     const after = prev && prev.npc && prev.npc.length ? "<h3>What the others say about ".concat(evt(prev.e).t.replace(/^The/, "the"), "</h3>").concat(said(prev.e, prev.npc)) : "";
     if (G.phase === "pick") {
-      const intro2 = e ? "" : X ? '<p class="say">You’re '.concat(name(G.my), ", and you weren’t invited. Nobody knows that but you.</p><p>You’ve got into their memories. Each evening somebody will put you in two places at once, and you can make one other person look just as bad. When it’s your turn to say where you were, you’ll have to make it up. If they send you away, they win.</p>") : '<p class="say">You’re '.concat(name(G.my), ", and you were invited. One of the people you’re playing with wasn’t.</p><p>After three evenings you’ll vote on who leaves. Each evening two players are remembered in two places at once. One of them is the extra guest. The other is somebody they’ve picked to look just as bad.</p>");
-      return net() + (e ? who : "") + H(e ? "Next, ".concat(evt(e).t.replace(/^The/, "the")) : X ? "You weren’t invited" : "You were invited") + intro2 + (G.picked ? "<p>Noted.</p>" + waiting() : '<p class="say">Before anyone talks about '.concat(evt(e).t.replace(/^The/, "the"), ', who don’t you trust?</p><p class="beat">').concat(X ? "Whoever you pick will be remembered in two places, like you.".concat(e ? " If it’s somebody new each time, you’ll be the only one who’s always there." : "") : "Nobody sees this until the end.", "</p>").concat(choose("pick", others()))) + after + stop;
+      const intro2 = e ? "" : X ? '<p class="say">You’re '.concat(name(G.my), ", and you weren’t invited. Nobody knows that but you.</p><p>You’ve got into their memories. ").concat(N.start.evs > 1 ? "Each evening somebody" : "Somebody", " will put you in two places at once, and you can make one other person look just as bad. When it’s your turn to say where you were, you’ll have to make it up. If they send you away, they win.</p>") : '<p class="say">You’re '.concat(name(G.my), ", and you were invited. One of the people you’re playing with wasn’t.</p><p>After ").concat(after_(N.start.evs), " you’ll vote on who leaves. ").concat(N.start.evs > 1 ? "Each evening two" : "Two", " players are remembered in two places at once. One of them is the extra guest. The other is somebody they’ve picked to look just as bad.</p>");
+      return net() + (e ? who : "") + H(e ? "Next, ".concat(evt(e).t.replace(/^The/, "the")) : X ? "You weren’t invited" : "You were invited") + intro2 + (G.picked ? "<p>Noted.</p>" + waiting() : '<p class="say">Before anyone talks about '.concat(evt(e).t.replace(/^The/, "the"), ', who don’t you trust?</p><p class="beat">').concat(clock ? "If you haven’t picked by 7:00, one’s picked for you. " : "").concat(X ? "Whoever you pick will be remembered in two places, like you.".concat(e ? " If it’s somebody new each time, you’ll be the only one who’s always there." : "") : "Nobody sees this until the end.", "</p>").concat(choose("pick", others()))) + after + stop;
     }
     if (G.phase === "tell" || G.phase === "others") {
       const E = G.evs[e], mine = E.told.find((n) => n.by === G.my), D = R.draft;
@@ -4359,18 +4516,19 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
         const opt = (k, list, lab) => "<fieldset><legend>".concat(lab, "</legend>").concat(list.map(([v, t]) => '<button data-o="draft" data-k="'.concat(k, '" data-v="').concat(v, '" aria-pressed="').concat(String(D[k]) === String(v), '">').concat(t, "</button>")).join(""), "</fieldset>"), ppl = night.seats.filter((g) => g !== G.my).map((g) => [g, pn(g)]), pl = [0, 1, 2].map((i) => [i, at(e, i)]);
         me = "<p>You weren’t there, so make it up. They’ll notice who goes last.</p>".concat(opt("at", pl, "I was")).concat(opt("w", ppl, "Beside me was")).concat(opt("s", [["", "nobody"]].concat(ppl.filter(([g]) => g !== D.w)), "I also saw")).concat(D.s ? opt("sAt", pl.filter(([i]) => String(i) !== String(D.at)), "They were") : "", '<div class="row"><button class="go" data-o="lie" ').concat(D.at == null || !D.w || D.s && D.sAt == null ? "disabled" : "", ">Tell the table</button></div>");
       }
-      return net() + who + H(evt(e).t) + '<p class="beat">'.concat(evt(e).q, "</p>") + me + (E.told.length ? "<h3>What’s been said</h3>".concat(said(e, E.told.slice().reverse())) : "") + stop;
+      return net() + who + H(evt(e).t) + '<p class="beat">'.concat(evt(e).q, "</p>") + me + (clock && !mine ? '<p class="beat">At 4:00 the table hears from anybody who hasn’t spoken.</p>' : "") + (E.told.length ? "<h3>What’s been said</h3>".concat(said(e, E.told.slice().reverse())) : "") + stop;
     }
-    if (G.phase === "vote") return net() + who + H("Who wasn’t invited?") + (G.picked ? "<p>You’ve voted. The votes are opened together.</p>" + waiting() : '<p class="say">Talk it over, then vote.</p><p class="beat">If the vote’s tied, nobody leaves, and the extra guest stays for good.</p>'.concat(choose("final", others()))) + after + stop;
+    if (G.phase === "vote") return net() + who + H("Who wasn’t invited?") + (G.picked ? "<p>You’ve voted. The votes are opened together.</p>" + waiting() : '<p class="say">Talk it over, then vote.</p><p class="beat">If the vote’s tied, nobody leaves, and the extra guest stays for good.'.concat(clock ? " So vote before the clock runs out." : "", "</p>").concat(choose("final", others()))) + after + stop;
     return net() + secretEnd(G, X);
   }
   function secretEnd(G, X) {
-    const x = G.extra, g = G.gone, s = G.base.say, rest = night.seats.filter((k) => k !== x && k !== g), more = { A: name(nth(rest, s)), B: name(nth(rest, s + 1)), E: evt(s % 3).t.replace(/^The/, "the"), U: name(x) };
+    if (!G.extra) return '<div class="end"><h1 tabindex="-1" id="top">The candle’s out</h1><p>Time ran out'.concat(G.quiet.length > 1 ? ", and ".concat(G.quiet.map((i) => R.T.people[i].name).join(" and "), " had gone. One of them wasn’t invited, and nobody will ever know which.") : " before everybody had sat down.", '</p></div><div class="row">').concat(TABLE.again(), '<button class="quiet" data-o="out">Leave the table</button></div>');
+    const x = G.extra, g = G.gone, s = G.base.say, rest = night.seats.filter((k) => k !== x && k !== g), more = { A: name(nth(rest, s)), B: name(nth(rest, s + 1)), E: evt(s % night.nights.length).t.replace(/^The/, "the"), U: name(x) };
     const h = g === x ? "".concat(pn(x), " wasn’t invited") : g ? "".concat(pn(g), " was invited") : "Nobody leaves";
     const text = g === x ? X ? ["You fold your napkin and find your coat. Nobody’s unkind about it.", "Out by the road it’s very cold. You look back at the window, and there are six of them. {A} looks up, as if somebody had said a name, and then goes back to {his} pudding.".replace("{his}", PRO[GUESTS[nth(rest, s)].p][2]), "You try to think what they’d been calling you in there."].map((t) => fill(t, x, more)) : nth(ENDS.found, s).map((t) => fill(t, x, more)) : X ? [g ? fill("{X} goes out into the snow, and the table closes up behind {him}.", g) : "They argue until the candle’s gone, and then somebody laughs, and that’s the end of it.", ...["You help with the dishes. You always help with the dishes.", "When {A} tells the story of {E}, you’re in it, and you remember it too: the cold, and the noise, and somebody’s hand on your arm. You’d swear to it."].map((t) => fill(t, x, more))] : g ? [GUESTS[g].out, ...nth(ENDS.lost, s).map((t) => fill(t, x, { ...more, X: name(g) }))] : ["You argue until the candle’s gone, and then somebody laughs, and that’s the end of it. There were always seven of you.", fill("{X} helps you look for the matches. {He} knows which drawer they’re in.", x)];
-    return '<div class="end"><h1 tabindex="-1" id="top">'.concat(h, "</h1>").concat(text.map((t) => "<p>".concat(t, "</p>")).join("")).concat(g === x ? "" : "<p><strong>It was ".concat(pn(x), " who wasn’t invited.</strong></p>"), '</div>\n<div class="fit"><h3>The vote</h3><ul>').concat(G.votes.map(([a, b]) => "<li>".concat(pn(a), " voted for ").concat(pn(b), ".</li>")).join(""), "</ul><h3>Who ").concat(name(x), " set up</h3><ul>").concat(G.framed.map((f, e) => "<li>".concat(evt(e).t, ": ").concat(Object.hasOwn(GUESTS, f) ? pn(f) : "nobody", ".</li>")).join(""), "</ul>").concat(G.evs.map((E) => "<section><h3>".concat(evt(E.e).t, "</h3><ul>").concat(E.told.concat(E.npc).map((n) => "<li>".concat(note(E.e, n.by, n), "</li>")).join(""), "</ul></section>")).join(""), '</div><div class="row">').concat(TABLE.again(), '<button class="quiet" data-o="out">Leave the table</button></div>');
+    return '<div class="end"><h1 tabindex="-1" id="top">'.concat(h, "</h1>").concat(text.map((t) => "<p>".concat(t, "</p>")).join("")).concat(g === x ? "" : "<p><strong>It was ".concat(pn(x), " who wasn’t invited.</strong></p>"), '</div>\n<div class="fit"><h3>The vote</h3><ul>').concat(G.votes.length ? "" : "<li>Nobody voted in time.</li>").concat(G.votes.map(([a, b]) => "<li>".concat(pn(a), " voted for ").concat(pn(b), ".</li>")).join(""), "</ul><h3>Who ").concat(name(x), " set up</h3><ul>").concat(G.framed.map((f, e) => "<li>".concat(evt(e).t, ": ").concat(Object.hasOwn(GUESTS, f) ? pn(f) : "nobody", ".</li>")).join(""), "</ul>").concat(G.evs.map((E) => "<section><h3>".concat(evt(E.e).t, "</h3><ul>").concat(E.told.concat(E.npc || []).map((n) => "<li>".concat(note(E.e, n.by, n), "</li>")).join(""), "</ul></section>")).join(""), '</div><div class="row">').concat(TABLE.again(), '<button class="quiet" data-o="out">Leave the table</button></div>');
   }
-  const secretNotes = () => "<header><h2>What’s been said</h2><p>Nobody real was in two places at once. Three evenings, one vote.</p></header>" + R.G.evs.filter((E) => E.told.length).map((E) => "<section><h3>".concat(evt(E.e).t, '</h3><ul class="flat">').concat(E.told.concat(E.npc || []).map((n) => "<li>".concat(note(E.e, n.by, n), "</li>")).join(""), "</ul></section>")).reverse().join("");
+  const secretNotes = () => "<header><h2>What’s been said</h2><p>Nobody real was in two places at once. ".concat(after_(R.G.base.nights.length).replace(/^./, (c) => c.toUpperCase()), ", one vote.</p></header>") + R.G.evs.filter((E) => E.told.length).map((E) => "<section><h3>".concat(evt(E.e).t, '</h3><ul class="flat">').concat(E.told.concat(E.npc || []).map((n) => "<li>".concat(note(E.e, n.by, n), "</li>")).join(""), "</ul></section>")).reverse().join("");
   function door() {
     const code = (location.hash.match(/^#([a-z]{5})$/i) || [])[1] || "", nm = jsonSafe(() => localStorage.getItem("otm-name")) || "";
     table = null;
@@ -4394,7 +4552,7 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
     return "".concat(net(), '<h1 tabindex="-1" id="top">Table ').concat(R.code, '</h1><p class="say">').concat(link ? 'Send your friends this link. It opens in their browser, with nothing to download.</p><p><a class="link" href="'.concat(esc(link), '" target="_blank" rel="noopener">').concat(esc(link), '</a></p><div class="row">').concat(phone() ? '<button class="go" data-o="share">Send the link</button><button class="quiet" data-o="copy">Copy it</button>' : '<button class="go" data-o="copy">Copy the link</button>', "</div>").concat(R.host && phone() ? "<p><strong>Keep this page on your screen until they’re in.</strong> Your phone closes the table while you’re in another app, and opens it again when you come back.</p>" : "", "<p>Or they can type in the code: <strong>").concat(R.code, "</strong>") : "Your friends open their own copy of the game, choose Play with friends and join with <strong>".concat(R.code, "</strong>."), '</p>\n<ul class="flat">').concat(T.all.map((p) => "<li><strong>".concat(p.name, "</strong>").concat(p.id === R.me ? " (you)" : "", " is ").concat(p.g ? name(p.g) : "choosing").concat(p.here ? "" : ", and has lost the connection", ".</li>")).join(""), "</ul>\n").concat(takeOff(T), '<p>Who do you want to be?</p><div class="faces">').concat(Object.keys(GUESTS).map((g) => {
       const p = T.all.find((p2) => p2.g === g);
       return '<button data-o="guest" data-v="'.concat(g, '" aria-pressed="').concat((p == null ? void 0 : p.id) === R.me, '" ').concat(p && p.id !== R.me ? "disabled" : "", ">").concat(bust(g, 0), "<span>").concat(name(g), "</span></button>");
-    }).join(""), "</div>\n").concat(R.host ? '<div class="modes"><button data-o="together" '.concat(here.length < 2 ? "disabled" : "", '><b>Hunt together</b><span>One of the seven guests wasn’t invited. You share the candle and the notes, and vote on who leaves. Two players or more.</span></button><button data-o="secret" ').concat(here.length < 3 ? "disabled" : "", "><b>One of us wasn’t invited</b><span>One of you is secretly the extra guest, and only their own screen says so. Three players or more.</span></button></div>") : '<p class="beat">Waiting for '.concat(T.host.name, " to start.</p>"), '\n<div class="row"><button class="quiet" data-o="out">Leave the table</button></div>');
+    }).join(""), "</div>\n").concat(R.host ? "".concat(lengths(howLong(), true), '<div class="modes"><button data-o="together" ').concat(here.length < 2 ? "disabled" : "", '><b>Hunt together</b><span>One of the seven guests wasn’t invited. You share the candle and the notes, and vote on who leaves. Two players or more.</span></button><button data-o="secret" ').concat(here.length < 3 ? "disabled" : "", "><b>One of us wasn’t invited</b><span>One of you is secretly the extra guest, and only their own screen says so. Three players or more.</span></button></div>") : '<p class="beat">Waiting for '.concat(T.host.name, " to start.</p>"), '\n<div class="row"><button class="quiet" data-o="out">Leave the table</button></div>');
   }
   function paint(focus = false) {
     var _a;
@@ -4485,12 +4643,13 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
     if (R.host && o === "lobby") return append({ k: "lobby", from: R.me });
     if (R.host && (o === "together" || o === "secret")) {
       const T = R.T, seed = crypto.getRandomValues(new Uint32Array(1))[0] >>> 1, no = T.games + 1, here = T.all.filter((p) => p.here && p.g), r = rng(seed);
+      const len = howLong(), evs = LENS[len].evs, t0 = Date.now();
       if (o === "together") {
-        const opts = { slips: 1 + (T.games > 1 && here.length > 2 ? 1 : 0) }, seatset = makeNight(seed, opts).seats;
-        return append({ k: "start", mode: o, no, players: [], cur: { seed, opts, candle: LONG, seatset } });
+        const opts = { evs, slips: evs > 2 && T.games > 1 && here.length > 2 ? 2 : 1 }, seatset = makeNight(seed, opts).seats;
+        return append({ k: "start", mode: o, no, len, t0, players: [], cur: { seed, opts, candle: LENS[len].q, seatset, len } });
       }
       const gs = here.map((p) => p.g), rest = shuffle(r, Object.keys(GUESTS).filter((g) => !gs.includes(g))).slice(0, 7 - gs.length);
-      return append({ k: "start", mode: o, no, seed, seats: shuffle(r, gs.concat(rest)), players: here.map((p) => ({ id: p.id, g: p.g })) });
+      return append({ k: "start", mode: o, no, len, evs, t0, seed, seats: shuffle(r, gs.concat(rest)), players: here.map((p) => ({ id: p.id, g: p.g })) });
     }
     if (!G) return;
     if (o === "pick") {
@@ -4504,9 +4663,8 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
       return sync();
     }
     if (o === "tell") {
-      const m = G.evs[G.e].mem;
       b.disabled = true;
-      return post({ k: "tell", e: G.e, at: m.at, w: m.w, s: m.s, sAt: m.sAt, i: m.i });
+      return tellMine(G);
     }
     if (o === "draft") {
       R.draft[k] = k === "at" || k === "sAt" ? +v : v;
@@ -4519,13 +4677,10 @@ if (!Object.fromEntries) Object.fromEntries = function (a) { var o = {}; Array.f
       return paint();
     }
     if (o === "lie") {
-      const D = R.draft, told2 = G.evs[G.e].told, free = (n, f) => {
-        var _a;
-        return (_a = shuffle(Math.random, [...Array(n).keys()]).find((i) => !told2.some((t) => f(t) === i))) != null ? _a : 0;
-      };
+      const D = R.draft;
       b.disabled = true;
       R.draft = {};
-      return post({ k: "tell", e: G.e, at: D.at, w: D.w, s: D.s || null, sAt: D.s ? D.sAt : null, i: [0, free(3, (t) => t.at === D.at ? t.i[1] : -1), free(4, (t) => t.at === D.at ? t.i[2] : -1), free(2, (t) => t.s && t.sAt === D.sAt ? t.i[3] : -1)] });
+      return tellLie(G, D);
     }
   });
   document.addEventListener("visibilitychange", () => {
