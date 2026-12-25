@@ -907,39 +907,75 @@ const tx = (c, x) => c.send(JSON.stringify(x)), rx = d => typeof d === 'string' 
 const idOf = token => 'p' + sha(token).slice(0, 10);
 
 function enter(o) {
-  R = { log: [], ids: {}, picks: {}, conns: new Map(), sent: new Set(), queue: [], live: false, status: 'Connecting', tries: 0, draft: {}, ...o };
+  R = { log: [], ids: {}, picks: {}, conns: new Map(), sent: new Set(), queue: [], live: false, status: 'Connecting', draft: {}, ...o };
   R.token ||= random(16); R.key ||= random(32); R.me = idOf(R.token); saveRoom(); connect();
 }
-function leave(msg = '') { const r = R; R = null; jsonSafe(() => sessionStorage.removeItem(ROOM)); clearInterval(r?.beat); r?.peer?.destroy(); doorMsg = msg; if (location.hash) history.replaceState(null, '', location.pathname + location.search); solo(); if (msg) door(); }
+function leave(msg = '') { const r = R; R = null; jsonSafe(() => sessionStorage.removeItem(ROOM)); clearInterval(r?.beat); clearTimeout(r?.timer); bye(r); r?.peer?.destroy(); r?.relay?.close(); doorMsg = msg; if (location.hash) history.replaceState(null, '', location.pathname + location.search); solo(); if (msg) door(); }
 
 function connect() {
-  const r = R; if (!r) return; r.conn = null; { const old = r.peer; r.peer = null; old?.destroy(); } clearInterval(r.beat); r.sent.clear(); r.live = false; r.queue = r.queue.filter(m => ['move', 'vote', 'tell', 'guest'].includes(m.k));
-  const again = (text, ms = 3000) => { if (self.OTM_LOG) console.log('again', text); if (R !== r || r.timer) return; r.status = text; paint(); r.timer = setTimeout(() => { r.timer = 0; r.tries++; if (R === r) connect(); }, ms); };
-  const id = 'one-too-many-' + r.code.toLowerCase(), opts = self.PEER_OPTIONS || { config: { iceServers: ICE } }, peer = r.peer = r.host ? new Peer(id, opts) : new Peer('otm-' + random(12), opts);
-  peer.on('error', e => { if (R !== r || r.peer !== peer) return;
-    if (e.type === 'peer-unavailable') return r.log.length || r.back ? again('The host has gone. Trying to find them again') : leave(`There’s no table called ${r.code}. Check the letters, and check that the person hosting still has the page open.`);
-    if (e.type === 'unavailable-id' && !r.log.length) { r.code = newCode(); saveRoom(); return connect(); }
-    again(e.type === 'browser-incompatible' ? 'This browser can’t connect to other players' : 'Can’t get through. Trying again', e.type === 'unavailable-id' ? 5000 : 3000); });
-  peer.on('disconnected', () => { if (R === r && r.peer === peer && !peer.destroyed) setTimeout(() => { if (R === r && r.peer === peer && !peer.destroyed && peer.disconnected) jsonSafe(() => peer.reconnect()); }, 2000); });
+  const r = R; if (!r) return; r.conn = null; { const old = r.peer, rel = r.relay; r.peer = r.relay = null; old?.destroy(); rel?.close(); } clearInterval(r.beat); clearTimeout(r.timer); r.timer = 0; r.sent.clear(); r.live = false;
+  const again = (text, ms = 3000) => { if (R !== r || r.timer) return; r.status = text; paint(); r.timer = setTimeout(() => { r.timer = 0; if (R === r) connect(); }, ms); };
+  const id = 'one-too-many-' + r.code.toLowerCase(), opts = self.PEER_OPTIONS || { config: { iceServers: ICE } }, peer = r.peer = r.host ? new Peer(id, opts) : new Peer('otm-' + random(12), opts), mine = () => R === r && r.peer === peer;
+  peer.on('disconnected', () => { if (mine() && !peer.destroyed) setTimeout(() => { if (mine() && !peer.destroyed && peer.disconnected) jsonSafe(() => peer.reconnect()); }, 2000); });
   if (r.host) {
-    peer.on('open', () => { if (R !== r) return; r.status = ''; if (!r.log.some(m => m.k === 'join' && m.id === r.me)) append({ k: 'join', id: r.me, name: r.name }); else sync(); });
+    const ready = () => { if (!mine() || r.live) return; r.live = true; r.status = ''; if (!r.log.some(m => m.k === 'join' && m.id === r.me)) append({ k: 'join', id: r.me, name: r.name }); else sync(); };
+    peer.on('open', ready);
+    peer.on('error', e => { if (!mine()) return; if (e.type === 'unavailable-id' && !r.back && r.log.filter(m => m.k === 'join').length < 2) { r.code = newCode(); saveRoom(); return connect(); } if (e.type === 'unavailable-id') return again('Opening the table again', 5000); if (!r.live) again('Can’t get through. Trying again'); });
     peer.on('connection', c => { c.on('data', d => { c.last = Date.now(); hostGot(c, rx(d)); }); c.on('close', () => dropped(c)); c.on('error', () => dropped(c)); });
-    r.beat = setInterval(() => { for (const [pid, c] of r.conns) { if (Date.now() - c.last > 16000) { c.close(); dropped(c); } else jsonSafe(() => tx(c, { ping: 1 })); } }, 4000);
-  } else peer.on('open', () => { if (R !== r) return; const c = r.conn = peer.connect(id, { reliable: true }); c.last = Date.now();
-    c.on('open', () => { c.up = 1; r.status = ''; tx(c, { hello: r.token, name: r.name }); });
-    c.on('data', d => { c.last = Date.now(); d = rx(d); if (d && R === r && r.conn === c) guestGot(d); });
-    c.on('close', () => { if (r.conn === c) again('Lost the table. Trying again', 1500); });
-    r.beat = setInterval(() => { if (Date.now() - c.last > (c.up ? 16000 : 10000)) { clearInterval(r.beat); again(c.up ? 'Lost the table. Trying again' : 'Found the table, but this network won’t let you through. Trying again', 500); } else if (c.open) jsonSafe(() => tx(c, { ping: 1 })); }, 4000); });
+    r.relay = relay(r.code, null, ready, (c, d) => { c.last = Date.now(); if (mine()) hostGot(c, rx(d)); });
+    r.beat = setInterval(() => { for (const c of r.conns.values()) { if (Date.now() - c.last > 16000) { c.close(); dropped(c); } else jsonSafe(() => tx(c, { ping: 1 })); } }, 4000);
+  } else {
+    const born = Date.now(), hello = c => jsonSafe(() => tx(c, { hello: r.token, name: r.name })); let missing = 0, beats = 0;
+    const got = (c, d) => { if (!mine() || r.conn && r.conn !== c) return; c.last = Date.now(); d = rx(d); if (!d) return; if (d.who) return hello(c); if (!r.conn) { if (!d.all && !d.full) return; r.conn = c; r.status = ''; } guestGot(d); };
+    const way = () => { if (mine() && !r.conn && !r.relay) r.relay = relay(r.code, r.token, c => { if (!r.conn) hello(c); r.via = c; }, got); }; // the long way round, if the direct one is slow
+    peer.on('open', () => { if (!mine()) return; const c = peer.connect(id, { reliable: true }); c.on('open', () => { if (!r.conn) hello(c); }); c.on('data', d => got(c, d)); c.on('close', () => { if (mine() && r.conn === c) again('Lost the table. Trying again', 1500); }); });
+    peer.on('error', e => { if (!mine() || r.conn) return; if (e.type === 'peer-unavailable') missing = 1; way(); });
+    setTimeout(way, 3500);
+    r.beat = setInterval(() => { if (!mine()) return; const c = r.conn, t = Date.now();
+      if (c) { if (t - c.last > 16000) { clearInterval(r.beat); again('Lost the table. Trying again', 500); } else { if (!c.relay || ++beats % 3 === 0) jsonSafe(() => tx(c, { ping: 1, n: r.log.length })); if (r.live) jsonSafe(() => resend(r)); } return; }
+      if (r.via) hello(r.via);
+      if (missing && t - born > 9000 && !r.log.length && !r.back) return leave(`There’s no table called ${r.code}. Check the letters, and check that the person hosting still has the page open.`);
+      if (t - born > 20000) { clearInterval(r.beat); again(missing ? 'The host has gone. Trying to find them again' : 'Can’t get through. Trying again', 500); } }, 2000);
+  }
   paint();
+}
+// When two browsers can't reach each other directly, their moves go through a free public message service instead (MQTT).
+// Host and guests each listen on addresses made from the table's code. token is null for the host.
+const RELAYS = self.RELAY_URLS || ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
+function relay(code, token, ready, got) {
+  const key = sha('one-too-many table ' + code), base = 'one-too-many/' + sha(key).slice(0, 24) + '/', me = token && idOf(token) + random(3), enc = new TextEncoder(), dec = new TextDecoder(), socks = [], conns = new Map(); let shut = false;
+  const mask = (bytes, salt) => { const pad = stream(key + salt, Math.min(bytes.length, 4096)); return bytes.map((v, i) => v ^ pad[i % 4096]); };
+  const str = t => { const b = enc.encode(t); return [b.length >> 8, b.length & 255, ...b]; };
+  const pack = (head, body) => { const o = [head]; let n = body.length; do { let v = n % 128; n = Math.floor(n / 128); if (n) v |= 128; o.push(v); } while (n); const a = new Uint8Array(o.length + body.length); a.set(o); a.set(body, o.length); return a; };
+  const open = url => {
+    if (shut) return; let ws, buf = new Uint8Array(0), ping, up; try { ws = new WebSocket(url, 'mqtt'); } catch { return; } ws.binaryType = 'arraybuffer'; socks.push(ws);
+    const put = (topic, text) => { if (ws.readyState !== 1) return; const salt = random(4), body = mask(enc.encode(text), salt), t = str(base + topic), a = new Uint8Array(t.length + 8 + body.length); a.set(t); a.set(enc.encode(salt), t.length); a.set(body, t.length + 8); ws.send(pack(0x30, a)); };
+    const conn = topic => ({ last: Date.now(), relay: true, get open() { return ws.readyState === 1; }, send: x => put(topic, topic === 'host' ? me + ' ' + x : x), close() {} });
+    ws.onopen = () => ws.send(pack(0x10, [...str('MQTT'), 4, 2, 0, 60, ...str('otm' + random(8))]));
+    ws.onmessage = e => { const m = new Uint8Array(e.data), j = new Uint8Array(buf.length + m.length); j.set(buf); j.set(m, buf.length); buf = j;
+      for (;;) { let n = 0, k = 1, x = 1; for (; ; k++) { if (k >= buf.length) return; n += (buf[k] & 127) * x; x *= 128; if (!(buf[k] & 128)) break; if (k > 4) return ws.close(); } if (buf.length < k + 1 + n) return;
+        const type = buf[0] >> 4, b = buf.slice(k + 1, k + 1 + n); buf = buf.slice(k + 1 + n);
+        if (type === 2 && !b[1]) { ws.send(pack(0x82, [0, 1, ...str(base + (me || 'host')), 0])); ping = setInterval(() => ws.readyState === 1 && ws.send(new Uint8Array([0xC0, 0])), 25000); }
+        else if (type === 9) { up = conn('host'); ready(up); }
+        else if (type === 3) { const at = 2 + (b[0] << 8 | b[1]), text = dec.decode(mask(b.slice(at + 8), dec.decode(b.slice(at, at + 8)))); if (me) got(up, text); else { const i = text.indexOf(' '), g = text.slice(0, i); if (!/^p[0-9a-f]{16}$/.test(g)) continue; let c = conns.get(g + url); if (!c || !c.open) conns.set(g + url, c = conn(g)); got(c, text.slice(i + 1)); } } } };
+    ws.onclose = () => { clearInterval(ping); if (!shut) setTimeout(() => open(url), 5000); };
+  };
+  RELAYS.forEach(open);
+  return { close() { shut = true; socks.forEach(w => w.close()); } };
 }
 // How two browsers find a way to each other. The first helps them connect directly. The rest pass messages on when they can't
 // (PeerJS's own shared relays), over TCP as well, for networks that block everything else.
 const ICE = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: ['eu', 'us'].flatMap(p => [`turn:${p}-0.turn.peerjs.com:3478`, `turn:${p}-0.turn.peerjs.com:3478?transport=tcp`]), username: 'peerjs', credential: 'peerjsp' }];
+const bye = r => { if (r && !r.host && r.conn) jsonSafe(() => tx(r.conn, { bye: 1 })); };
 const newCode = () => { const b = crypto.getRandomValues(new Uint8Array(5)); return [...b].map(v => CODE[v % CODE.length]).join(''); };
 function hostGot(c, d) {
-  if (!R || !d || typeof d !== 'object' || d.ping) return;
+  if (!R || !d || typeof d !== 'object') return;
+  if (d.bye) return dropped(c);
+  if (typeof d.hello !== 'string' && !(c.pid && R.conns.get(c.pid) === c)) return d.who ? 0 : tx(c, { who: 1 }); // after the host reloads, or a long silence
+  if (d.ping) { if ( d.n < R.log.length && Date.now() - R.wrote > 3000) tx(c, { all: R.log, me: c.pid }); return; } // they've missed something
   if (typeof d.hello === 'string') { const id = idOf(d.hello), T = room_(), known = T.people[id];
     if (!known && Object.keys(T.people).length >= MAX) return tx(c, { full: 1 });
+    if (known && known.here && c.pid === id && R.conns.get(id) === c) return tx(c, { all: R.log, me: id });
     c.pid = id; const old = R.conns.get(id); R.conns.set(id, c); if (old && old !== c) old.close();
     if (!known) append({ k: 'join', id, name: String(d.name || 'Somebody').slice(0, 14) }); else if (!known.here) append({ k: 'back', id });
     return tx(c, { all: R.log, me: id }); }
@@ -947,14 +983,17 @@ function hostGot(c, d) {
   if (c.pid && R.conns.get(c.pid) === c && d.put && FROM_GUESTS.includes(d.put.k) && JSON.stringify(d.put).length < 6000) append({ ...d.put, from: c.pid });
 }
 function dropped(c) { if (R && c.pid && R.conns.get(c.pid) === c) { R.conns.delete(c.pid); append({ k: 'gone', id: c.pid }); } }
-function append(m) { R.log.push(m); saveRoom(); for (const c of R.conns.values()) jsonSafe(() => tx(c, { add: m, i: R.log.length - 1 })); sync(); }
+function append(m) { R.log.push(m); R.wrote = Date.now(); saveRoom(); for (const c of R.conns.values()) jsonSafe(() => tx(c, { add: m, i: R.log.length - 1 })); sync(); }
 function guestGot(d) {
   if (d.full) return leave('That table’s full. Seven is the most it seats.');
-  if (Array.isArray(d.all)) { R.log = d.all; R.live = true; R.sent.clear(); for (const m of R.queue.splice(0)) tx(R.conn, { put: m }); return sync(); }
+  if (Array.isArray(d.all)) { R.log = d.all; R.live = true; resend(R, true); return sync(); }
   if (d.add) { if (d.i === R.log.length) { R.log.push(d.add); sync(); } else if (d.i > R.log.length) tx(R.conn, { more: 1 }); }
 }
 // Never answers straight away, so that a click has finished before the page changes. Kept for later if the line's down.
-function post(m) { const r = R; if (!r) return; if (r.host) setTimeout(() => R === r && append({ ...m, from: r.me }), 0); else if (r.conn?.open && r.live) tx(r.conn, { put: m }); else r.queue.push(m); }
+function post(m) { const r = R; if (!r) return; if (r.host) return setTimeout(() => R === r && append({ ...m, from: r.me }), 0); m = { ...m, q: random(3) }; r.queue.push({ m, t: Date.now() }); if (r.conn?.open && r.live) tx(r.conn, { put: m }); }
+// A guest's move stays in the queue until it turns up in the list, and is sent again if it doesn't.
+const same = (a, b) => Object.keys(a).every(k => JSON.stringify(a[k]) === JSON.stringify(b[k]));
+function resend(r, all) { const t = Date.now(); r.queue = r.queue.filter(q => !r.log.some(m => m.from === r.me && same(q.m, m))); for (const q of r.queue) if (all || t - q.t > 4000) { q.t = t; tx(r.conn, { put: q.m }); } }
 
 // ---- What the list says about the room
 function room_() {
@@ -973,7 +1012,7 @@ const TABLE = {
   again: () => R.host ? '<button class="go" data-o="lobby">Lay the table again</button>' : '<span class="beat">The host can lay the table again.</span>',
   bar: () => { const T = R.T, v = T.votes || {}; return `${net()}<p class="with">With ${T.all.filter(p => p.id !== R.me).map(p => p.name + (p.here ? '' : ' (gone)')).join(', ') || 'nobody yet'}${Object.keys(v).length ? `. Votes: ${Object.entries(v).map(([id, g]) => `${T.people[id].name} for ${name(g)}`).join(', ')}${T.split ? '. You don’t agree yet, so talk it over and vote again.' : ''}` : ''}</p>${T.news ? `<button class="quiet news" data-o="news">${T.news.text}</button>` : ''}`; } };
 const rulesLink = '<button class="quiet" data-h="1">How to play</button>';
-const net = () => R.status ? `<p class="net">${R.status}…</p>` : '';
+const net = () => R.status ? `<p class="net">${R.status}…</p>` : '', lone = () => net() + '<div class="row"><button class="quiet" data-o="out">Leave</button></div>';
 
 const SECRET_RULES = `<p><strong>One player wasn’t invited, and only they know it. After three evenings you vote on who leaves.</strong></p>
 <h3>If you were invited</h3><ul><li>Each evening your screen shows what you remember. Press “Tell the table”, and everybody sees it. You can’t change it, and it isn’t always right.</li><li>Each evening two players end up in two places at once. One’s the extra guest. The other’s been set up by them.</li><li>If you’re one of the two, you know that you’re real, so it’s the other one. Now convince the rest.</li><li>The extra guest has to make up where they were. Watch for a story that nobody backs up, and for whoever goes last.</li></ul>
@@ -1058,7 +1097,7 @@ function door() {
   doorMsg = ''; scrollTo(0, 0);
 }
 function lobby() {
-  const T = R.T; if (!T || !T.all.length) return net() || '<p class="beat">Opening a table…</p>';
+  const T = R.T; if (!T || !T.all.length) return lone();
   const here = T.all.filter(p => p.here), link = location.protocol.startsWith('http') ? location.origin + location.pathname + '#' + R.code : '';
   return `${net()}<h1 tabindex="-1" id="top">Table ${R.code}</h1><p class="say">${link ? `Send your friends this link. It opens in their browser, with nothing to download.</p><p><a class="link" href="${esc(link)}" target="_blank" rel="noopener">${esc(link)}</a></p><div class="row"><button class="go" data-o="copy">Copy the link</button></div><p>Or they can type in the code: <strong>${R.code}</strong>` : `Your friends open their own copy of the game, choose Play with friends and join with <strong>${R.code}</strong>.`}</p>
 <ul class="flat">${T.all.map(p => `<li><strong>${p.name}</strong>${p.id === R.me ? ' (you)' : ''} is ${p.g ? name(p.g) : 'choosing'}${p.here ? '' : ', and has lost the connection'}.</li>`).join('')}</ul>
@@ -1096,7 +1135,7 @@ document.addEventListener('click', ev => {
 });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && R && !R.host && !R.timer && !R.conn?.open) connect(); });
 { const old = jsonSafe(() => JSON.parse(sessionStorage.getItem(ROOM))); if (old && old.code) enter({ ...old, back: true }); else if (/^#[a-z]{5}$/i.test(location.hash)) door(); }
-addEventListener('pagehide', e => { if (R && !e.persisted) R.peer?.destroy(); });
+addEventListener('pagehide', e => { if (R && !e.persisted) { bye(R); R.peer?.destroy(); R.relay?.close(); } });
 
 }
 </script>
