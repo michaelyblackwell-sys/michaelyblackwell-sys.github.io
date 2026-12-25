@@ -115,6 +115,7 @@ dialog::backdrop{background:#3a0912cc}
 dialog>div{display:grid;gap:14px;padding:24px clamp(18px,5vw,34px) 26px}
 dialog ol,dialog ul{margin:-6px 0 0;padding-left:1.2em;display:grid;gap:6px;line-height:1.42}
 footer{max-width:1180px;margin:auto;padding:0 18px 100px;color:var(--soft);font-size:16px}
+a.link{color:var(--ice)}
 
 </style>
 </head>
@@ -1055,7 +1056,7 @@ function door() {
 function lobby() {
   const T = R.T; if (!T || !T.all.length) return net() || '<p class="beat">Opening a table…</p>';
   const here = T.all.filter(p => p.here), link = location.protocol.startsWith('http') ? location.origin + location.pathname + '#' + R.code : '';
-  return `${net()}<h1 tabindex="-1" id="top">Table ${R.code}</h1><p class="say">${link ? `Send your friends this link: <span class="link">${esc(link)}</span>` : `Your friends open their own copy of the game, choose Play with friends and join with <strong>${R.code}</strong>.`}</p>
+  return `${net()}<h1 tabindex="-1" id="top">Table ${R.code}</h1><p class="say">${link ? `Send your friends this link. It opens in their browser, with nothing to download.</p><p><a class="link" href="${esc(link)}" target="_blank" rel="noopener">${esc(link)}</a></p><div class="row"><button class="go" data-o="copy">Copy the link</button></div><p>Or they can type in the code: <strong>${R.code}</strong>` : `Your friends open their own copy of the game, choose Play with friends and join with <strong>${R.code}</strong>.`}</p>
 <ul class="flat">${T.all.map(p => `<li><strong>${p.name}</strong>${p.id === R.me ? ' (you)' : ''} is ${p.g ? name(p.g) : 'choosing'}${p.here ? '' : ', and has lost the connection'}.</li>`).join('')}</ul>
 <p>Who do you want to be?</p><div class="faces">${Object.keys(GUESTS).map(g => { const p = T.all.find(p => p.g === g); return `<button data-o="guest" data-v="${g}" aria-pressed="${p?.id === R.me}" ${p && p.id !== R.me ? 'disabled' : ''}>${bust(g, 0)}<span>${name(g)}</span></button>`; }).join('')}</div>
 ${R.host ? `<div class="modes"><button data-o="together" ${here.length < 2 ? 'disabled' : ''}><b>Hunt together</b><span>One of the seven guests wasn’t invited. You share the candle and the notes, and vote on who leaves. Two players or more.</span></button><button data-o="secret" ${here.length < 3 ? 'disabled' : ''}><b>One of us wasn’t invited</b><span>One of you is secretly the extra guest, and only their own screen says so. Three players or more.</span></button></div>` : `<p class="beat">Waiting for ${T.host.name} to start.</p>`}
@@ -1074,6 +1075,7 @@ document.addEventListener('click', ev => {
   if (o === 'door') return door(); if (o === 'solo') return solo(); if (o === 'out') return leave();
   if (o === 'host' || o === 'join') { const nm = $('nm').value.trim().slice(0, 14), code = $('cd').value.trim().toUpperCase(); if (!nm) { doorMsg = 'Put a name in first, so the others know who you are.'; return door(); } jsonSafe(() => localStorage.setItem('otm-name', nm)); if (o === 'join' && !/^[A-Z]{5}$/.test(code)) { doorMsg = 'A table’s code is five letters.'; return door(); } return enter({ host: o === 'host', code: o === 'host' ? newCode() : code, name: nm }); }
   if (!R) return;
+  if (o === 'copy') { const l = $('talk').querySelector('a.link').href; return (navigator.clipboard ? navigator.clipboard.writeText(l) : Promise.reject()).then(() => b.textContent = 'Copied', () => b.textContent = 'Press and hold the link to copy it'); }
   if (o === 'guest') return post({ k: 'guest', g: v });
   if (o === 'news') { const n = R.T.news; R.news = R.T.news = null; view = 'talk'; face = n.face; return draw(n.what.e != null ? { ...n.what, again: 1 } : n.what); }
   if (R.host && o === 'lobby') return append({ k: 'lobby', from: R.me });
