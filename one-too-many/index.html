@@ -915,7 +915,7 @@ function leave(msg = '') { const r = R; R = null; jsonSafe(() => sessionStorage.
 function connect() {
   const r = R; if (!r) return; r.conn = null; { const old = r.peer; r.peer = null; old?.destroy(); } clearInterval(r.beat); r.sent.clear(); r.live = false; r.queue = r.queue.filter(m => ['move', 'vote', 'tell', 'guest'].includes(m.k));
   const again = (text, ms = 3000) => { if (self.OTM_LOG) console.log('again', text); if (R !== r || r.timer) return; r.status = text; paint(); r.timer = setTimeout(() => { r.timer = 0; r.tries++; if (R === r) connect(); }, ms); };
-  const id = 'one-too-many-' + r.code.toLowerCase(), opts = self.PEER_OPTIONS || {}, peer = r.peer = r.host ? new Peer(id, opts) : new Peer('otm-' + random(12), opts);
+  const id = 'one-too-many-' + r.code.toLowerCase(), opts = self.PEER_OPTIONS || { config: { iceServers: ICE } }, peer = r.peer = r.host ? new Peer(id, opts) : new Peer('otm-' + random(12), opts);
   peer.on('error', e => { if (R !== r || r.peer !== peer) return;
     if (e.type === 'peer-unavailable') return r.log.length || r.back ? again('The host has gone. Trying to find them again') : leave(`There’s no table called ${r.code}. Check the letters, and check that the person hosting still has the page open.`);
     if (e.type === 'unavailable-id' && !r.log.length) { r.code = newCode(); saveRoom(); return connect(); }
@@ -932,6 +932,9 @@ function connect() {
     r.beat = setInterval(() => { if (Date.now() - c.last > (c.up ? 16000 : 10000)) { clearInterval(r.beat); again(c.up ? 'Lost the table. Trying again' : 'Found the table, but this network won’t let you through. Trying again', 500); } else if (c.open) jsonSafe(() => tx(c, { ping: 1 })); }, 4000); });
   paint();
 }
+// How two browsers find a way to each other. The first helps them connect directly. The rest pass messages on when they can't
+// (PeerJS's own shared relays), over TCP as well, for networks that block everything else.
+const ICE = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: ['eu', 'us'].flatMap(p => [`turn:${p}-0.turn.peerjs.com:3478`, `turn:${p}-0.turn.peerjs.com:3478?transport=tcp`]), username: 'peerjs', credential: 'peerjsp' }];
 const newCode = () => { const b = crypto.getRandomValues(new Uint8Array(5)); return [...b].map(v => CODE[v % CODE.length]).join(''); };
 function hostGot(c, d) {
   if (!R || !d || typeof d !== 'object' || d.ping) return;
@@ -1048,10 +1051,11 @@ const secretNotes = () => `<header><h2>What’s been said</h2><p>Nobody real was
 function door() {
   const code = (location.hash.match(/^#([a-z]{5})$/i) || [])[1] || '', nm = jsonSafe(() => localStorage.getItem('otm-name')) || '';
   table = null; view = 'home'; sel = []; room(); pair(); $('main').classList.add('solo'); $('notes').hidden = true;
-  $('talk').innerHTML = `<h1 tabindex="-1" id="top">Play with friends</h1>${doorMsg ? `<p class="net">${esc(doorMsg)}</p>` : ''}<p class="say">One of you opens a table and passes the code round. You’ll want to be on a call, or in the same room.</p>
-<label for="nm">Your name</label><input id="nm" maxlength="14" autocomplete="nickname" value="${esc(nm)}">
-<div class="row"><button class="go" data-o="host">Open a table</button></div><label for="cd">Or join one with its code</label><div class="row"><input id="cd" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" value="${esc(code.toUpperCase())}"><button class="go" data-o="join">Join</button></div>
-<div class="row"><button class="quiet" data-o="solo">Back</button></div>`; doorMsg = ''; scrollTo(0, 0);
+  const say = doorMsg ? `<p class="net">${esc(doorMsg)}</p>` : '', nameBox = `<label for="nm">Your name</label><input id="nm" maxlength="14" autocomplete="nickname" value="${esc(nm)}">`, open_ = c => `<button class="${c}" data-o="host">Open a table${c === 'go' ? '' : ' of your own'}</button>`;
+  const codeBox = `<input id="cd" aria-label="Table code" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" value="${esc(code.toUpperCase())}">`, joinBtn = '<button class="go" data-o="join">Join</button>';
+  $('talk').innerHTML = code ? `<h1 tabindex="-1" id="top">Join the table</h1>${say}<p class="say">A friend’s asked you to dinner. Seven people are coming, and only six were invited.</p>${nameBox}<label for="cd">Table code</label><div class="row">${codeBox}${joinBtn}</div><div class="row">${open_('quiet')}<button class="quiet" data-o="solo">Play on your own</button></div>`
+    : `<h1 tabindex="-1" id="top">Play with friends</h1>${say}<p class="say">One of you opens a table and passes the link round. You’ll want to be on a call, or in the same room.</p>${nameBox}<div class="row">${open_('go')}</div><label for="cd">Or join one with its code</label><div class="row">${codeBox}${joinBtn}</div><div class="row"><button class="quiet" data-o="solo">Back</button></div>`;
+  doorMsg = ''; scrollTo(0, 0);
 }
 function lobby() {
   const T = R.T; if (!T || !T.all.length) return net() || '<p class="beat">Opening a table…</p>';
