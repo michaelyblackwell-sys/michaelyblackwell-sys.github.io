@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>Can a new analyst afford Maryland? | Michael Blackwell</title>
-<meta name="description" content="One-bedroom rent against entry-level analyst pay in all 24 Maryland counties, with a salary slider.">
+<meta name="description" content="One-bedroom rent against entry-level analyst pay in all 24 Maryland counties. Click a county for the salary it takes, or try your own.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="Can a new analyst afford Maryland? | Michael Blackwell">
-<meta property="og:description" content="One-bedroom rent against entry-level analyst pay in all 24 Maryland counties, with a salary slider.">
+<meta property="og:description" content="One-bedroom rent against entry-level analyst pay in all 24 Maryland counties. Click a county for the salary it takes, or try your own.">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/BricolageGrotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
@@ -14,16 +14,18 @@
 <body class="p-rent">
 <div class="screen">
 <header class="bar"><a href="index.html"><img src="assets/logo-on-gold.svg" alt="Michael Blackwell, home" width="63" height="46"></a><a class="go" href="projects.html">All projects</a></header>
-<main class="stage"><svg class="map" id="map" viewBox="0 0 868 468" role="img" aria-label="Map of Maryland’s 24 counties. Navy places fit the budget."></svg>
+<main class="stage"><svg class="map" id="map" viewBox="0 0 868 468" role="group" aria-label="Map of Maryland’s 24 counties. Navy places fit the budget. Arrow keys move between counties, Enter opens one."></svg>
+<div class="pick"><select id="pick" aria-label="Pick a county"><option value="">Click or pick a county</option></select></div>
 <div class="txt"><h1>Can a new analyst afford Maryland?</h1><p class="big" id="count" aria-live="polite">10 of 24</p><p class="sub" id="means">places fit a one-bedroom on their own entry-level pay.</p><p>Baltimore misses by about $27 a month. The DC suburbs are not close.</p></div>
-<div class="salary"><label for="pay"><b id="paylabel" style="display:block">Or try one salary everywhere</b></label><input type="range" id="pay" min="34000" max="90000" step="100" value="60000"><button id="local" hidden style="position:absolute;right:0;bottom:64px;background:none;border:2px solid;border-radius:24px;height:44px;padding:0 15px">Back to local pay</button></div></main>
+<section class="place" id="place" aria-label="Chosen county" aria-live="polite"></section>
+<div class="salary"><label for="amount" id="paylabel">Or try one salary everywhere</label><span class="amount"><i aria-hidden="true">$</i><input type="text" id="amount" inputmode="decimal" autocomplete="off" enterkeyhint="done" maxlength="16" placeholder="Type yours" aria-describedby="oops"></span><input type="range" id="pay" min="34000" max="90000" step="100" value="60000" aria-label="One salary everywhere"><button id="local" hidden>Back to local pay</button><p id="oops" role="status"></p></div></main>
 </div>
 <section class="recs"><h2>What I would do</h2>
 <div><h3>Ask for $65,000 in Baltimore</h3><p>Entry-level pay there is $63,922. About $1,100 more makes a one-bedroom fit.</p><button data-pay="65000">Try $65,000</button></div>
 <div><h3>Earn DC pay, rent near Baltimore</h3><p>Rent drops from 36.5% to 26.9% of pay.</p><button data-pay="72500">Try $72,500</button></div>
 <div><h3>Employers, raise offers 1.7%</h3><p>That closes the gap for new hires around Baltimore.</p></div>
 </section>
-<section class="src"><p>A place fits when a one-bedroom takes 30% of gross pay or less. Rents are HUD Fair Market Rents for fiscal year 2027, and entry-level pay is the 10th percentile for analysts from the Bureau of Labor Statistics, May 2025.</p><a class="go" href="https://github.com/michaelyblackwell-sys/maryland-rent-vs-pay">Data and code on GitHub</a></section>
+<section class="src"><p>A place fits when a one-bedroom takes 30% of gross pay or less. Rents are HUD Fair Market Rents for fiscal year 2027, and entry-level pay is the 10th percentile for analysts from the Bureau of Labor Statistics, May 2025. Counties in the same HUD area share a rent. The 50/30/20 salary keeps rent plus $900 a month of other essentials within half of take-home pay, using estimated 2026 taxes for a single filer.</p><a class="go" href="https://github.com/michaelyblackwell-sys/maryland-rent-vs-pay">Data and code on GitHub</a></section>
 <nav class="next" aria-label="Projects"><a href="dummy-book.html">‹ Dummy Book</a><a href="projects.html">All projects</a><a href="medicare-part-d.html">Medicare ›</a></nav>
 <script src="assets/data.js"></script>
 <script src="assets/site.js"></script>
