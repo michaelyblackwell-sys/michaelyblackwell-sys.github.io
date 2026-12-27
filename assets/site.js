@@ -7,15 +7,29 @@ const press=(box,b)=>{for(const x of box.children)x.setAttribute('aria-pressed',
 const shuffle=seed=>{const a=[...Array(100).keys()];let s=seed*7919+13;for(let i=99;i>0;i--){s=(s*16807)%2147483647;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const mix=shuffle(3),scatter=i=>mix[i];
 
-// Landing page: click the coin, or slide it along the line, to open the projects.
+// Landing page: click the coin or slide it along the line. Either way it wipes the words off as it passes, then the projects open.
 const way=$('way');
-if(way){const c=way.querySelector('i');let x0=null,dx=0,moved=0;const max=()=>way.clientWidth-c.offsetWidth;
+if(way){const c=way.querySelector('i'),words=way.querySelector('span');let x0=null,from=0,at=0,moved=0,run=0,leaving=0;const max=()=>way.clientWidth-c.offsetWidth;
+const put=x=>{at=x;c.style.transform=`translateX(${x}px)`;words.style.clipPath=`inset(-9px -9px -9px ${Math.max(-9,x+c.offsetWidth/2-words.offsetLeft)}px)`};
+const rest=()=>{cancelAnimationFrame(run);x0=null;at=moved=leaving=0;way.classList.remove('held');c.style.transform=words.style.clipPath=''};
+const roll=(to,ms,then)=>{cancelAnimationFrame(run);way.classList.add('held');const a=at,t0=performance.now();const f=now=>{const k=Math.max(0,Math.min(1,(now-t0)/ms));put(a+(to-a)*(k<.5?2*k*k:1-2*(1-k)**2));if(k<1)run=requestAnimationFrame(f);else then()};run=requestAnimationFrame(f)};
+const leave=()=>{if(leaving)return;leaving=1;const go=()=>location.href=way.href;if(calm)return go();const m=max();roll(m,Math.max(120,750*(1-at/m)),()=>setTimeout(go,90))};
+const where=()=>c.getBoundingClientRect().left-way.getBoundingClientRect().left;
 way.draggable=false;way.addEventListener('dragstart',e=>e.preventDefault());
-c.addEventListener('pointerdown',e=>{x0=e.clientX;dx=moved=0;c.setPointerCapture(e.pointerId)});
-c.addEventListener('pointermove',e=>{if(x0===null)return;dx=Math.max(0,Math.min(max(),e.clientX-x0));if(dx>5){moved=1;way.classList.add('held')}c.style.transform=`translateX(${dx}px)`});
-const up=()=>{if(x0===null)return;x0=null;way.classList.remove('held');c.style.transform='';if(dx>max()*.8)location.href=way.href};
-c.addEventListener('pointerup',up);c.addEventListener('pointercancel',()=>{dx=0;up()});
-way.addEventListener('click',e=>{if(moved){e.preventDefault();moved=0}})}
+c.addEventListener('pointerdown',e=>{if(leaving||e.button)return;cancelAnimationFrame(run);from=at=where();x0=e.clientX;moved=0;c.setPointerCapture(e.pointerId)});
+c.addEventListener('pointermove',e=>{if(x0===null)return;const d=e.clientX-x0;if(Math.abs(d)>5)moved=1;if(moved){way.classList.add('held');put(Math.max(0,Math.min(max(),from+d)))}});
+const up=()=>{if(x0===null)return;x0=null;if(!moved)return;if(at>max()*.8)leave();else roll(0,calm?1:300,rest)};
+c.addEventListener('pointerup',up);c.addEventListener('pointercancel',()=>{if(x0===null)return;x0=null;roll(0,calm?1:300,rest)});
+way.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(moved){moved=0;return}at=where();leave()});
+// coming back with the browser's Back button: the words are there again
+addEventListener('pageshow',rest)}
+
+// Landing page: the big logo opens a project at random, never the same one twice in a row.
+const luck=$('luck');
+if(luck){const all=['rent-vs-pay.html','medicare-part-d.html','medicaid.html','ai-rollout.html','dummy-book.html','one-too-many/index.html'];let last='';
+const deal=()=>{try{last=localStorage.getItem('last-project')||last}catch(e){}const a=all.filter(p=>p!==last);luck.href=a[Math.floor(Math.random()*a.length)]};
+luck.addEventListener('click',()=>{last=luck.getAttribute('href');try{localStorage.setItem('last-project',last)}catch(e){}setTimeout(deal,0)});
+addEventListener('pageshow',deal);deal()}
 
 // Landing page: every nine seconds one of the seven guests ducks under the table, and comes back up drawn in a different style.
 const seven=document.querySelector('.seven');

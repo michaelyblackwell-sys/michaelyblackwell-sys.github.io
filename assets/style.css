@@ -25,12 +25,12 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bac
 .land{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:8vw;align-items:center;padding:8vh 9vw}
 .land h1{font-size:clamp(40px,4.6vw,72px);margin-bottom:26px}
 .land p{max-width:31em;font-size:20px;line-height:1.5;margin-bottom:16px}
-.land .pic{justify-self:center;width:min(100%,430px)}.land .pic img{display:block;width:100%}
+.land .pic{justify-self:center;width:min(100%,430px)}.land .pic a{display:block;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}.land .pic a:hover{transform:rotate(-3deg) scale(1.03)}.land .pic a:active{transform:scale(.97)}.land .pic a:focus-visible{outline-offset:12px}.land .pic img{display:block;width:100%}
 .links{display:flex;gap:26px;list-style:none;margin-top:30px}
 .way{display:block;position:relative;width:min(100%,380px);height:64px;margin-top:44px;color:var(--navy);text-decoration:none;font-weight:600;font-size:20px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .way:before{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--navy)}
 .way span{position:absolute;left:72px;top:18px}
-.way i{position:absolute;left:0;bottom:2px;width:52px;height:52px;border-radius:50%;background:var(--gold);cursor:grab;transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
+.way i{position:absolute;z-index:1;left:0;bottom:2px;width:52px;height:52px;border-radius:50%;background:var(--gold);cursor:grab;transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
 .way.held i{transition:none;cursor:grabbing}.way:not(.held):hover i{transform:translateX(10px)}
 .way:focus-visible{outline-offset:10px}
 
