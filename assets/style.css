@@ -162,3 +162,6 @@ p{text-wrap:pretty}.t-rent .say p,.p-rent p{text-wrap:balance}
 .next{grid-template-columns:1fr 1fr;padding:20px;font-size:17px}.next a:nth-child(2){grid-column:1/-1;grid-row:2;text-align:center}}
 @media(min-width:561px) and (max-width:800px){.p-rent .map{max-height:32vh}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* projects board: let tiles grow on tablets and small laptops so no link is cut off */
+@media(min-width:801px) and (max-width:1600px){.board{height:auto;min-height:max(100vh,950px);grid-template-rows:repeat(14,minmax(68px,auto))}.sp{height:auto;min-height:100%}}
+@media(min-width:801px) and (max-width:1100px){.t-db .sp{grid-template-columns:minmax(0,1fr) 42%}}
