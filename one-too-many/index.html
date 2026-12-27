@@ -122,9 +122,10 @@ details summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--soft)}
 .lens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:560px}.lens button{padding:9px 12px;line-height:1.25;border-color:var(--ink)}.lens b{display:block;font:400 21px/1.2 Gloock,Didot,Georgia,serif}.lens span{font-size:16px}
 
 /* The art styles: a button on the wall, and the picker */
-#look{position:absolute;left:10px;left:max(10px,env(safe-area-inset-left));top:8px;z-index:6;background:#fff;font-size:16px;line-height:1;padding:7px 10px 6px;box-shadow:0 2px 0 #b9c4c9}
-#look::after{content:'';position:absolute;top:-8px;left:-10px;right:-8px;bottom:-10px}
-#look:hover{background:#e3edf2}
+#tools{position:absolute;left:10px;left:max(10px,env(safe-area-inset-left));top:8px;z-index:6;display:flex;gap:10px}#home,#look{position:relative;background:#fff;font-size:16px;line-height:1;padding:7px 10px 6px;box-shadow:0 2px 0 #b9c4c9}
+#home{color:var(--ink);text-decoration:none}
+#home::after,#look::after{content:'';position:absolute;top:-8px;left:-5px;right:-5px;bottom:-10px}
+#home:hover,#look:hover{background:#e3edf2}
 .looks{max-width:420px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .looks button{padding:6px 4px 7px;border-color:var(--line);display:grid;justify-items:center;align-content:end;gap:5px;text-align:center;font-size:16px;line-height:1.15;overflow:hidden}
 .looks svg{display:block;width:64px;overflow:hidden}
@@ -153,7 +154,7 @@ fieldset.looks [aria-pressed=true]{background:#dbe9f0;border-color:var(--ice);co
 </style>
 </head>
 <body>
-<div id="room"><div class="win" id="win"></div><div id="seats"></div><div id="wax"></div><button type="button" id="look" hidden>Art style</button><div id="clock" role="timer" hidden></div></div>
+<div id="room"><div class="win" id="win"></div><div id="seats"></div><div id="wax"></div><div id="tools"><a id="home" href="../index.html" title="Michael Blackwell’s home page">Home</a><button type="button" id="look" hidden>Art style</button></div><div id="clock" role="timer" hidden></div></div>
 <main id="main"><div id="talk" aria-live="polite"><h1>One too many</h1><p>If this doesn’t change in a few seconds, the game can’t run here.</p><p><strong>If you opened it from a file on a phone:</strong> phones only show a preview of a file, so nothing in it works. Ask whoever sent it for the web link, or open the file on a computer.</p><p><strong>If you followed a link inside another app:</strong> open the same link in Safari or Chrome.</p></div><div id="notes"></div></main>
 <footer id="version"></footer>
 <div id="pair" hidden><div></div></div>
