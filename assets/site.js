@@ -44,17 +44,31 @@ later(duck,7220)}
 // Rent map: opens on each area's own entry-level pay (the finding). A salary, slid or typed, switches to one salary everywhere.
 // The board (projects.html) has the map and slider only. The rent page adds the salary box and a card for each county.
 const map=$('map');
-if(map){map.innerHTML=COUNTIES.map(c=>`<path d="${c.d}"><title>${c.n}: ${usd(c.r)} a month, takes ${usd(c.q)} a year</title></path>`).join('');
+if(map){
+// Yearly pay after 2026 federal, Maryland, county and payroll taxes, for one person taking the standard deductions. Same method as sql/02_views.sql in the project repository.
+const FED=[[0,.1],[12400,.12],[50400,.22],[105700,.24],[201775,.32],[256225,.35],[640600,.37]],MD=[[0,.02],[1000,.03],[2000,.04],[3000,.0475],[100000,.05],[125000,.0525],[150000,.055],[250000,.0575]];
+const tax=(steps,x)=>steps.reduce((t,[from,rate],i)=>t+rate*Math.max(0,Math.min(x,steps[i+1]?steps[i+1][0]:Infinity)-from),0);
+const home=(c,s)=>{const md=Math.max(0,s-3400-(s<=1e5?3200:s<=125e3?1600:s<=15e4?800:0));return s-tax(FED,Math.max(0,s-16100))-tax(MD,md)-tax(c.l,md)-Math.min(s,184500)*.062-s*.0145-Math.max(0,s-2e5)*.009};
+// The share of take-home pay that may go to rent: 30% (the start, and all the board uses) or 40%.
+const SHARE=[.3,.4];let rule=0;const need=c=>c.q[rule],fair=c=>c.e>=need(c);
+const rentFor=(c,s)=>home(c,s)/12*SHARE[rule],up=n=>usd(Math.ceil(n/100)*100),near=n=>usd(Math.round(n/10)*10);
+map.innerHTML=COUNTIES.map(c=>`<path d="${c.d}"><title></title></path>`).join('');
 const ps=[...map.children],r=$('pay'),box=$('amount'),place=$('place');let ready=0,salary=null,fits=0,chosen=-1;
+const tips=()=>ps.forEach((p,i)=>{const c=COUNTIES[i];p.firstChild.textContent=`${c.n}: ${usd(c.r)} a month, takes ${up(need(c))} a year before taxes`;if(place)p.setAttribute('aria-label',`${c.n}, ${up(need(c))} a year before taxes`)});tips();
+const CITY=COUNTIES.find(c=>c.n==='Baltimore City');
 const paint=f=>{let n=0;ps.forEach((p,i)=>{const on=f(COUNTIES[i]);n+=on;if(on&&ready&&!p.classList.contains('o')){p.classList.add('new');setTimeout(()=>p.classList.remove('new'),220)}p.classList.toggle('o',on)});ready=1;fits=n;$('count').textContent=n+' of 24'};
 const verdict=()=>{const v=$('verdict');if(!v)return;const c=COUNTIES[chosen];
-v.textContent=salary===null?`Local entry-level pay ${c.p?'covers it':'falls short'}.`:`${usd(salary)} ${salary>=c.q?'covers it':`is ${usd(c.q-salary)} short`}. ${fits} of 24 places fit.`;v.classList.toggle('no',salary===null?!c.p:salary<c.q)};
+const pay=salary===null?c.e:salary,cap=rentFor(c,pay),ok=pay>=need(c);
+v.textContent=`${salary===null?`Entry-level pay here, ${usd(pay)},`:usd(pay)} brings home ${usd(home(c,pay)/12)} a month. That covers ${usd(cap)} in rent, ${ok?'enough for this one-bedroom':`${usd(Math.max(1,c.r-cap))} short`}.`;v.classList.toggle('no',!ok)};
 const oops=t=>{if(!box)return;$('oops').textContent=t;box.setAttribute('aria-invalid',!!t)};
-const local=()=>{salary=null;paint(c=>c.p);$('means').textContent='places fit a one-bedroom on their own entry-level pay.';$('local').hidden=true;if(box){box.value='';oops('')}else $('paylabel').textContent='Or try one salary everywhere';r.removeAttribute('aria-valuetext');verdict()};
+const local=()=>{salary=null;paint(fair);$('means').textContent='places fit a one-bedroom on their own entry-level pay, after taxes.';if($('home'))$('home').textContent=rule?'Baltimore clears it by only $10 a month. The DC suburbs miss by more than $360.':'Baltimore misses by about $400 a month. The DC suburbs miss by more than $800.';$('local').hidden=true;if(box){box.value='';oops('')}else $('paylabel').textContent='Or try one salary everywhere';r.removeAttribute('aria-valuetext');verdict()};
 // typing: leave the box alone while someone is still writing in it
-const one=(s,typing)=>{salary=s;paint(c=>c.q<=s);$('means').textContent=`places would fit a one-bedroom if you earned ${usd(s)} in every one of them.`;$('local').hidden=false;r.value=s;r.setAttribute('aria-valuetext',usd(s)+' a year');if(box){oops('');if(!typing)box.value=usd(s).slice(1)}else $('paylabel').textContent=usd(s)+' everywhere';verdict()};
+const one=(s,typing)=>{salary=s;paint(c=>need(c)<=s);$('means').textContent=`places would fit a one-bedroom if you earned ${usd(s)} in every one of them.`;if($('home'))$('home').textContent=`After taxes you’d bring home about ${near(home(CITY,s)/12)} a month, enough for ${near(rentFor(CITY,s))} in rent.`;$('local').hidden=false;r.value=s;r.setAttribute('aria-valuetext',usd(s)+' a year');if(box){oops('');if(!typing)box.value=usd(s).slice(1)}else $('paylabel').textContent=usd(s)+' everywhere';verdict()};
 r.addEventListener('input',()=>one(+r.value));$('local').onclick=()=>{local();r.focus()};
-document.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{const t=+b.dataset.pay;if(place)choose(-1);scrollTo({top:0});if(calm)return one(t);const a=Math.max(34000,t-9000),t0=performance.now();const f=now=>{const k=Math.max(0,Math.min(1,(now-t0)/1100));one(k===1?t:Math.round((a+(t-a)*(1-(1-k)**3))/100)*100);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+const limit=$('rule');
+const setRule=n=>{rule=n;press(limit,limit.children[n]);tips();if(salary===null)local();else one(salary,1);if(chosen>=0)choose(chosen)};
+if(limit)[...limit.children].forEach((b,n)=>b.onclick=()=>setRule(n));
+document.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{setRule(+b.dataset.rule);const t=+b.dataset.pay;if(place)choose(-1);scrollTo({top:0});if(calm)return one(t);const a=Math.max(34000,t-9000),t0=performance.now();const f=now=>{const k=Math.max(0,Math.min(1,(now-t0)/1100));one(k===1?t:Math.round((a+(t-a)*(1-(1-k)**3))/100)*100);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
 
 // "$65,000", "65000", "65 000" and "65k" all read as 65000. Anything else is NaN.
 const money=t=>{const m=/^\$?\s*(\d[\d,\s]*(?:\.\d*)?)\s*(k)?$/i.exec(t.trim());return m?Math.round(parseFloat(m[1].replace(/[,\s]/g,''))*(m[2]?1000:1)):NaN};
@@ -72,11 +86,11 @@ const stop=i=>ps.forEach((p,k)=>p.setAttribute('tabindex',k===i?0:-1));
 choose=i=>{chosen=i;pick.value=i<0?'':i;ps.forEach((p,k)=>p.setAttribute('aria-pressed',k===i));place.parentNode.classList.toggle('picked',i>=0);
 if(i<0){edge.removeAttribute('d');ring.removeAttribute('d');place.innerHTML='';return}
 const c=COUNTIES[i];stop(i);edge.setAttribute('d',c.d);ring.setAttribute('d',c.d);
-place.innerHTML=`<div class="card"><h2>${c.n}</h2><p class="big">${usd(c.q)}</p><p class="sub">a year, the minimum to rent a one-bedroom on your own</p><dl><div><dt>${usd(c.r)}</dt><dd>a month in rent, within 30% of that pay</dd></div><div><dt>${usd(c.m)}</dt><dd>a year to follow 50/30/20, with $900 a month of other essentials</dd></div></dl><p id="verdict"></p><button id="shut" aria-label="Close ${c.n}">×</button></div>`;
+place.innerHTML=`<div class="card"><h2>${c.n}</h2><p class="big">${up(need(c))}</p><p class="sub">a year before taxes, the minimum to rent a one-bedroom on your own</p><dl><div><dt>${usd(c.r)}</dt><dd>a month in rent, ${SHARE[rule]*100}% of what you’d bring home</dd></div><div><dt>${usd(home(c,need(c))/12)}</dt><dd>a month left after federal, state, county and payroll taxes</dd></div></dl><p class="also">Following 50/30/20 takes ${usd(c.m)}, with $900 a month of other essentials.</p><p id="verdict"></p><button id="shut" aria-label="Close ${c.n}">×</button></div>`;
 verdict();$('shut').onclick=()=>{choose(-1);ps[i].focus({preventScroll:true})}};
 const near=(i,dx,dy)=>{let best=i,b=1e9;mids.forEach(([x,y],k)=>{const u=(x-mids[i][0])*dx+(y-mids[i][1])*dy,v=Math.abs((x-mids[i][0])*dy)+Math.abs((y-mids[i][1])*dx);if(k!==i&&u>0&&v<=u*1.5&&u+v*1.5<b){b=u+v*1.5;best=k}});return best};
 const ARROWS={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
-ps.forEach((p,i)=>{const c=COUNTIES[i];p.setAttribute('role','button');p.setAttribute('aria-label',`${c.n}, ${usd(c.q)} a year`);
+ps.forEach((p,i)=>{const c=COUNTIES[i];p.setAttribute('role','button');
 p.addEventListener('click',()=>choose(chosen===i?-1:i));
 p.addEventListener('focus',()=>{stop(i);if(p.matches(':focus-visible'))dash.setAttribute('d',c.d)});p.addEventListener('blur',()=>dash.removeAttribute('d'));
 p.addEventListener('keydown',e=>{const a=ARROWS[e.key];if(a){e.preventDefault();ps[near(i,...a)].focus()}else if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(chosen===i?-1:i)}})});
