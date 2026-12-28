@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <title>Projects | Michael Blackwell</title>
-<meta name="description" content="Four questions about rent, Medicare, Medicaid and AI, and a comic to flip through.">
+<meta name="description" content="Five questions about rent, Medicare, Medicaid, AI and old words, and a comic to flip through.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="Projects | Michael Blackwell">
-<meta property="og:description" content="Four questions about rent, Medicare, Medicaid and AI, and a comic to flip through.">
+<meta property="og:description" content="Five questions about rent, Medicare, Medicaid, AI and old words, and a comic to flip through.">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/BricolageGrotesque.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=8">
+<link rel="stylesheet" href="assets/style.css?v=9">
 </head>
 <body>
 <main class="board">
-<section class="t t-who"><div><a href="index.html"><img src="assets/logo.svg" alt="Michael Blackwell, home" width="143" height="104"></a><nav aria-label="Links"><a class="go" href="index.html">Home</a></nav></div><h1>Four questions and a comic</h1><p>Each one has something to play with. Open whichever you like.</p></section>
+<section class="t t-who"><div><a href="index.html"><img src="assets/logo.svg" alt="Michael Blackwell, home" width="143" height="104"></a><nav aria-label="Links"><a class="go" href="index.html">Home</a></nav></div><h1>Five questions and a comic</h1><p>Each one has something to play with. Open whichever you like.</p></section>
 <section class="t t-rent"><svg class="map" id="map" viewBox="0 0 868 468" aria-hidden="true"></svg>
 <div class="say"><h2>Can a new analyst afford Maryland?</h2><p class="big" id="count" aria-live="polite">4 of 24</p><p id="means">places fit a one-bedroom on their own entry-level pay, after taxes.</p><a class="go" href="rent-vs-pay.html">See the rent project</a></div>
 <div class="salary"><label for="pay"><b id="paylabel" style="display:block">Or try one salary everywhere</b></label><input type="range" id="pay" min="32000" max="130000" step="500" value="60000"><button id="local" hidden style="position:absolute;right:0;bottom:62px;background:none;border:2px solid;border-radius:24px;height:44px;padding:0 15px">Back to local pay</button></div></section>
@@ -21,8 +21,10 @@
 <section class="t t-mcd on-light"><div class="sp"><div><h2>How has Medicaid held up?</h2><p id="hung" aria-live="polite"></p><div class="pills" id="winters" role="group" aria-label="Winter"><button data-v="30">2024</button><button data-v="9">2025</button></div><a class="go" href="medicaid.html">See the Medicaid project</a></div><div class="calls" id="calls" aria-hidden="true"></div></div></section>
 <section class="t t-ai"><div class="sp"><div><h2>How do you roll out an AI copilot?</h2><p><span id="plan" aria-live="polite"></span> A case study at a fictional company.</p><div class="pills" id="waves" role="group" aria-label="Stage"><button data-v="40">Pilot</button><button data-v="380">Everyone</button></div><a class="go" href="ai-rollout.html">See the AI project</a></div><div class="reps" id="reps" aria-hidden="true"></div></div></section>
 <section class="t t-db"><div class="sp"><div><h2>Will the page turn land?</h2><p>Flip through a comic script before anyone draws it.</p><div class="pills"><button id="turnit">Turn the page</button></div><a class="go" href="dummy-book.html">See Dummy Book</a></div><div class="book" id="minibook"></div></div></section>
+<section class="t t-rw"><div><h2>Where does a word come from?</h2><p>Type one and it grows into a tree, from its oldest known root up to today.</p><form id="minigrow"><input type="text" aria-label="A word" placeholder="salary" maxlength="40" autocapitalize="none" autocomplete="off" spellcheck="false"><button>Grow it</button></form><a class="go" href="root-words.html">See Root Words</a></div><svg viewBox="0 0 560 250" aria-hidden="true"><path class="b" d="M280 196C262 170 214 176 176 160M280 168C300 146 346 152 384 134M281 138C262 116 222 118 190 100M279 112C298 92 334 92 362 74M280 86C268 66 244 62 222 50"/><path class="r" d="M272 214C262 232 232 238 206 240M288 214C298 232 328 238 354 240"/><path class="k" d="M277 20L273 120 268 222H292L287 120 283 20Z"/><g class="f"><ellipse cx="170" cy="158" rx="11" ry="6.5" transform="rotate(20 170 158)"/><ellipse cx="391" cy="131" rx="11" ry="6.5" transform="rotate(-22 391 131)"/><ellipse cx="184" cy="97" rx="11" ry="6.5" transform="rotate(24 184 97)"/><ellipse cx="369" cy="71" rx="11" ry="6.5" transform="rotate(-24 369 71)"/><ellipse cx="216" cy="47" rx="11" ry="6.5" transform="rotate(24 216 47)"/></g><g class="w"><text x="280" y="12" text-anchor="middle" class="e">salary</text><text x="154" y="164" text-anchor="end">salário</text><text x="408" y="136">salario</text><text x="168" y="102" text-anchor="end">salaris</text><text x="386" y="76">salaire</text><text x="200" y="52" text-anchor="end">salær</text></g></svg></section>
 </main>
 <script src="assets/data.js?v=3"></script><script src="assets/comic/comic.js"></script>
-<script src="assets/site.js?v=4"></script>
+<script src="assets/site.js?v=5"></script>
+<script src="assets/root-words.js?v=1"></script>
 </body>
 </html>

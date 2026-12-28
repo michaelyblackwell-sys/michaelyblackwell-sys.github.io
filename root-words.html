@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Root Words | Michael Blackwell</title>
+<meta name="description" content="Type any English word and watch its tree grow, from the oldest known root up through every language it passed on the way.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Root Words | Michael Blackwell">
+<meta property="og:description" content="Type any English word and watch its tree grow, from the oldest known root up through every language it passed on the way.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/BricolageGrotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=9">
+</head>
+<body class="p-rw">
+<header class="bar"><a href="index.html"><img src="assets/logo.svg" alt="Michael Blackwell, home" width="63" height="46"></a><a class="go" href="projects.html">All projects</a></header>
+<main>
+<div class="stage"><div class="txt"><h1>Where does a word come from?</h1><p class="find">Usually from another word, and that one from another, until nobody can remember any further back. Type one and watch it grow.</p>
+<form class="growform" id="grow"><input type="text" aria-label="A word" placeholder="Type a word" maxlength="40" autocapitalize="none" autocomplete="off" spellcheck="false" enterkeyhint="go"><button>Grow it</button></form>
+<div class="pills" role="group" aria-label="Words to try"><button data-word="mother">mother</button><button data-word="salary">salary</button><button data-word="window">window</button><button data-word="nice">nice</button><button data-word="bear">bear</button><button data-word="whisky">whisky</button><button data-word="comic">comic</button></div>
+<div class="onoff"><span>Or turn it on for the whole site, and pick any word you see.</span><span data-root-switch>Root words</span></div></div></div>
+<div id="tree" data-start="mother"></div>
+</main>
+<section class="src"><div style="display:grid;gap:10px"><p>The histories are Wiktionary’s, not mine, and they are stored with this site rather than looked up. A word missing from the data gets no tree, because a guess would be worse than a gap. “Perhaps” means Wiktionary has its doubts too.</p>
+<p>Word histories by <a href="https://en.wiktionary.org/">Wiktionary</a>’s contributors, taken from the pages by <a href="https://github.com/tatuylonen/wiktextract">wiktextract</a> and linked up by <a href="https://github.com/jewoo-suh/etymology-tree">etymology-tree</a> and <a href="https://github.com/ZexiKuang/thymesis-dictionary">thymesis-dictionary</a>. I trimmed them, picked which branches to draw, and ordered sources by age where an entry doesn’t link them. The result is shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></div><a class="go" href="https://github.com/michaelyblackwell-sys/michaelyblackwell-sys.github.io/tree/main/assets/words">Data on GitHub</a></section>
+<nav class="next" aria-label="Projects"><a href="dummy-book.html">‹ Dummy Book</a><a href="projects.html">All projects</a><a href="rent-vs-pay.html">Rent vs. pay ›</a></nav>
+<script src="assets/site.js?v=5"></script>
+<script src="assets/root-words.js?v=1"></script>
+</body>
+</html>

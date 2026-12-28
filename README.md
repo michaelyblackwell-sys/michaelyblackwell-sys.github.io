@@ -4,6 +4,7 @@ The source of Michael Blackwell's portfolio site. Plain HTML, CSS and JavaScript
 
 - `index.html` is the landing page and `projects.html` is the board. Each project has its own page.
 - `assets/comic/` holds the sample comic for Dummy Book, one picture per page.
+- `root-words.html` grows any English word as a tree. `assets/root-words.js` draws it and adds the switch that makes words clickable on every page. The word histories in `assets/words/` come from Wiktionary and are under CC BY-SA 4.0, see the note in that folder.
 - `assets/data.js` holds the figures, taken from the project repositories.
 - `assets/site.js` runs the interactive pieces, and `assets/style.css` holds the look.
-- The typeface is Bricolage Grotesque, used under the SIL Open Font License (`assets/BricolageGrotesque-OFL.txt`).
+- The typeface is Bricolage Grotesque, used under the SIL Open Font License (`assets/BricolageGrotesque-OFL.txt`). Old words are set in a small cut of Gentium, renamed, under the same license (`assets/OldWordsSerif-OFL.txt`).

@@ -26,7 +26,7 @@ addEventListener('pageshow',rest)}
 
 // Landing page: the big logo opens a project at random, never the same one twice in a row.
 const luck=$('luck');
-if(luck){const all=['rent-vs-pay.html','medicare-part-d.html','medicaid.html','ai-rollout.html','dummy-book.html','one-too-many/index.html'];let last='';
+if(luck){const all=['rent-vs-pay.html','medicare-part-d.html','medicaid.html','ai-rollout.html','dummy-book.html','root-words.html','one-too-many/index.html'];let last='';
 const deal=()=>{try{last=localStorage.getItem('last-project')||last}catch(e){}const a=all.filter(p=>p!==last);luck.href=a[Math.floor(Math.random()*a.length)]};
 luck.addEventListener('click',()=>{last=luck.getAttribute('href');try{localStorage.setItem('last-project',last)}catch(e){}setTimeout(deal,0)});
 addEventListener('pageshow',deal);deal()}
