@@ -178,3 +178,11 @@ p{text-wrap:pretty}.t-rent .say p,.p-rent p{text-wrap:balance}
 .board:has(.t-rw){height:calc(100vh + 310px);min-height:1260px;grid-template-rows:repeat(14,minmax(0,1fr)) 310px}
 @media(min-width:801px) and (max-width:1600px){.board:has(.t-rw){height:auto;min-height:max(calc(100vh + 310px),1260px);grid-template-rows:repeat(14,minmax(68px,auto)) minmax(310px,auto)}}
 @media(max-width:800px){.board:has(.t-rw){height:auto;min-height:0}.t-rw{grid-template-columns:minmax(0,1fr);gap:26px}.p-rw .stage{padding:14px 20px 40px}#tree{padding:36px 14px 48px}.growform input{padding:0 20px;font-size:21px}.growform button{padding:0 20px}.bar .go{white-space:nowrap}}
+/* home page name: navy fades to the logo's gold; hover, focus or a tap opens the middle name */
+.land h1{--fs:clamp(40px,4.6vw,72px);width:fit-content;max-width:100%;font-size:var(--fs);line-height:calc(var(--fs)*1.12);margin-bottom:20px;white-space:nowrap;cursor:default;background:linear-gradient(90deg,var(--navy) 20%,var(--gold) 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;transition:font-size .4s ease}
+.land h1 .mid{display:inline-block;max-width:0;overflow:hidden;white-space:pre;vertical-align:bottom;transition:max-width .4s ease}
+.land h1:hover,.land h1:focus{font-size:min(2.85vw,47px)}.land h1:hover .mid,.land h1:focus .mid{max-width:6em}
+@media(max-width:800px){.land h1{--fs:42px}.land h1:hover,.land h1:focus{font-size:min(42px,calc((100vw - 56px)/14))}}
+@media(max-width:393px){.land h1{white-space:normal}.land h1:hover,.land h1:focus{font-size:min(42px,calc((100vw - 56px)/9.9))}}
+@media(prefers-reduced-motion:reduce){.land h1,.land h1 .mid{transition:none}}
+@media(forced-colors:active){.land h1{background:none;-webkit-text-fill-color:currentColor}}
