@@ -1,0 +1,10 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const {COUNTIES:c,PARTD:d,PLACES:p}=vm.runInNewContext(fs.readFileSync('assets/data.js','utf8')+';({COUNTIES,PARTD,PLACES})');
+assert.equal(c.length,24);
+assert.equal(c.filter(x=>x.e>=x.r*40).length,10);
+assert.deepEqual([0,1].map(i=>c.filter(x=>x.e>=x.q[i]).length),[4,19]);
+assert.equal(p.length,7);
+assert.ok(p.every(x=>x.all.length===41 && x.adults.length===25));
+for(const a of Object.values(d.drivers))assert.ok(Math.abs(a.reduce((s,n)=>s+n,0)-d.up)<.001);
+assert.equal(Math.round(d.deals.reduce((s,n)=>s+n,0)),289);
+for(const file of fs.readdirSync('assets').filter(x=>x.endsWith('.js')))new vm.Script(fs.readFileSync('assets/'+file,'utf8'));

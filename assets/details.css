@@ -1,0 +1,37 @@
+
+.who nav,.end nav,.rule{flex-wrap:wrap;gap:6px 18px}
+.lab{color:#151515;background:#faf7ee;padding:clamp(24px,5vw,64px);font-size:clamp(17px,1.45vw,22px);line-height:1.4;text-align:left;overflow-wrap:anywhere}
+.lab+.lab{border-top:2px solid}
+.lab h2{font-size:clamp(30px,3vw,52px);line-height:1.08;margin:0 0 22px;letter-spacing:-.035em}
+.lab p,.lab label,.lab output{display:block;margin:12px 0;max-width:72ch}
+.lab strong,.lab h3,.lab output{font-weight:650}
+.lab a,.lab button{text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.lab small{display:block;margin:4px 0 16px}
+.lab .pair,.lab .trio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.lab .trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lab article{border-top:3px solid;padding:16px 0}
+.lab select,.lab input[type=number]{display:block;width:100%;max-width:28em;border:2px solid;border-radius:8px;padding:9px;background:white;color:#141414;font:inherit;margin-top:6px}
+.lab input[type=checkbox]{appearance:auto;width:20px;height:20px}
+.lab table{width:100%;border-collapse:collapse;text-align:left}
+.lab td,.lab th{padding:8px 4px;border-bottom:1px solid #ccc}
+#trend{width:100%;max-width:980px}
+#bridge{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:clamp(13px,2vw,20px);text-align:center}
+#bridge b{display:block;height:32px}
+#bridge span{display:block}
+#yes:disabled{opacity:.48;cursor:not-allowed}
+.p-ai .stage{height:auto}
+@media(max-width:760px){.lab .pair,.lab .trio{grid-template-columns:1fr;gap:4px}.rule{gap:5px}.rule button{padding:0 8px}.who nav{gap:6px 14px}.lab{padding:22px 16px}.lab table{font-size:15px}}
+@media print{body:has(#tree) :is(header,.wordTools,.src,.next,.growform,.lab,.onoff,.pills,.rw-side){display:none!important}#tree{break-inside:avoid}}
+
+.lab{background:#fff;color:var(--ink,#151515)}
+.lab input,.lab select,.lab button,.lab a{min-height:44px}
+.lab :focus-visible,.who a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.lab caption{text-align:left;font-weight:600}
+.lab output{font-variant-numeric:tabular-nums}
+#threshold{display:inline;width:auto}
+.lab label input[type=checkbox]{min-height:0;vertical-align:middle}
+#trend{display:block}
+@media(max-width:800px){.asks li{min-height:32svh}.field{height:36svh}.asks{padding-bottom:32px}.p-rent #count{font-size:min(18vw,78px);white-space:nowrap}.lab td,.lab th{font-size:14px}.who nav{gap:10px 16px}}
+
+@media(max-width:480px){.who h1{font-size:clamp(35px,11vw,52px)}.lab .trio input{font-size:17px}.lab select{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.lab *{transition:none!important}}

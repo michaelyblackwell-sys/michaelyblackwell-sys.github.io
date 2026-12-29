@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Will it fit</title>
+<meta name="claude:search" content="Will it fit: an apartment floor plan tool. Move furniture around a room at true scale and see warnings when a piece overlaps another, blocks a door, covers a window or leaves too little space to walk. Compare the same furniture across several apartments, trace a listing's floor plan picture, and see one product at its real size on screen. Teal board with white floors and flat red, yellow and teal pieces.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="bar">
+  <h1>Will it fit</h1>
+  <nav aria-label="Views"><button id="v-room">Room</button><button id="v-compare">Compare</button><button id="v-life">Life Size</button></nav>
+  <span id="saved" role="status"></span>
+  <button id="backup">Export JSON</button><claude-share></claude-share>
+</header>
+<main id="room">
+  <div id="board">
+    <div id="top">
+      <select id="place" aria-label="Apartment"></select>
+      <div id="floors" role="group" aria-label="Floor"></div>
+    </div>
+    <svg id="svg" role="group" aria-label="Floor plan"><g id="cam"></g></svg>
+    <div id="zoom"><button id="undo" aria-label="Undo">Undo</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zin" aria-label="Zoom in">+</button><button id="zfit">See all</button></div>
+    <p id="hint" role="status" hidden></p>
+  </div>
+  <aside id="panel"></aside>
+</main>
+<main id="compare" hidden></main>
+<main id="life" hidden></main>
+<input type="file" id="file" accept="image/*" hidden>
+<script src="data.js"></script>
+<script src="geo.js"></script>
+<script src="art.js"></script>
+<script src="app.js"></script>
+<script src="life.js"></script>
+</body>
+</html>

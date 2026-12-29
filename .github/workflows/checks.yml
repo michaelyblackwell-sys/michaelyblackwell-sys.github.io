@@ -1,0 +1,34 @@
+name: Project checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild and test
+        run: |
+          node tests/check.js
+          node --check fit/app.js
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelyblackwell-sys/maryland-rent-vs-pay
+          path: inputs/rent
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelyblackwell-sys/medicare-part-d-drug-spending
+          path: inputs/drug
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelyblackwell-sys/maryland-medicaid-eligibility
+          path: inputs/aid
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compare the website with source exports
+        run: |
+          (cd inputs/rent && python3 scripts/build.py)
+          (cd inputs/aid && python3 scripts/build.py)
+          python3 scripts/refresh.py inputs/rent inputs/drug inputs/aid
+          git diff --exit-code -- assets/data.js
