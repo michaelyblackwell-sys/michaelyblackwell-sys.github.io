@@ -7,16 +7,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="Can a new analyst afford Maryland? | Michael Blackwell">
 <meta property="og:description" content="One-bedroom rent against entry-level analyst pay after taxes, in all 24 Maryland counties. Click a county for the salary it takes, or try your own.">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/BricolageGrotesque.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=9">
+<meta property="og:url" content="https://michaelyblackwell-sys.github.io/rent-vs-pay.html">
+<meta property="og:image" content="https://michaelyblackwell-sys.github.io/assets/share-rent.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg?v=2" type="image/svg+xml">
+<link rel="preload" href="assets/Jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=11">
 </head>
 <body class="p-rent">
 <div class="screen">
-<header class="bar"><a href="index.html"><img src="assets/logo-on-gold.svg" alt="Michael Blackwell, home" width="63" height="46"></a><a class="go" href="projects.html">All projects</a></header>
+<header class="bar"><a class="name" href="index.html">Michael Blackwell</a><nav aria-label="Links"><a class="go code2" href="https://github.com/michaelyblackwell-sys/maryland-rent-vs-pay">Data and code on GitHub</a><a class="go" href="projects.html">All projects</a></nav></header>
 <main class="stage"><svg class="map" id="map" viewBox="0 0 868 468" role="group" aria-label="Map of Maryland’s 24 counties. Navy places fit the budget. Arrow keys move between counties, Enter opens one."></svg>
 <div class="pick"><select id="pick" aria-label="Pick a county"><option value="">Click or pick a county</option></select></div>
-<div class="txt"><h1>Can a new analyst afford Maryland?</h1><p class="big" id="count" aria-live="polite">4 of 24</p><p class="sub" id="means">places fit a one-bedroom on their own entry-level pay, after taxes.</p><p id="home">Baltimore misses by about $400 a month. The DC suburbs miss by more than $800.</p></div>
+<div class="txt"><h1>Can a new analyst afford Maryland?</h1><div class="ans"><p class="big" id="count" aria-live="polite">4 of 24</p><div class="dots" aria-hidden="true"></div><p class="sub" id="means">places fit a one-bedroom on their own entry-level pay, after taxes.</p><p id="home">Baltimore misses by about $400 a month. The DC suburbs miss by more than $800.</p></div></div>
 <section class="place" id="place" aria-label="Chosen county" aria-live="polite"></section>
 <div class="salary"><div class="rule" id="rule" role="group" aria-label="Share of take-home pay that can go to rent"><button aria-pressed="true">30%, HUD recommends</button><button aria-pressed="false">40%, leaner budget</button></div><label for="amount" id="paylabel">Or try one salary everywhere</label><span class="amount"><i aria-hidden="true">$</i><input type="text" id="amount" inputmode="decimal" autocomplete="off" enterkeyhint="done" maxlength="16" placeholder="Type yours" title="Yearly pay before taxes" aria-describedby="oops"></span><input type="range" id="pay" min="32000" max="130000" step="100" value="60000" aria-label="One salary everywhere"><button id="local" hidden>Back to local pay</button><p id="oops" role="status"></p></div></main>
 </div>
@@ -28,9 +31,9 @@
 <section class="src"><div style="display:grid;gap:10px"><p>A place fits when a one-bedroom takes no more than the share of take-home pay you pick, 30% or 40%. Take-home pay is what’s left after 2026 federal, Maryland, county and payroll taxes, for a single filer with standard deductions and nothing taken out for benefits or retirement. With one salary everywhere, the take-home figure uses Baltimore City’s tax rate.</p>
 <p>Salaries are before taxes. Entry-level pay is the 10th percentile for analysts from the Bureau of Labor Statistics, May 2025. Rents are HUD Fair Market Rents for fiscal year 2027, and counties in the same HUD area share one.</p>
 <p>HUD’s own guideline is 30% of income before taxes. I count take-home pay instead, so 30% is a stricter test here (and closer to what you actually have to spend). The 40% choice is for a leaner budget and leaves less for everything else. By HUD’s version, which is the one my analysis on GitHub uses, 10 of 24 places pass.</p></div><a class="go" href="https://github.com/michaelyblackwell-sys/maryland-rent-vs-pay">Data and code on GitHub</a></section>
-<nav class="next" aria-label="Projects"><a href="root-words.html">‹ Root Words</a><a href="projects.html">All projects</a><a href="medicare-part-d.html">Medicare ›</a></nav>
+<nav class="next" aria-label="Projects"><a href="root-words.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Root Words</a><a href="projects.html">All projects</a><a href="medicare-part-d.html">Medicare<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav>
 <script src="assets/data.js?v=3"></script>
-<script src="assets/site.js?v=5"></script>
-<script src="assets/root-words.js?v=1"></script>
+<script src="assets/site.js?v=6"></script>
+<script src="assets/root-words.js?v=2"></script>
 </body>
 </html>

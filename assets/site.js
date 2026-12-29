@@ -7,24 +7,7 @@ const press=(box,b)=>{for(const x of box.children)x.setAttribute('aria-pressed',
 const shuffle=seed=>{const a=[...Array(100).keys()];let s=seed*7919+13;for(let i=99;i>0;i--){s=(s*16807)%2147483647;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const mix=shuffle(3),scatter=i=>mix[i];
 
-// Landing page: click the coin or slide it along the line. Either way it wipes the words off as it passes, then the projects open.
-const way=$('way');
-if(way){const c=way.querySelector('i'),words=way.querySelector('span');let x0=null,from=0,at=0,moved=0,run=0,leaving=0;const max=()=>way.clientWidth-c.offsetWidth;
-const put=x=>{at=x;c.style.transform=`translateX(${x}px)`;words.style.clipPath=`inset(-9px -9px -9px ${Math.max(-9,x+c.offsetWidth/2-words.offsetLeft)}px)`};
-const rest=()=>{cancelAnimationFrame(run);x0=null;at=moved=leaving=0;way.classList.remove('held');c.style.transform=words.style.clipPath=''};
-const roll=(to,ms,then)=>{cancelAnimationFrame(run);way.classList.add('held');const a=at,t0=performance.now();const f=now=>{const k=Math.max(0,Math.min(1,(now-t0)/ms));put(a+(to-a)*(k<.5?2*k*k:1-2*(1-k)**2));if(k<1)run=requestAnimationFrame(f);else then()};run=requestAnimationFrame(f)};
-const leave=()=>{if(leaving)return;leaving=1;const go=()=>location.href=way.href;if(calm)return go();const m=max();roll(m,Math.max(120,750*(1-at/m)),()=>setTimeout(go,90))};
-const where=()=>c.getBoundingClientRect().left-way.getBoundingClientRect().left;
-way.draggable=false;way.addEventListener('dragstart',e=>e.preventDefault());
-c.addEventListener('pointerdown',e=>{if(leaving||e.button)return;cancelAnimationFrame(run);from=at=where();x0=e.clientX;moved=0;c.setPointerCapture(e.pointerId)});
-c.addEventListener('pointermove',e=>{if(x0===null)return;const d=e.clientX-x0;if(Math.abs(d)>5)moved=1;if(moved){way.classList.add('held');put(Math.max(0,Math.min(max(),from+d)))}});
-const up=()=>{if(x0===null)return;x0=null;if(!moved)return;if(at>max()*.8)leave();else roll(0,calm?1:300,rest)};
-c.addEventListener('pointerup',up);c.addEventListener('pointercancel',()=>{if(x0===null)return;x0=null;roll(0,calm?1:300,rest)});
-way.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(moved){moved=0;return}at=where();leave()});
-// coming back with the browser's Back button: the words are there again
-addEventListener('pageshow',rest)}
-
-// Landing page: the big logo opens a project at random, never the same one twice in a row.
+// Landing page: "Open one at random" opens a project, never the same one twice in a row.
 const luck=$('luck');
 if(luck){const all=['rent-vs-pay.html','medicare-part-d.html','medicaid.html','ai-rollout.html','dummy-book.html','root-words.html','one-too-many/index.html'];let last='';
 const deal=()=>{try{last=localStorage.getItem('last-project')||last}catch(e){}const a=all.filter(p=>p!==last);luck.href=a[Math.floor(Math.random()*a.length)]};
@@ -109,11 +92,11 @@ const set=y=>{const [t,g]=SPEND[y].map(Math.round);$('total').innerHTML=`$${SPEN
 box.onclick=e=>e.target.matches('button')&&set(e.target.textContent);set(2024)}
 
 const pile=$('pile');
-if(pile){const cs=dots(pile,289),W='#fff',G='#C9AE81',B='#4a779f';let cur;
+if(pile){const cs=dots(pile,289),W='#fff',G='#171717',B='#ffd3e3';let cur;
 const lay=gs=>{cur=gs;pile.querySelectorAll('p').forEach(p=>p.remove());const w=pile.clientWidth,h=pile.clientHeight,L=30,Q=gs.length>1?14:0;let d=60,cols;const H=()=>gs.reduce((s,g)=>s+Math.ceil(g.n/cols)*d+L+Q,0);do{d-=.5;cols=Math.floor(w/d)}while(H()>h&&d>5);
 let y=0,k=0;for(const g of gs){const p=document.createElement('p');p.textContent=g.t;p.style.top=y+'px';pile.append(p);y+=L;for(let i=0;i<g.n;i++,k++){const c=cs[k];c.style.width=c.style.height=d-3+'px';c.style.transform=`translate(${(i%cols)*d}px,${y+Math.floor(i/cols)*d}px)`;c.style.background=g.c;c.style.opacity=1;c.style.transitionDelay=calm?'0s':(k%50)*5+'ms'}y+=Math.ceil(g.n/cols)*d+Q}for(;k<289;k++){cs[k].style.opacity=0;cs[k].style.transitionDelay='0s'}};
 const V={year:()=>{const y=$('yr').value,[t,g]=SPEND[y];$('yrl').textContent=y;$('yr').setAttribute('aria-valuetext',`${y}, $${t} billion`);$('pnote').textContent=`One coin is $1 billion. Medicare Part D spent $${t} billion in ${y}.`;lay([{t:`GLP-1 drugs, $${g} billion`,n:Math.round(g),c:W},{t:`Everything else, $${(t-g).toFixed(1)} billion`,n:Math.round(t)-Math.round(g),c:G}])},
-why:()=>{$('pnote').textContent='One coin is $1 billion. These are the drugs whose spending rose from 2020 to 2024: $140 billion of increases, before the drugs that fell.';lay([{t:'More use, 66%',n:92,c:G},{t:'New drugs, 22%',n:31,c:W},{t:'A mix, 8%',n:11,c:B},{t:'Higher prices, 4%',n:5,c:'#f08a6c'}])},
+why:()=>{$('pnote').textContent='One coin is $1 billion. These are the drugs whose spending rose from 2020 to 2024: $140 billion of increases, before the drugs that fell.';lay([{t:'More use, 66%',n:92,c:G},{t:'New drugs, 22%',n:31,c:W},{t:'A mix, 8%',n:11,c:B},{t:'Higher prices, 4%',n:5,c:'#FFB71B'}])},
 deal:()=>{$('pnote').textContent='One coin is $1 billion of 2024 spending. White coins are drugs with a Medicare price set by negotiation, 36% of the total.';lay([{t:'Negotiated price from 2026, $61.3 billion',n:61,c:W},{t:'Negotiated price from 2027, $42.4 billion',n:42,c:W},{t:'Everything else, $185 billion',n:186,c:G}])}};
 const box=$('sort'),show=k=>{press(box,box.querySelector(`[data-v=${k}]`));$('yrbox').style.visibility=k==='year'?'':'hidden';V[k]()};
 box.onclick=e=>e.target.dataset.v&&show(e.target.dataset.v);$('yr').addEventListener('input',V.year);
@@ -170,3 +153,12 @@ let k=1;const draw=(f)=>{const s=S[k];cs.forEach((c,i)=>{c.classList.toggle('o',
 $('gate').innerHTML=`<h2>${s.t}</h2><p>${s.p}</p>${s.l?`<ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<div class="pills"><button class="yes" id="yes">${s.go}</button>${s.no?'<button id="no">Not yet</button>':''}</div>`;
 $('yes').onclick=()=>{k=(k+1)%S.length;draw(1)};if(s.no)$('no').onclick=()=>{$('gate').innerHTML=`<h2>Good call</h2><p>${k===1?'Fix what missed and test again for 4 weeks. The other 340 reps keep working the old way until it is ready.':'The next wave waits until the last one is really using it.'}</p><div class="pills"><button class="yes" id="yes">Check the gate again</button></div>`;$('yes').onclick=()=>draw(1);$('yes').focus()};if(f)$('yes').focus({preventScroll:true})};draw()}
 }
+
+// Names the four counties that fit, on the map itself. Each name shows only while its county is filled in.
+{const map=document.getElementById('map');if(map){const NS='http://www.w3.org/2000/svg',phone=matchMedia('(max-width:800px)').matches;
+const at=phone?{'Garrett County':[2,-10,'start','Garrett'],'Allegany County':[114,-10,'start','Allegany'],'Washington County':[243,-10,'start','Washington'],'Somerset County':[652,462,'end','Somerset']}:{'Garrett County':[0,-6,'start','Garrett'],'Allegany County':[111,-6,'start','Allegany'],'Washington County':[227,-6,'start','Washington'],'Somerset County':[660,452,'end','Somerset']};
+COUNTIES.forEach((c,i)=>{const a=at[c.n];if(!a)return;const t=document.createElementNS(NS,'text');t.setAttribute('x',a[0]);t.setAttribute('y',a[1]);t.setAttribute('text-anchor',a[2]);t.setAttribute('aria-hidden','true');t.textContent=a[3];map.append(t);
+const p=map.querySelectorAll('path')[i],see=()=>t.classList.toggle('on',p.classList.contains('o'));new MutationObserver(see).observe(p,{attributes:true,attributeFilter:['class']});see()})}}
+
+// 24 counters under the headline number, one for each place. They follow the map.
+{const c=document.getElementById('count'),d=document.querySelector('.dots');if(c&&d){d.innerHTML='<i></i>'.repeat(24);const see=()=>{const n=parseInt(c.textContent);[...d.children].forEach((x,i)=>x.classList.toggle('o',i<n))};new MutationObserver(see).observe(c,{childList:true});see()}}
