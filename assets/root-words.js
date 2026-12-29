@@ -77,7 +77,7 @@ dialog::backdrop{background:#061d3599}
 .pin{padding:26px 20px 40px}
 @media(min-width:621px){dialog[open]{animation:side .3s ease-out}}@keyframes side{from{transform:translateX(60px);opacity:0}}
 @media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
-.pill{position:fixed;z-index:60;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;white-space:nowrap;background:var(--navy,#0A3257);color:#fff;border:2px solid #fff;border-radius:30px;padding:2px 8px 2px 20px;font-weight:600;font-size:16px}
+.pill{position:fixed;z-index:60;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:14px;white-space:nowrap;background:var(--navy,#0A3257);color:#fff;border-top:2px solid #fff;padding:3px 20px;padding-bottom:max(3px,env(safe-area-inset-bottom));font-weight:600;font-size:16px}
 .pill[hidden]{display:none}.pill button{min-height:44px;padding:0 12px;text-decoration:underline;text-underline-offset:4px}
 .pill .keys:not(:focus){position:absolute;width:1px;height:1px;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%)}
 .mark{position:fixed;z-index:59;pointer-events:none;border-radius:4px;border:2px solid;display:none}
@@ -88,7 +88,7 @@ const fonts=()=>{if(document.getElementById('rw-css'))return;const s=el('style')
 .rw-switch{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;color:inherit;font:600 1em/1.2 inherit;font-family:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
 .rw-switch i{flex:none;position:relative;width:42px;height:24px;border:2px solid;border-radius:14px}.rw-switch i:after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:currentColor;transition:transform .2s}
 .rw-switch[aria-checked=true] i{background:var(--switch,#C9AE81)}.rw-switch[aria-checked=true] i:after{transform:translateX(18px);background:var(--switch-dot,#0A3257)}
-html.rw-on body{padding-bottom:76px}.t-who nav{display:flex!important;flex-flow:row wrap-reverse;justify-content:flex-end;align-items:center;gap:0 22px}.t-who nav .rw-switch{order:-1}
+html.rw-on{--dock:52px;scroll-padding-bottom:52px}html.rw-on body{padding-bottom:52px}.t-who nav{display:flex!important;flex-flow:row wrap-reverse;justify-content:flex-end;align-items:center;gap:0 22px}.t-who nav .rw-switch{order:-1}
 .rw-side{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:0 26px}@media(prefers-reduced-motion:reduce){.rw-switch i:after{transition:none}}`;document.head.append(s)};
 const word=(x,go)=>{const e=x.l==='English'&&go?el('button','w'):el('span','w'+(x.l==='English'?'':' o'));const b=el('bdi',null,(x.s?'*':'')+x.w);e.append(b);if(x.t){const i=el('i',null,' '+x.t);e.append(i)}if(e.tagName==='BUTTON'){e.type='button';e.onclick=()=>go(x.en||x.w)}return e};
 const quote=g=>g?`“${g}”`:'';
