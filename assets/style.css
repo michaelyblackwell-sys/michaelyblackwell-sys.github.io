@@ -168,7 +168,7 @@ p{text-wrap:pretty}.t-rent .say p,.p-rent p{text-wrap:balance}
 @media(max-width:800px){.board:has(.t-rw){height:auto;min-height:0}.t-rw{grid-template-columns:minmax(0,1fr);gap:26px}.p-rw .stage{padding:14px 20px 40px}#tree{padding:36px 14px 48px}.growform input{padding:0 20px;font-size:21px}.growform button{padding:0 20px}.bar .go{white-space:nowrap}}
 
 /* ==================== The look: flat color, one per project, and counters ==================== */
-:root{--ink:#171717;--rent:#FFB71B;--med:#FF9EC0;--mcd:#7CC7F5;--ai:#5FCB95;--db:#FF7A50;--rw:#CDE04F;--guest:#C62F1D;
+:root{--ink:#171717;--rent:#FFB71B;--med:#FF9EC0;--mcd:#7CC7F5;--ai:#5FCB95;--db:#FF7A50;--rw:#F0DFBD;--bough:#8C6A35;--bud:#C9AE81;--guest:#C62F1D;
 --navy:var(--ink);--deep:var(--ink);--gold:var(--rent);--shade:#fff;--pale:var(--mcd);--thumb:var(--ink);--switch:#fff;--switch-dot:var(--ink);--branch:var(--ink);--leaf-line:var(--ink);--face:Jost,Futura,'Century Gothic'}
 body,button,input,select,.amount input,.pick select,.growform input,.t-rw input{font-family:Jost,Futura,'Century Gothic',system-ui,sans-serif}
 body{font-size:19px;line-height:1.42;color:var(--ink)}
@@ -371,3 +371,12 @@ h1,h2,h3{font-weight:700;letter-spacing:-.028em;line-height:1.02}
 @media(max-width:545px){.who h1{--open:min(calc((100vw - 40px)/8.5),64px);white-space:normal;height:calc(var(--row)*2)}}
 /* each question keeps room for its bold form, so the list stays still when the picked one changes */
 @media(min-width:801px){.asks a:before{grid-area:1/1}.asks a span,.asks a:after{grid-area:1/2}.asks a:after{content:attr(data-t);font-weight:700;visibility:hidden}}
+/* the word tree: the original drawing, in its own colors on every page */
+.oak{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transition:opacity .28s}.oak.gone{opacity:0}
+.oak .b,.oak .r{fill:none;stroke-linecap:round}.oak .b{stroke:var(--bough)}.oak .r{stroke:var(--ink)}.oak .k{fill:var(--ink)}.oak .f{fill:var(--bud);stroke:var(--bough);stroke-width:2}
+.oak.up{animation:oakup 1.5s cubic-bezier(.35,.1,.3,1) both}@keyframes oakup{from{clip-path:inset(100% -40px 0 -40px)}to{clip-path:inset(0 -40px -40px -40px)}}
+.field span.bud{transform:translate(0,-50%)}.field span.bud.r{transform:translate(-100%,-50%)}.field span.crown{transform:translate(-50%,0)}.field span.crown b{font-size:clamp(40px,3.6vw,60px)}
+.field span.pop{animation:oakpop .45s cubic-bezier(.3,1.6,.5,1) both}@keyframes oakpop{from{opacity:0;translate:0 12px;scale:.94}}
+@media(max-width:800px){.field span.crown b{font-size:32px}}
+.t-rw .b{stroke:var(--bough)}.t-rw .f{fill:var(--bud);stroke:var(--bough);stroke-width:1.5}
+#tree,#root-words{--gold:#C9AE81;--branch:#b3935f;--leaf-line:none}

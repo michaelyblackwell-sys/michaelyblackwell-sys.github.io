@@ -15,28 +15,32 @@ ai:()=>({p:[...row(0,0,40,20,1),...row(0,3.6,340,20,0)],r:.43,box:[-.6,-1.9,24,2
 db:()=>{const man=(x,y,c)=>[...ring(x,y,.95,c,11),...line(x,y+1.5,x,y+4,c),...line(x-.4,y+2.3,x-1.7,y+3.3,c),...line(x+.4,y+2.3,x+1.7,y+3.3,c),...line(x-.3,y+4.5,x-1.2,y+6.3,c),...line(x+.3,y+4.5,x+1.2,y+6.3,c)];
 const page=x=>[...line(x,0,x+11,0,1),...line(x+11,.62,x+11,15,1),...line(x+10.4,15,x,15,1),...line(x,14.4,x,.62,1)];
 return{p:[...page(0),...page(11.9),...man(3.4,3.4,3),...man(7.6,3.4,0),...line(1.2,11.6,9.8,11.6,0),...line(1.2,13,7,13,0),...man(17.4,5.4,0),...line(13.1,2,21.7,2,0)],r:.29,box:[-.5,-.5,27.9,16],t:[],x:[25.3,15.3]}},
-rw:()=>{const p=[],t=[];for(let y=2;y<15;y+=.62){const w=.25+(y-2)*.045;for(let x=-w;x<=w+.01;x+=Math.max(.5,w))p.push([x,y,1])}
-const limb=(s,y0,x1,y1)=>{const n=12;for(let i=1;i<=n;i++){const k=i/n;p.push([s*x1*k,y0+(y1-y0)*k-Math.sin(k*3.14)*.7,1])}for(const[a,b]of[[.75,-.1],[1.3,-.65],[1.35,.45],[1.95,-.1]])p.push([s*(x1+a),y1+b,0])};
-limb(-1,11.5,7.4,9.6);limb(1,10.4,7.8,8);limb(-1,9,6.4,6);limb(1,7.4,6.2,4.5);limb(-1,6,4.4,2.9);
-for(const s of[-1,1])for(let i=0;i<13;i++)p.push([s*(.7+i*.55),15+Math.sin(i/12*1.6)*1.6,1]);
-t.push(['<b>salary</b>',0,0]);[['salário',-9.8,9,'r'],['salario',10.2,7.4,'l'],['salaris',-8.8,5.4,'r'],['salaire',8.6,3.9,'l'],['salær',-6.8,2.3,'r']].forEach(x=>t.push(x));return{p,r:.29,box:[-13.4,-.2,27,17.4],t,x:[10.4,16.95]}}};
-let dots=[],W=0,H=0,k=1,run=0,now='';
+rw:()=>tree()};
+let dots=[],W=0,H=0,k=1,run=0,now='',picked=-1e4;
+// The word tree: the drawing from the first version of this site, and it grows the way the trees on the Root Words page do, up from the ground.
+const OAK=[['b','M280 196C262 170 214 176 176 160M280 168C300 146 346 152 384 134M281 138C262 116 222 118 190 100M279 112C298 92 334 92 362 74M280 86C268 66 244 62 222 50'],['r','M272 214C262 232 232 238 206 240M288 214C298 232 328 238 354 240'],['k','M277 20L273 120L268 222L292 222L287 120L283 20Z']],BUDS=[['salário',170,158,20],['salario',391,131,-22],['salaris',184,97,24],['salaire',369,71,-24],['salær',216,47,24]];
+const tree=()=>{const small=phone(),kx=small?.92:1.06,ky=small?1.7:1.62,big=small?32:Math.max(40,Math.min(60,innerWidth*.036)),top=big+(small?6:10),foot=small?22:34,s=Math.min((W-16)/((small?396:430)*kx),(H-top-foot)/(222*ky)),cX=W/2,X=x=>cX+(x-280)*kx*s,Y=y=>top+(y-20)*ky*s,fs=small?16.5:Math.max(19,Math.min(27,W/32));
+const d=t=>{let i=0;return t.replace(/-?[\d.]+/g,n=>(i++%2?Y(+n):X(+n)).toFixed(1))},ks=Math.max(1,s*(small?1.2:1.1)),t=[['<b>salary</b>',cX,top-big-(small?4:8),'crown',0]],G=Y(222);
+let g=OAK.map(([c,q])=>`<path class="${c}" d="${d(q)}"${c==='k'?'':` stroke-width="${(c==='b'?3:5)*ks}"`}/>`).join('');
+for(const[w,x,y,a]of BUDS){const l=x<280,bx=X(x),by=Y(y);g+=`<ellipse class="f" cx="${bx}" cy="${by}" rx="${11*ks}" ry="${6.5*ks}" transform="rotate(${a} ${bx} ${by})"/>`;t.push([w,bx+(l?-1:1)*(11*ks+fs*.4),by+ks*2,l?'bud r':'bud l',by/G,fs])}
+const p=Array.from({length:60},(_,i)=>[cX,G-(G-top)*i/59,0,1]);return{p,t,x:[cX+Math.min(W/2-34,W*(small?.4:.34)),Y(240)+2],tree:g,G}};
 const spread=i=>((i*137.508)%360)/360; // a steady scatter, the same on every visit
-const layout=q=>{const f=PICS[q](),[bx,by,bw,bh]=f.box,pad=phone()?14:8,s=Math.min((W-pad*2)/bw,(H-pad*2)/bh),ox=(W-bw*s)/2-bx*s,oy=(H-bh*s)/2-by*s;
+const layout=q=>{const f=PICS[q]();if(f.tree)return f;const [bx,by,bw,bh]=f.box,pad=phone()?14:8,s=Math.min((W-pad*2)/bw,(H-pad*2)/bh),ox=(W-bw*s)/2-bx*s,oy=(H-bh*s)/2-by*s;
 return{p:f.p.slice(0,N).map(([x,y,c])=>[ox+x*s,oy+y*s,f.r*s,c]),t:f.t.map(([h,x,y,a])=>[h,ox+x*s,oy+y*s,a]),x:[ox+f.x[0]*s,oy+f.x[1]*s]}};
 const COL=['#fff',INK,'#C62F1D','#1F63C6'];
 const draw=()=>{cx.setTransform(k,0,0,k,0,0);cx.clearRect(0,0,W,H);cx.lineWidth=1.4;cx.strokeStyle=INK;for(const d of dots){if(d.r<.4)continue;cx.beginPath();cx.arc(d.x,d.y,Math.max(0,d.r-.7),0,7);cx.fillStyle=COL[d.c];cx.fill();if(!d.c)cx.stroke()}};
-const label=t=>{field.querySelectorAll('span').forEach(s=>s.remove());for(const[h,x,y,a]of t){const s=document.createElement('span');s.innerHTML=h;s.className=a||'';s.style.left=x+'px';s.style.top=y+'px';s.style.opacity=calm?1:0;field.append(s);if(!calm)setTimeout(()=>s.style.opacity=1,650)}};
+const GROW=1.5,plant=(f,still)=>{const was=field.querySelector('.oak:not(.gone)');if(was){if(f.tree||calm)was.remove();else{was.classList.add('gone');setTimeout(()=>was.remove(),300)}}if(!f.tree)return;const v=document.createElementNS('http://www.w3.org/2000/svg','svg');v.setAttribute('class','oak'+(calm||still?'':' up'));v.setAttribute('aria-hidden','true');v.innerHTML=f.tree;cv.after(v)};
+const label=(t,still)=>{field.querySelectorAll('span').forEach(s=>s.remove());for(const[h,x,y,a,up,fs]of t){const s=document.createElement('span');s.innerHTML=h;s.className=a||'';s.style.left=x+'px';s.style.top=y+'px';if(fs)s.style.fontSize=fs+'px';field.append(s);if(up!=null){if(!calm&&!still){s.classList.add('pop');s.style.animationDelay=((1-up)*GROW*.85+.15).toFixed(2)+'s'}}else{s.style.opacity=calm?1:0;if(!calm)setTimeout(()=>s.style.opacity=1,650)}}};
 const show=(q,jump)=>{now=q;const f=layout(q);cancelAnimationFrame(run);
 // pair counters left to right, so they travel short, calm paths
 const a=dots.sort((m,n)=>m.x-n.x||m.y-n.y),order=f.p.map((_,i)=>i).sort((m,n)=>f.p[m][0]-f.p[n][0]||f.p[m][1]-f.p[n][1]),extra=N-f.p.length;let used=0;
 a.forEach((d,i)=>{const take=Math.floor((i+1)*f.p.length/N)>Math.floor(i*f.p.length/N);d.a=[d.x,d.y,d.r];if(take){const p=f.p[order[used++]];d.b=[p[0],p[1],p[2]];d.n=p[3]}else{const p=f.p[order[Math.min(used,order.length-1)]];d.b=[p[0],p[1],0];d.n=d.c}d.w=spread(i)*.32});
-label(f.t);$('.extra').style.transform=`translate(${Math.min(W-60,f.x[0]-30)}px,${Math.min(H-60,f.x[1]-59)}px)`;
+plant(f,jump);label(f.t,jump);$('.extra').style.transform=`translate(${Math.min(W-60,f.x[0]-30)}px,${Math.min(H-60,f.x[1]-59)}px)`;
 if(jump||calm){for(const d of dots){[d.x,d.y,d.r]=d.b;d.c=d.n}return draw()}
 const t0=performance.now(),T=1050;const step=n=>{let live=0;for(const d of dots){const u=Math.max(0,Math.min(1,(n-t0)/T*1.32-d.w)),e=1-(1-u)**4;if(u<1)live=1;d.x=d.a[0]+(d.b[0]-d.a[0])*e;d.y=d.a[1]+(d.b[1]-d.a[1])*e-Math.sin(e*Math.PI)*22;d.r=d.a[2]+(d.b[2]-d.a[2])*e;if(u>.4)d.c=d.n}draw();if(live)run=requestAnimationFrame(step)};run=requestAnimationFrame(step)};
-const size=()=>{const w=field.clientWidth,h=field.clientHeight;if(!w||(w===W&&Math.abs(h-H)<2))return;W=w;H=h;k=Math.min(2,devicePixelRatio||1);cv.width=W*k;cv.height=H*k;if(!dots.length)dots=Array.from({length:N},(_,i)=>({x:spread(i)*W,y:-40-spread(i*7)*H*.5,r:6,c:i%3?0:1}));show(now||'rent',!!now)};
+const size=()=>{const w=field.clientWidth,h=field.clientHeight;if(!w||(w===W&&Math.abs(h-H)<2))return;W=w;H=h;k=Math.min(2,devicePixelRatio||1);cv.width=W*k;cv.height=H*k;if(!dots.length)dots=Array.from({length:N},(_,i)=>({x:spread(i)*W,y:-40-spread(i*7)*H*.5,r:6,c:i%3?0:1}));show(now||'rent',!!now&&performance.now()-picked>900)};
 const asks=[...document.querySelectorAll('.asks li')],pause=$('#pause');let auto=!calm,timer=0;
-const pick=li=>{const q=li.dataset.q;asks.forEach(x=>x.classList.toggle('on',x===li));$('.say2 p').innerHTML=li.querySelector('p').innerHTML;$('#openit').href=li.querySelector('a').href;$('#openit').target=li.querySelector('a').target;document.body.dataset.q=q;if(q!==now&&W)show(q)};
+const pick=li=>{const q=li.dataset.q;asks.forEach(x=>x.classList.toggle('on',x===li));$('.say2 p').innerHTML=li.querySelector('p').innerHTML;$('#openit').href=li.querySelector('a').href;$('#openit').target=li.querySelector('a').target;document.body.dataset.q=q;if(q!==now&&W){picked=performance.now();show(q)}};
 const tell=()=>{pause.textContent=auto?'Pause':'Play them all';pause.hidden=calm};
 const turn=()=>{clearInterval(timer);if(auto&&!phone())timer=setInterval(()=>{if(!document.hidden)pick(asks[(asks.findIndex(x=>x.classList.contains('on'))+1)%asks.length])},5200);tell()};
 const stop=()=>{if(auto){auto=false;turn()}};
