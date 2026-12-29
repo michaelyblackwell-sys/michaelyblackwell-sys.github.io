@@ -15,6 +15,9 @@
 <link rel="stylesheet" href="assets/style.css?v=14">
 <link rel="stylesheet" href="assets/details.css?v=22">
 <style>
+/* Only the fixed heading receives pointer events while its text changes size. */
+.who h1 .name-text{pointer-events:none}
+@media(min-width:801px){.who h1{width:calc(var(--fs)*8.3)}}
 #contact{margin:auto;width:min(440px,calc(100% - 32px));padding:clamp(18px,5vw,32px);border:3px solid #161616;color:#161616;background:#fff;font:500 18px/1.35 Jost,system-ui,sans-serif}
 #contact::backdrop{background:#121212a8}
 #contact h2{font-size:36px;margin-bottom:22px}
@@ -31,7 +34,7 @@
 <body class="home" data-q="rent">
 <main>
 <section class="first">
-<header class="who"><div><h1 tabindex="0">Michael <span class="mid">Yaw-Barima </span>Blackwell</h1></div>
+<header class="who"><div><h1 tabindex="0"><span class="name-text">Michael <span class="mid">Yaw-Barima </span>Blackwell</span></h1></div>
 <div><p><strong>Data Analyst · UMBC Information Systems</strong><br>I use SQL, Python and Power BI to investigate housing, healthcare and business operations.</p>
 <nav aria-label="Elsewhere"><a class="go" href="https://github.com/michaelyblackwell-sys">GitHub</a><a class="go" href="https://www.linkedin.com/in/michael-blackwell-umbc">LinkedIn</a><a class="go" href="Michael_Blackwell_Resume.pdf">Resume</a><a class="go" href="#contact" data-contact>Contact</a><a class="go" href="projects.html">All projects</a></nav></div></header>
 <div class="list"><ul class="asks" aria-label="Projects">
