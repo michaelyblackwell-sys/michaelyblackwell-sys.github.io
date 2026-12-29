@@ -10,7 +10,7 @@ jobs:
       - name: Rebuild and test
         run: |
           node tests/check.js
-          node --check fit/app.js
+          node --check fit/fit.bundle.js
       - uses: actions/checkout@v4
         with:
           repository: michaelyblackwell-sys/maryland-rent-vs-pay
