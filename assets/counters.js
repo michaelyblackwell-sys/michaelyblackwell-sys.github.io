@@ -12,9 +12,7 @@ rent:()=>phone()?{p:MAP_SMALL,r:.45*MAPSTEP_SMALL,box:[0,-46,868,500],t:[['Garre
 med:()=>{const g=[[92,'66%','More use',1],[32,'22%','New to data',0],[11,'8%','A mix',0],[5,'4%','Higher prices',0]],p=[],t=[];g.forEach(([n,a,b,c],k)=>{const x=k*7.6;p.push(...row(x,15,n,6,c,-1));t.push([`<b>${a}</b>${b}`,x+2.5,16.1])});return{p,r:.44,box:[-.6,-.6,28.4,19],t,x:[24.8,14.5]}},
 mcd:()=>{const p=[],t=[],S={'Maryland':'MD','District of Columbia':'DC','Virginia':'VA','Pennsylvania':'PA','New Jersey':'NJ','Delaware':'DE','West Virginia':'WV'};PLACES.forEach((q,k)=>{const d=100-q.all[q.all.length-1],x=k*3.5;p.push(...row(x,0,Math.round(d),2,k?0:1));t.push([phone()?S[q.n]:q.n.replace('District of ','District of<br>'),x+.5,q.n[0]==='D'&&!phone()&&q.n!=='Delaware'?-2.45:-1.75]);t.push([`<b>-${d.toFixed(1)}%</b>`,x+.5,Math.ceil(Math.round(d)/2)-.2,'s'])});return{p,r:.44,box:[-1.2,-2.6,23.4,17.6],t,x:[.5,15]}},
 ai:()=>({p:[...row(0,0,40,20,1),...row(0,3.6,340,20,0)],r:.43,box:[-.6,-1.9,24,22.4],t:[['Pilot, 40 reps',-.45,-1.75,'l'],['The other 340 reps',-.45,1.95,'l']],x:[21.6,20.05]}),
-db:()=>{const man=(x,y,c)=>[...ring(x,y,.95,c,11),...line(x,y+1.5,x,y+4,c),...line(x-.4,y+2.3,x-1.7,y+3.3,c),...line(x+.4,y+2.3,x+1.7,y+3.3,c),...line(x-.3,y+4.5,x-1.2,y+6.3,c),...line(x+.3,y+4.5,x+1.2,y+6.3,c)];
-const page=x=>[...line(x,0,x+11,0,1),...line(x+11,.62,x+11,15,1),...line(x+10.4,15,x,15,1),...line(x,14.4,x,.62,1)];
-return{p:[...page(0),...page(11.9),...man(3.4,3.4,3),...man(7.6,3.4,0),...line(1.2,11.6,9.8,11.6,0),...line(1.2,13,7,13,0),...man(17.4,5.4,0),...line(13.1,2,21.7,2,0)],r:.29,box:[-.5,-.5,27.9,16],t:[],x:[25.3,15.3]}},
+cr:()=>({p:[...row(0,0,19,5,1,1.32),...row(8,0,18,5,0,1.32)],r:.38,box:[-1,-1.4,14.8,8.6],t:[['<b>19</b>Flagged for review',2,5.4],['<b>18</b>Not flagged',10,5.4]],x:[13,6.8]}),
 rw:()=>tree()};
 let dots=[],W=0,H=0,k=1,run=0,now='',picked=-1e4;
 // The word tree: the drawing from the first version of this site, and it grows the way the trees on the Root Words page do, up from the ground.

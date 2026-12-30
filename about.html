@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About | Michael Blackwell</title>
+<meta name="description" content="Michael Blackwell, Information Systems graduate, data analyst, creative developer, and comic writer.">
+<link rel="icon" href="assets/icon.svg?v=2" type="image/svg+xml">
+<link rel="preload" href="assets/Jost.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Jost;src:url(assets/Jost.woff2) format('woff2');font-display:swap;font-weight:100 900}
+:root{color-scheme:light;--ink:#171717;--paper:#faf8f2;--pine:#234239;--line:#cfc9ba}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.6 Jost,system-ui,sans-serif}
+a{color:var(--pine);text-underline-offset:4px}a:focus-visible{outline:2px solid var(--pine);outline-offset:4px}
+.wrap{max-width:900px;margin:auto;padding:clamp(24px,5vw,56px) clamp(20px,5vw,48px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px;font-size:16px}
+header a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+main{padding:clamp(30px,6vw,70px) 0 30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,230px);gap:clamp(24px,5vw,56px);align-items:start}
+.kicker{font-size:13px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--pine);margin:0 0 8px}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.06;letter-spacing:-.035em;font-weight:700;margin:0 0 18px}
+p{margin:0 0 16px;max-width:44ch}
+figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:4px;aspect-ratio:3/4;object-fit:cover;object-position:center 30%;background:#e5ddcf}figcaption{font-size:14px;margin-top:5px;color:#51564e}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:6px 20px;margin-top:23px}nav a{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.primary{border:1px solid var(--pine);background:var(--pine);color:white;border-radius:999px;padding:4px 17px;text-decoration:none}
+footer{font-size:14px;color:#51564e;border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:560px){main{grid-template-columns:1fr;gap:25px;padding-top:34px}figure{max-width:220px}nav{margin-top:15px}body{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a href="index.html">← Portfolio</a><a href="projects.html">All projects</a></header>
+<main>
+<section aria-labelledby="title">
+<p class="kicker">A little about me</p>
+<h1 id="title">Michael Blackwell</h1>
+<p>I graduated from UMBC with a degree in Information Systems. I work with data, business systems and software, and enjoy building things that make complicated questions easier to explore.</p>
+<p>Outside of technology, I write comics, read science fiction and spend a fair amount of time with my cat, Soup.</p>
+<nav aria-label="Find me"><a class="primary" href="projects.html">My projects</a><a href="Michael_Blackwell_Resume.pdf">Resume</a><a href="https://github.com/michaelyblackwell-sys">GitHub</a><a href="https://www.linkedin.com/in/michael-blackwell-umbc">LinkedIn</a><a href="https://www.patreon.com/MBlackwell657">Patreon</a></nav>
+</section>
+<figure><img src="https://raw.githubusercontent.com/michaelyblackwell-sys/michaelyblackwell-sys/main/assets/Michael_and_Soup.jpg" width="230" height="307" alt="Michael with Soup, a tabby cat resting on his shoulder."><figcaption>Me and Soup.</figcaption></figure>
+</main>
+<footer>Data analytics · Information systems · Creative software</footer>
+</div>
+</body>
+</html>

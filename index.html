@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>Michael Blackwell | Data Analyst · SQL &amp; Information Systems</title>
-<meta name="description" content="Michael Blackwell, data analyst and UMBC Information Systems graduate working with SQL, Python and Power BI. Five questions about rent, Medicare, Medicaid, AI and old words, and a comic to flip through.">
+<meta name="description" content="Michael Blackwell, data analyst and UMBC Information Systems graduate working with SQL, Python and Power BI. Six questions about rent, healthcare, AI, data quality and the origins of words.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="Michael Blackwell">
-<meta property="og:description" content="Michael Blackwell, data analyst and UMBC Information Systems graduate working with SQL, Python and Power BI. Five questions about rent, Medicare, Medicaid, AI and old words, and a comic to flip through.">
+<meta property="og:description" content="Michael Blackwell, data analyst and UMBC Information Systems graduate working with SQL, Python and Power BI. Six questions about rent, healthcare, AI, data quality and the origins of words.">
 <meta property="og:url" content="https://michaelyblackwell-sys.github.io/">
 <meta property="og:image" content="https://michaelyblackwell-sys.github.io/assets/share-home.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -15,6 +15,11 @@
 <link rel="stylesheet" href="assets/style.css?v=14">
 <link rel="stylesheet" href="assets/details.css?v=22">
 <style>
+.home[data-q=cr]{--g:var(--db)}
+.who h1 .about-link{display:block;width:100%;height:100%;color:inherit;text-decoration:none;cursor:pointer}
+.who h1:focus-within{font-size:var(--open)}
+.who h1:focus-within .mid{max-width:4.9em}
+.who h1 .about-link:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 /* Only the fixed heading receives pointer events while its text changes size. */
 .who h1 .name-text{pointer-events:none}
 @media(min-width:801px){.who h1{width:calc(var(--fs)*8.3)}}
@@ -34,7 +39,7 @@
 <body class="home" data-q="rent">
 <main>
 <section class="first">
-<header class="who"><div><h1 tabindex="0"><span class="name-text">Michael <span class="mid">Yaw-Barima </span>Blackwell</span></h1></div>
+<header class="who"><div><h1><a class="about-link" href="about.html" aria-label="About Michael Blackwell"><span class="name-text">Michael <span class="mid">Yaw-Barima </span>Blackwell</span></a></h1></div>
 <div><p><strong>Data Analyst · UMBC Information Systems</strong><br>I use SQL, Python and Power BI to investigate housing, healthcare and business operations.</p>
 <nav aria-label="Elsewhere"><a class="go" href="https://github.com/michaelyblackwell-sys">GitHub</a><a class="go" href="https://www.linkedin.com/in/michael-blackwell-umbc">LinkedIn</a><a class="go" href="Michael_Blackwell_Resume.pdf">Resume</a><a class="go" href="#contact" data-contact>Contact</a><a class="go" href="projects.html">All projects</a></nav></div></header>
 <div class="list"><ul class="asks" aria-label="Projects">
@@ -42,13 +47,13 @@
 <li data-q="med"><a href="medicare-part-d.html" data-t="What is driving Medicare drug spending?"><span>What is driving Medicare drug spending?</span></a><p>Mostly, people are using more of these drugs.<small>Each coin represents about $1 billion in increases.</small></p></li>
 <li data-q="mcd"><a href="medicaid.html" data-t="How has Medicaid held up in Maryland?"><span>How has Medicaid held up in Maryland?</span></a><p>Better than its neighbors, with one exception (adults).<small>One dot is 1% fewer people enrolled.</small></p></li>
 <li data-q="ai"><a href="ai-rollout.html" data-t="How do you roll out an AI copilot?"><span>How do you roll out an AI copilot?</span></a><p>Slowly, and starting with the people.<small>One dot is one sales rep.</small></p></li>
-<li data-q="db"><a href="dummy-book.html" data-t="Will the page turn land?"><span>Will the page turn land?</span></a><p>Flip through a comic script before anyone draws it.</p></li>
+<li data-q="cr"><a href="clean-room/" data-t="Can you trust your data?"><span>Can you trust your data?</span></a><p>Clean Room flagged 19 of 37 fictional records for review.<small>Explore data quality, consistency and privacy.</small></p></li>
 <li data-q="rw"><a href="root-words.html" data-t="Where does a word come from?"><span>Where does a word come from?</span></a><p>Usually from another word, and that one from another, until nobody can remember any further back.</p></li></ul>
 <div class="under"><button id="pause">Pause</button><a id="luck" href="projects.html">Open one at random</a></div></div>
 <div class="stage2"><div class="field"><canvas aria-hidden="true"></canvas><a class="extra" href="one-too-many/" aria-label="One too many, a dinner party game"><svg viewBox="0 0 100 114" aria-hidden="true"><path d="M50 6a23 23 0 0 1 14 41C67 72 76 86 86 97Q90 108 80 108H20Q10 108 14 97C24 86 33 72 36 47A23 23 0 0 1 50 6Z" fill="#C62F1D" stroke="#171717" stroke-width="4.5" stroke-linejoin="round"/></svg><em>One too many</em></a></div>
 <div class="say2" aria-hidden="true"><p></p><a class="btn" id="openit" href="rent-vs-pay.html" tabindex="-1">Open it<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
 </section>
-<section class="lab"><h2>Experience</h2><div class="trio"><article><h3>Telesat</h3><p>I tracked 12 client accounts in SQL and Power BI and cut weekly reporting time by 30%.</p></article><article><h3>Fernhollow Media Group</h3><p>I led five interns and used R to identify when audiences engaged most.</p></article><article><h3>ALDI</h3><p>I managed a team of 10 at a store averaging $75,000 in daily sales through December 24, 2026.</p></article></div></section><section class="why"><p>I like projects that start with a question and end with something a person could decide or do. Can a new analyst afford Maryland, for instance? (Some of it.) There is also a comic.</p></section>
+<section class="lab"><h2>Experience</h2><div class="trio"><article><h3>Telesat</h3><p>I tracked 12 client accounts in SQL and Power BI and cut weekly reporting time by 30%.</p></article><article><h3>Fernhollow Media Group</h3><p>I led five interns and used R to identify when audiences engaged most.</p></article><article><h3>ALDI</h3><p>I managed a team of 10 at a store averaging $75,000 in daily sales through December 24, 2026.</p></article></div></section><section class="why"><p>I like projects that start with a question and end with something a person could decide or do. Can a new analyst afford Maryland, for instance? (Some of it.) There are also creative experiments in the fun builds.</p></section>
 <section class="table"><a class="play2" href="one-too-many/"><h2>One too many</h2><span class="sub"><span>A dinner party game</span></span><span class="seven" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></a></section>
 </main><section class="lab"><h2>Projects by skill</h2><div class="trio"><article><h3>Analytics</h3><p><a href="rent-vs-pay.html">Maryland Rent vs. Pay</a><small>SQL · Python · HUD and BLS</small></p><p><a href="medicare-part-d.html">Medicare Part D</a><small>SQL · Python · CMS Part D</small></p><p><a href="medicaid.html">Medicaid</a><small>SQLite · Python · CMS enrollment</small></p><p><a href="clean-room/">Clean Room</a><small>JavaScript · Data quality · Privacy</small></p></article><article><h3>Business systems</h3><p><a href="ai-rollout.html">AI rollout</a><small>Change management · KPI design</small></p></article><article><h3>Creative coding</h3><p><a href="dummy-book.html">Dummy Book</a><small>JavaScript · PDF generation</small></p><p><a href="root-words.html">Root Words</a><small>JavaScript · SVG · Wiktionary</small></p><p><a href="fit/">Will It Fit</a><small>SVG · Spatial geometry</small></p><p><a href="first-year-out/">First Year Out</a><small>JavaScript · Cost of living simulation</small></p><a href="https://github.com/michaelyblackwell-sys/fun-builds">All fun builds</a></article></div></section>
 <footer class="end"><nav aria-label="Links"><a class="go" href="https://github.com/michaelyblackwell-sys">GitHub</a><a class="go" href="https://www.linkedin.com/in/michael-blackwell-umbc">LinkedIn</a><a class="go" href="Michael_Blackwell_Resume.pdf">Resume</a><a class="go" href="#contact" data-contact>Contact</a><a class="go" href="projects.html">All projects</a></nav><ul class="links"></ul></footer>
@@ -108,8 +113,8 @@
 </script>
 <script src="assets/data.js?v=22"></script>
 <script src="assets/map.js?v=1"></script>
-<script src="assets/counters.js?v=22"></script>
-<script src="assets/site.js?v=22"></script>
+<script src="assets/counters.js?v=23"></script>
+<script src="assets/site.js?v=23"></script>
 <script src="assets/root-words.js?v=23"></script>
 </body>
 </html>
