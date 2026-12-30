@@ -23,7 +23,7 @@ figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:4p
 nav{display:flex;align-items:center;flex-wrap:wrap;gap:6px 20px;margin-top:23px}nav a{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
 .primary{border:1px solid var(--pine);background:var(--pine);color:white;border-radius:999px;padding:4px 17px;text-decoration:none}
 .token-field{position:relative;height:clamp(116px,18vw,156px);margin:0 0 12px;overflow:hidden}
-.token-link{position:absolute;right:10%;top:25%;width:60px;height:60px;display:grid;place-items:center;cursor:pointer;transition:transform .17s ease-out}
+.token-link{position:absolute;right:10%;top:25%;width:60px;height:60px;display:grid;place-items:center;cursor:pointer;transition:transform .62s cubic-bezier(.22,.66,.25,1)}
 .token-link svg{width:44px;height:50px;overflow:visible;transform-origin:50% 100%;transition:transform .2s ease-out}
 .token-link:hover svg,.token-link:focus-visible svg{transform:scale(1.14)}
 .token-link em{position:absolute;top:100%;left:50%;translate:-50% 0;white-space:nowrap;color:var(--pine);font-size:12px;font-style:normal;font-weight:600;opacity:0;pointer-events:none}
@@ -80,7 +80,8 @@ footer{font-size:14px;color:#51564e;border-top:1px solid var(--line);padding-top
       timer = setTimeout(unlock, dodgeDuration);
     }
     if (now - started >= dodgeDuration) { unlock(); return; }
-    if (now - lastDodge < 105) return;
+    // Give each glide time to finish; the pawn never ricochets across the page.
+    if (now - lastDodge < 780 || now - started > dodgeDuration - 650) return;
     const bounds = field.getBoundingClientRect();
     const originX = token.offsetLeft;
     const originY = token.offsetTop;
@@ -88,14 +89,20 @@ footer{font-size:14px;color:#51564e;border-top:1px solid var(--line);padding-top
     const maxY = Math.max(8, bounds.height - box.height - 22);
     const pointerX = event.clientX - bounds.left;
     const pointerY = event.clientY - bounds.top;
-    const candidates = [8, maxX * .28, maxX * .55, maxX * .80, maxX].flatMap(a =>
-      [8, maxY].map(b => ({x: clamp(a, 8, maxX), y: b})));
-    candidates.sort((a, b) => {
-      const score = c => Math.hypot(c.x + box.width / 2 - pointerX, c.y + box.height / 2 - pointerY);
-      return score(b) - score(a);
+    const hereX = box.left - bounds.left;
+    const hereY = box.top - bounds.top;
+    const stride = Math.min(126, Math.max(76, bounds.width * .19));
+    // Select a nearby open spot away from the pointer, not the far opposite corner.
+    const candidates = Array.from({length: 16}, (_, i) => {
+      const angle = i * Math.PI / 8;
+      return {x: clamp(hereX + Math.cos(angle) * stride, 8, maxX),
+              y: clamp(hereY + Math.sin(angle) * stride, 8, maxY)};
     });
+    const score = c => Math.hypot(c.x + box.width / 2 - pointerX, c.y + box.height / 2 - pointerY)
+      - .12 * Math.hypot(c.x - hereX, c.y - hereY);
+    candidates.sort((a, b) => score(b) - score(a));
     const next = candidates[0];
-    token.style.transform = `translate(${next.x - originX}px,${next.y - originY}px)`;
+    token.style.transform = `translate(${Math.round(next.x - originX)}px,${Math.round(next.y - originY)}px)`;
     lastDodge = now;
   }
   field.addEventListener('pointermove', dodge);
