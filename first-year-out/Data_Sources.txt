@@ -1,0 +1,23 @@
+First Year Out | web release
+
+The original game is preserved, with independently estimated grocery and household costs
+instead of the noncommercial Family Budget Calculator values. The saved-game key is
+versioned because the same choices can have different outcomes under the revised costs.
+
+Groceries: USDA Official Cost of Food, November 2026, Low-Cost Food Plan.
+Adults ages 19–50: average of $319.30 (male) and $277.90 (female) = $298.60;
+USDA recommended 20% single-person household adjustment = $358.32 nationally.
+https://www.fna.usda.gov/sites/default/files/resource-files/CostofFoodNov2026LowModLib.pdf
+Each location: $358.32 × its pre-existing BEA all-items regional price factor, rounded
+to $5. This adjustment is illustrative, not an official USDA localized budget.
+
+Household expenses: independent game estimates of $50 telephone, $60 internet,
+$70 household supplies, $60 clothing, $50 personal care, $40 miscellaneous.
+Total $330 × BEA regional price factor, rounded to $5.
+https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area
+
+All other data credits remain in the game's “Where the numbers come from” panel.
+The Gabarito font's SIL Open Font License is included separately.
+This is a game, not financial advice.
+
+Copyright Michael Blackwell. All rights reserved, except for separately licensed assets.
