@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Clean Room is a sample-data-only demonstration of offline data inspection, reconciliation, and privacy-risk tooling.">
+  <meta name="description" content="Clean Room is a sample-data-only demonstration of offline data inspection, reconciliation, privacy-risk tooling and redaction.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Clean Room — Data quality workbench</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="engine.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="blackout.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to workbench</a>
@@ -17,9 +18,9 @@
   <div class="header-right"><div class="local"><span class="status-dot"></span> LOCAL ONLY <span class="sep">/</span> PUBLIC DEMO</div><button type="button" class="link-button" id="clear-session">Reset demo</button></div></div>
 </header>
 <main id="main" class="shell">
-  <section class="intro"><div class="intro-copy"><p class="eyebrow"><span class="rule"></span> DATA QUALITY WORKBENCH / DEMO</p><h1>Trust the data.<br>Not the assumption.</h1><p>Inspect messy spreadsheets, verify what survives a transformation and find potentially identifying combinations. Explore all three tools with synthetic data.</p></div>
+  <section class="intro"><div class="intro-copy"><p class="eyebrow"><span class="rule"></span> DATA QUALITY WORKBENCH / DEMO</p><h1>Trust the data.<br>Not the assumption.</h1><p>Inspect messy spreadsheets, verify what survives a transformation and find potentially identifying combinations and remove selected private details. Explore all four tools with synthetic data.</p></div>
   <aside class="intro-aside"><span class="eyebrow">THE FIRST STEP</span><p>Before you publish a report or load a new dataset, check what is actually in it.</p><span class="mono">SYNTHETIC DATA &nbsp; / &nbsp; NO ACCOUNT</span></aside></section>
-  <nav class="tabs" aria-label="Workbench modes"><button type="button" data-tab="inspect" aria-pressed="true"><span>01</span> Clean Room</button><button type="button" data-tab="compare" aria-pressed="false"><span>02</span> The Invariant</button><button type="button" data-tab="privacy" aria-pressed="false"><span>03</span> The Invisible Name</button></nav>
+  <nav class="tabs" aria-label="Workbench modes"><button type="button" data-tab="inspect" aria-pressed="true"><span>01</span> Clean Room</button><button type="button" data-tab="compare" aria-pressed="false"><span>02</span> The Invariant</button><button type="button" data-tab="privacy" aria-pressed="false"><span>03</span> The Invisible Name</button><button type="button" data-tab="blackout" aria-pressed="false"><span>04</span> Blackout</button></nav>
   <div id="message" role="status" aria-live="polite"></div>
   <section id="inspect" class="view" aria-label="Clean Room inspection">
     <div class="section-head"><div><p class="eyebrow">01 / INSPECTION</p><h2>Inspect the sample</h2></div><button class="secondary" id="demo">Reload sample ↗</button></div>
@@ -45,6 +46,19 @@
     <div class="file-card" id="privacy-file-card"><p class="eyebrow">DATA SOURCE</p><strong id="privacy-name">Synthetic sample</strong><p id="privacy-meta">Fictional operations data.</p><span class="mono muted">PRELOADED SAMPLE</span></div>
     <section class="panel" id="privacy-config" hidden><header class="panel-head"><div><p class="eyebrow">03-A</p><h3>What could someone already know?</h3></div></header><p>Choose quasi-identifiers, such as age band, region, department or date. We count rows sharing the exact selected combination. Avoid selecting direct identifiers like names or email addresses unless you deliberately want to examine their uniqueness.</p><form id="privacy-form"><fieldset><legend class="mono">SELECT COLUMNS</legend><div id="privacy-columns" class="check-grid"></div></fieldset><div class="privacy-options"><label>Minimum group size k<input type="number" min="2" max="100" step="1" id="privacy-k" value="5"></label><button type="submit" class="primary">Check group sizes</button></div></form><p class="fine">This is a limited, dataset-relative equivalence-class check. It does not test population uniqueness, attribute disclosure, external linkage or legal compliance. Larger groups are not proof of anonymity.</p></section>
     <div id="privacy-loaded" hidden><div class="metrics" id="privacy-metrics"></div><section class="panel"><header class="panel-head"><div><p class="eyebrow">03-B</p><h3>Group size distribution</h3></div><button class="secondary" id="privacy-report">Sample summary ↓</button></header><div id="privacy-distribution"></div><p class="fine">Group sizes under k may warrant review. Blank values count as their own shared value. Values are trimmed and compared exactly, including capitalization.</p></section><section class="panel"><header class="panel-head"><div><p class="eyebrow">03-C</p><h3>Inspect small groups</h3></div><button class="secondary" id="privacy-reveal">Reveal local values</button></header><p class="fine">Raw selected values are hidden by default. Reveal only on a trusted screen. The exported summary never includes them.</p><div id="privacy-groups" hidden></div></section></div>
+  </section>
+  <section id="blackout" class="view" hidden aria-label="Blackout redaction">
+    <div class="section-head"><div><p class="eyebrow">04 / DATA REMOVAL</p><h2>Blackout</h2><p>Remove selected details. Check a new copy before you share it.</p></div><button class="secondary" id="bd-reset" type="button">Reset sample ↗</button></div>
+    <div class="demo-banner"><span class="badge pass">LIVE DEMO</span><div><strong>Fictional sample only</strong><p>The full edition supports your own CSV, TSV, text and Markdown files, marking individual passages, suggestions and additional verification. Contact Michael through his <a href="../about.html">portfolio</a> for access.</p></div></div>
+    <section class="panel"><header class="panel-head"><div><p class="eyebrow">04-A / MARK WHAT GOES</p><h3>Mark what you want removed</h3><p>Try selecting Name and Email. A name also appears in Notes.</p></div><div class="actions"><button class="secondary" id="bd-undo" type="button">Undo</button><button class="secondary" id="bd-redo" type="button">Redo</button></div></header>
+      <label>Sample document<select id="bd-mode"><option value="table">Fictional CSV</option><option value="text">Fictional text note</option></select></label>
+      <div class="bd-grid"><fieldset><legend>Mark entire columns</legend><div class="bd-options" id="bd-columns"></div><p class="fine">For text, click a line below to mark it.</p></fieldset><fieldset><legend>Remove everywhere</legend><div class="bd-options" id="bd-terms"></div></fieldset></div>
+    </section>
+    <section class="panel"><header class="panel-head"><div><p class="eyebrow">04-B / PREVIEW</p><h3>Preview the copy</h3><p>Click any cell or text line to toggle its mark.</p></div><label><input id="bd-original" type="checkbox"> Show original</label></header><div class="table-wrap" id="bd-preview"></div></section>
+    <section class="panel"><header class="panel-head"><div><p class="eyebrow">04-C / CHECK AND SAVE</p><h3>Check the new copy</h3><p>The sample checks for repeated values after generating a separate copy.</p></div></header>
+      <div id="bd-verdict" role="status" aria-live="polite"></div><ul class="bd-hits" id="bd-hits"></ul>
+      <div class="actions"><button class="primary" id="bd-remaining" type="button">Mark remaining matches</button><button class="primary" id="bd-save" type="button">Save sample copy ↓</button><button class="secondary" id="bd-report" type="button">Export counts-only report ↓</button></div><p class="fine">This sample checker recognizes only the supplied fictional values. It does not guarantee anonymity or compliance, and cannot import real files.</p>
+    </section>
   </section>
   <footer><div><strong>Clean Room</strong> <span>· A small, independent data utility by Michael Blackwell.</span></div><div class="mono">© 2026 MICHAEL BLACKWELL / SAMPLE DATA ONLY</div></footer>
 </main>
