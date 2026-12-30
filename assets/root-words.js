@@ -572,7 +572,7 @@ html.rw-on{--dock:52px;scroll-padding-bottom:52px}html.rw-on body{padding-bottom
         document.documentElement.classList.remove('rw-over')
     };
     const WORD = /\p{L}[\p{L}\p{M}]*(?:['’]\p{L}+)*/gu,
-        SKIP = 'script,style,noscript,textarea,select,option,input,svg,[contenteditable=true],#root-words,.rw-switch,[data-contact],#contact';
+        SKIP = 'script,style,noscript,textarea,select,option,input,svg,[contenteditable=true],#root-words,.rw-switch,[data-contact],#contact,[data-portfolio-home]';
     // the "s" of "GLP-1s" is not a word
     const words = t => [...t.matchAll(WORD)].filter(m => !/\p{N}/u.test(t[m.index - 1] || ''));
     const range = (n, m) => {

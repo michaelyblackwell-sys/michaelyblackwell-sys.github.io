@@ -165,11 +165,14 @@ details{margin:8px 0 10px}summary{cursor:pointer}
 #dWhatIf .wiThumb span{padding:3px;font-size:12px}
 #dWhatIf .wiNothing{background:#d8dde1}
 @media(max-width:560px){#dWhatIf .wiOutcome{display:block}#dWhatIf .wiOutcome span{display:block}#dWhatIf #wiSpread{grid-template-columns:1fr 1fr}.wiThumb{min-width:0}}
+.portfolio-home{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.portfolio-home:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 </style>
 </head>
 <body>
 <header>
   <h1>Dummy Book</h1>
+  <a class="portfolio-home" href="../" data-portfolio-home>← Home</a>
   <div id="src"><b id="name">No script open</b><span id="stat"></span></div>
   <button id="bPick" hidden>Change folder</button>
   <nav id="tabs" role="tablist" hidden>

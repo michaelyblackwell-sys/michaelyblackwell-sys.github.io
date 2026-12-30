@@ -18,11 +18,13 @@
 #full-version form{margin-top:16px;text-align:center}
 #full-version button{min-height:42px}
 #full-version :focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+#bar .portfolio-home{display:inline-flex;align-items:center;flex:none;min-height:44px;color:var(--ink);font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
 <header id="bar">
   <h1>Will it fit</h1>
+  <a class="portfolio-home" href="../" data-portfolio-home>← Home</a>
   <nav aria-label="Views"><button id="v-room">Room</button><button id="v-compare">Compare</button><button id="v-life">Life Size</button></nav>
   <span id="saved" role="status"></span>
   <button id="backup">Export JSON</button><claude-share></claude-share>

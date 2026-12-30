@@ -243,8 +243,10 @@ dialog{width:100vw;height:100dvh;border-radius:0}}
 @media(max-width:400px){.top{column-gap:0}.top .brand{flex-basis:100%}.top nav{margin-left:-8px}}
 .go[disabled]{opacity:.55;cursor:default}
 
+.top nav .portfolio-home{color:var(--ink);white-space:nowrap}
+.top nav{flex-wrap:wrap}
 </style></head><body>
-<header class="top pad"><a class="brand" href="#start">Rollout Training</a><p>Both sides of an AI rollout</p><nav aria-label="Pages"><a href="#cases">Cases</a><a href="#handbook">Handbook</a><a href="#gate">Gate room</a></nav></header>
+<header class="top pad"><a class="brand" href="#start">Rollout Training</a><p>Both sides of an AI rollout</p><nav aria-label="Pages"><a class="portfolio-home" href="./" data-portfolio-home>← Home</a><a href="#cases">Cases</a><a href="#handbook">Handbook</a><a href="#gate">Gate room</a></nav></header>
 <main id="main"></main>
 <footer class="foot pad"><p>Kestrelmoor Pharmaceuticals doesn’t exist. The company, its medicine, its rules, its people and all the numbers here are made up.</p><div><a href="ai-rollout.html">The rollout plan behind this</a><a href="index.html">Home</a><button id="wipe">Clear my answers</button></div></footer>
 <dialog id="dlg" aria-label="Handbook"><div class="dbar"><span>Handbook</span><button class="quiet" id="shut">Back to the case</button></div><div class="dbody" id="dbody"></div></dialog>
@@ -735,4 +737,4 @@ if (H && H.ready) H.ready(boot); else boot(H && H.data);
 
 }
 </script>
-<script src="assets/root-words.js?v=3"></script></body></html>
+<script src="assets/root-words.js?v=24"></script></body></html>

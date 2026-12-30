@@ -113,9 +113,12 @@ details{background:var(--card);border-radius:16px;padding:4px 18px}summary{min-h
 @media(min-width:820px){.play .year-progress{grid-row:1}.play .hud{grid-row:2}.play .room{grid-column:1;grid-row:3;height:auto;aspect-ratio:2/1}.play .line{grid-row:4}.play .event{grid-row:3/5}.hud h2{font-size:64px}.hud .m b{font-size:54px}.event h3{font-size:34px}.play{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
 @media(max-width:500px){.hud h2{font-size:34px}.hud .m b{font-size:31px}.play .room{height:auto;aspect-ratio:2/1}.event .h svg{width:35px;height:35px}.event h3{font-size:26px}.event{padding:16px}.hud .m p{max-width:18ch}.opts b{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.ch{transition:none}}
+.portfolio-nav{max-width:1120px;margin:0 auto;padding:8px 16px 0}
+.portfolio-home{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 </style>
 </head>
 <body>
+<nav class="portfolio-nav" aria-label="Portfolio"><a class="portfolio-home" href="../" data-portfolio-home>← Home</a></nav>
 <main class="wrap" id="app"><h1>First Year Out</h1><p id="wait">If nothing appears here, open this file in Safari or Chrome. A file preview can’t run the game.</p></main>
 <script>
 (function(){

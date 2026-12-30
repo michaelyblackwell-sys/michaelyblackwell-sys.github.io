@@ -21,3 +21,10 @@
 #bd-verdict strong{font:700 13px var(--mono)}
 #bd-verdict p{margin-top:5px;font-size:13px}
 @media(max-width:540px){.bd-grid{grid-template-columns:1fr;gap:0}.bd-options{gap:9px 15px}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.tabs button{padding:12px;text-align:left;font-size:12px}.tabs button span{display:inline;margin-right:5px}}
+.bd-hits{list-style:none;padding-left:0;display:grid;gap:9px}
+.bd-hits li{border:1px solid #d3a29b;padding:10px;border-radius:var(--r);background:#f4e1d9;overflow-wrap:anywhere}
+.bd-hits li p{margin:5px 0;color:var(--ink)}
+.bd-hits li button{margin:4px 8px 0 0}
+.header-right a.link-button{white-space:nowrap;text-decoration:none;font-weight:700}
+.header-right a.link-button:hover{text-decoration:underline}
+@media(max-width:540px){.header-right{flex-wrap:wrap;justify-content:flex-end;gap:3px 8px}.header-right .local{width:100%;justify-content:flex-end}.header-right a.link-button{font-size:12px}}
