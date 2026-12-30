@@ -1,0 +1,150 @@
+.design-switch{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 4vw;background:#fffcf3;border-bottom:1px solid #a5a395;font-size:14px}
+.design-switch b{font-size:15px;display:block}.design-switch span{display:block;color:#494b44}.design-switch>div:last-child{display:flex;gap:9px;align-items:center;min-width:270px}.design-switch select{min-height:44px;border:1px solid #242621;background:white;padding:7px;color:#191a17;width:100%;font-weight:650}.design-switch label{white-space:nowrap;font-weight:650}.run-sequence,.atlas-panel{display:none}
+body[data-design]:not([data-design=original]) .tabs{position:static}
+body[data-design]:not([data-design=original]) .intro{padding:28px 0 18px;margin-bottom:18px}
+body[data-design]:not([data-design=original]) h1{font-size:clamp(38px,4.3vw,64px)}
+/* SAME PAGE: Typeset source pages; quiet archival index. */
+body[data-design=desk]{--paper:#f4efe3;--accent:#d6e0d0;--ink:#2d352d;--rule:#b9b5a8;background:#f4efe3}
+body[data-design=desk] #same h1,body[data-design=desk] #same h2,body[data-design=desk] #same h3{font-family:Georgia,serif;font-weight:500;letter-spacing:-.045em}
+body[data-design=desk] #same .intro{border-bottom:1px solid #575e50}
+body[data-design=desk] #same .stamp{border:0;border-left:4px solid #52634d;background:transparent}
+body[data-design=desk] #same .source-bar,body[data-design=desk] #same .import-panel{border:1px solid #b9b5a8;background:#f9f5eb}
+body[data-design=desk] #same .real-metrics{border:0;border-block:1px solid #b9b5a8;background:transparent}
+body[data-design=desk] #same .workspace{grid-template-columns:minmax(200px,.30fr) minmax(0,1fr);gap:24px}
+body[data-design=desk] #same .panel{border:0;background:transparent;padding:12px 0}
+body[data-design=desk] #same .controls{border-right:1px solid #b9b5a8;padding-right:16px}
+body[data-design=desk] #spList{max-height:560px;overflow:auto;scrollbar-gutter:stable}
+body[data-design=desk] #spList button{border:0;border-bottom:1px solid #b9b5a8;background:transparent;font-size:14px}
+body[data-design=desk] #spList button[aria-current=true]{background:#d6e0d0}
+body[data-design=desk] #same .comparison{gap:4px;position:relative;background:#d5cdbb;padding:6px}
+body[data-design=desk] #same .comparison article{background:#fffcf3;border:0;box-shadow:0 1px 4px #5d53422e;padding:20px}
+body[data-design=desk] #same .comparison article:nth-child(2){background:#fffef6}
+body[data-design=desk] #same .source-statement{font-family:Georgia,serif;background:transparent;border:0;border-top:1px solid #b9b5a8;padding:12px 0;line-height:1.7;font-size:16px}
+body[data-design=desk] #spWorkflow{border-top:2px solid #52634d;padding-top:12px}
+body[data-design=desk] #same .impact{border-left:3px solid #52634d;background:#e5e6d9;padding:14px}
+body[data-design=desk] #same .primary{background:#40553e;border-color:#40553e}
+body[data-design=desk] #same .gate{border:1px solid #52634d}
+/* SAME PAGE: audit workbench, compact and systematic, no two panel dashboard. */
+body[data-design=register]{--ink:#253441;--accent:#d6e5f4;--paper:#eef2f5;--rule:#c1ccd4;background:#eef2f5}
+body[data-design=register] #same .intro{border-bottom:1px solid #9aafbd}
+body[data-design=register] #same .stamp{background:#253441;color:#fff;border:0;border-radius:3px}
+body[data-design=register] #same .source-bar,body[data-design=register] #same .panel{border:1px solid #aab9c4;border-radius:4px;background:#fff}
+body[data-design=register] #same .real-metrics{border:1px solid #aab9c4;border-radius:4px}
+body[data-design=register] #same .workspace{display:block}
+body[data-design=register] #same .controls{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;padding:14px;margin-bottom:18px}
+body[data-design=register] #same .controls h2,body[data-design=register] #spList,body[data-design=register] #spRange,body[data-design=register] #same .page-controls,body[data-design=register] #spExport{grid-column:1/-1}
+body[data-design=register] #same .controls label[for=spSearch]{grid-column:1;grid-row:2}
+body[data-design=register] #same .controls label[for=spFilter]{grid-column:2;grid-row:2}
+body[data-design=register] #spSearch{grid-column:1;grid-row:3}body[data-design=register] #spFilter{grid-column:2;grid-row:3}
+body[data-design=register] #spList{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-height:170px;overflow:auto;gap:2px;background:#e3e9ee}
+body[data-design=register] #spList button{border:0;background:#f8fafc;font-size:13px;padding:9px}
+body[data-design=register] #spList button[aria-current=true]{background:#d6e5f4}
+body[data-design=register] #same .comparison article{border:1px solid #aab9c4;background:#f2f6fa}
+body[data-design=register] #same .comparison article:last-child{background:#f8fbfd}
+body[data-design=register] #same .source-statement{border:0;background:transparent;font-family:ui-monospace,monospace;font-size:14px}
+body[data-design=register] #same .analysis{padding:20px}
+body[data-design=register] #same .primary{background:#234567;border-color:#234567}
+/* DRY RUN: release runbook, horizontal checklist first, output full-width. */
+body[data-design=runbook]{--ink:#293a32;--paper:#f0f3ee;--accent:#d8e6d5;--rule:#b4c5b6;background:#f0f3ee}
+body[data-design=runbook] #dry .stamp{border:0;background:#d8e6d5;border-radius:50px;padding:9px 20px}
+body[data-design=runbook] #dry .intro{border-bottom:1px solid #a0b5a5}
+body[data-design=runbook] #dry .workspace{display:block}
+body[data-design=runbook] #dry .panel,body[data-design=runbook] #dry .source-bar{border:1px solid #a0b5a5;border-radius:10px;background:#fff}
+body[data-design=runbook] #dry .controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 16px;margin-bottom:18px;padding:18px;align-items:start}
+body[data-design=runbook] #dry .controls h2,body[data-design=runbook] #dry .controls .fine,body[data-design=runbook] #drStatus,body[data-design=runbook] #dry .policy{grid-column:1/-1}
+body[data-design=runbook] #dry .controls label[for=drFile],body[data-design=runbook] #drFile{grid-column:1/-1;max-width:600px}
+body[data-design=runbook] #dry .controls label[for=drTarget]{grid-row:5;grid-column:1}body[data-design=runbook] #drTarget{grid-column:1;grid-row:6}
+body[data-design=runbook] #dry .controls label[for=drDate]{grid-row:5;grid-column:2}body[data-design=runbook] #drDate{grid-column:2;grid-row:6}
+body[data-design=runbook] #dry .controls label[for=drAge]{grid-row:5;grid-column:3}body[data-design=runbook] #drAge{grid-column:3;grid-row:6}
+body[data-design=runbook] #dry .controls label[for=drCategory]{grid-row:5;grid-column:4}body[data-design=runbook] #drCategory{grid-column:4;grid-row:6}
+body[data-design=runbook] #drRun,body[data-design=runbook] #drRollback{grid-column:span 2}
+body[data-design=runbook] #dry .run-sequence{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:16px 0}
+body[data-design=runbook] #dry .run-sequence span{padding:9px 10px;border-bottom:3px solid #526c5b;font-size:13px;font-weight:700;background:#edf3ec}
+body[data-design=runbook] #dry .real-metrics{border:0;background:#e4eee2;border-radius:6px}
+body[data-design=runbook] #dry .primary{background:#315b44;border-color:#315b44;border-radius:5px}
+body[data-design=runbook] #dry .secondary{border-radius:5px}
+/* DRY RUN: darker command bar, focused records, clear exceptions. */
+body[data-design=console]{--paper:#f1f4f6;--ink:#193046;--accent:#d0e7e9;--rule:#becbd2;background:#f1f4f6}
+body[data-design=console] #dry .intro{background:#193046;color:white;padding:22px;margin-top:20px;border:0;border-radius:5px}
+body[data-design=console] #dry .stamp{color:#193046;background:#e5f1f0;border:none;border-radius:4px}
+body[data-design=console] #dry .panel,body[data-design=console] #dry .source-bar{border:1px solid #aabdc9;border-radius:4px;background:white}
+body[data-design=console] #dry .controls{background:#e7eef1}
+body[data-design=console] #dry .real-metrics{border:0;gap:5px;padding:0;background:none}
+body[data-design=console] #dry .real-metrics div{border:1px solid #bccdd2;padding:14px 9px;background:#e7f5ee;border-top:5px solid #2a6b59}
+body[data-design=console] #dry .real-metrics div:nth-child(2){background:#fae7e1;border-top-color:#a53527}
+body[data-design=console] #dry .real-metrics div:nth-child(n+3){background:#edf1f5;border-top-color:#62798d}
+body[data-design=console] #dry .tableWrap table tbody tr:nth-child(even){background:#f6f8f9}
+body[data-design=console] #dry .gate{border-radius:3px}
+body[data-design=console] #dry .primary{background:#193046;border-color:#193046;border-radius:3px}
+/* RIPPLE: blue technical atlas, real hop counts integrated into chart. */
+body[data-design=atlas]{--paper:#ecf1f6;--ink:#23344c;--rule:#b3c2d1;--accent:#c7d8e8;background:#ecf1f6}
+body[data-design=atlas] #ripple .intro{border:0}
+body[data-design=atlas] #ripple .stamp{background:#23344c;color:#fff;border:0;border-radius:5px}
+body[data-design=atlas] #ripple .panel,body[data-design=atlas] #ripple .source-bar{border:1px solid #a4b5c6;border-radius:5px;background:white}
+body[data-design=atlas] #ripple .real-metrics{border:0;border-bottom:1px solid #b3c2d1;background:none}
+body[data-design=atlas] #ripple .atlas-panel{display:block;padding:18px;background:#e8f0f7;border:1px solid #a4b5c6;border-radius:4px;margin:14px 0}
+body[data-design=atlas] #ripple .flow-diagram{background:#23344c;color:white;border:0;border-radius:4px}
+body[data-design=atlas] #ripple .flow-diagram div{background:#fff;color:#23344c;border:0;border-radius:3px}
+.hop-chart{margin-top:13px;display:grid;gap:10px}.hop-row{display:grid;grid-template-columns:65px 1fr 50px;gap:10px;align-items:center;font-size:14px}.hop-track{display:block;background:#d4dfe9;height:12px;border-radius:3px;overflow:hidden}.hop-bar{height:100%;display:block;background:#315a85}.hop-count{text-align:right;font-variant-numeric:tabular-nums}
+body[data-design=atlas] #ripple .primary{background:#315a85;border-color:#315a85}
+/* RIPPLE: technical source ledger; precise and compact. */
+body[data-design=ledger]{--paper:#eeeae3;--ink:#302e2a;--rule:#c7beb1;--accent:#e6d1ae;background:#eeeae3}
+body[data-design=ledger] #ripple{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:15px}
+body[data-design=ledger] #ripple h1,body[data-design=ledger] #ripple h2,body[data-design=ledger] #ripple h3{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:-.06em}
+body[data-design=ledger] #ripple .stamp{background:transparent;border:0;border-left:3px solid #302e2a}
+body[data-design=ledger] #ripple .panel,body[data-design=ledger] #ripple .source-bar{background:#fcfaf5;border:1px solid #9a8c78}
+body[data-design=ledger] #ripple input,body[data-design=ledger] #ripple select,body[data-design=ledger] #ripple textarea{font-family:inherit;font-size:13px}
+body[data-design=ledger] #ripple .real-metrics{border:1px solid #a79b8a;background:#f3ede1}
+body[data-design=ledger] #ripple .flow-diagram{border:0;background:#302e2a;color:#fff}
+body[data-design=ledger] #ripple .flow-diagram div{background:#484139;border:1px solid #c7beb1;color:white}
+body[data-design=ledger] #ripple .tableWrap table{font-size:13px}
+body[data-design=ledger] #ripple .review-panel{background:#f0e5d1;padding:18px;border-left:3px solid #8c6b35}
+body[data-design=ledger] #rpPath{border:1px dashed #8c6b35;padding:10px;overflow-wrap:anywhere;line-height:1.7;background:#fffdfa}
+body[data-design=ledger] #ripple .atlas-panel{display:block;border-top:1px solid #8c6b35;padding:10px 0}
+body[data-design=ledger] #ripple .hop-bar{background:#7e6038}
+@media(max-width:790px){.design-switch{flex-direction:column;align-items:stretch;padding:14px 16px}.design-switch>div:last-child{min-width:0}.design-switch label{white-space:normal}body[data-design=desk] #same .workspace,body[data-design=register] #same .workspace{display:block}body[data-design=desk] #same .controls{border-right:0}body[data-design=desk] #spList{max-height:260px}body[data-design=register] #spList{grid-template-columns:1fr 1fr;max-height:220px}body[data-design=runbook] #dry .controls{display:block}body[data-design=runbook] #dry .run-sequence{grid-template-columns:1fr 1fr}body[data-design=console] #dry .real-metrics{grid-template-columns:1fr 1fr}body[data-design=ledger] #ripple .flow-diagram{grid-template-columns:1fr}}
+/* Maintain native controls & readable contrast even in variant layouts. */
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Review chrome is intentionally subordinate to the actual tools. */
+.design-switch>div:last-child{flex:0 0 auto;min-width:0}
+.design-switch label{flex:none}.design-switch select{width:auto;min-width:188px}
+body[data-design]:not([data-design=original]) header{padding:12px 4vw}
+body[data-design]:not([data-design=original]) .mark{font-size:21px}
+body[data-design]:not([data-design=original]) .tabs button{padding:10px 4vw;font-size:19px}
+body[data-design]:not([data-design=original]) .tabs button b{display:inline;margin-right:5px;font-size:12px}
+body[data-design]:not([data-design=original]) .tabs small{margin-top:3px}
+body[data-design]:not([data-design=original]) .intro{padding:20px 0 14px;margin-bottom:12px}
+body[data-design]:not([data-design=original]) h1{font-size:clamp(35px,3.8vw,54px);margin:7px 0}
+body[data-design]:not([data-design=original]) .intro p{font-size:17px;max-width:75ch}
+body[data-design]:not([data-design=original]) .source-bar{padding:12px 14px;margin-bottom:12px}
+#same .source-bar>.source-actions{flex:0 0 205px}
+body[data-design=desk] #same .source-links,body[data-design=register] #same .source-links{font-size:12px}
+body[data-design=desk] #same .import-panel:not([open]),body[data-design=register] #same .import-panel:not([open]){padding:3px 10px;margin:8px 0}
+body[data-design=desk] #same .import-panel summary,body[data-design=register] #same .import-panel summary{font-size:16px}
+body[data-design=atlas] #rpAtlas.atlas-top{display:block;margin:12px 0 18px;padding:20px;background:#23344c;color:#fff;border:0}
+body[data-design=atlas] #rpAtlas.atlas-top .fine{color:#e4edf4}
+body[data-design=atlas] #rpAtlas.atlas-top .hop-track{background:#415a75}
+body[data-design=atlas] #rpAtlas.atlas-top .hop-bar{background:#a8d7ec}
+body[data-design=atlas] #rpAtlas.atlas-top .hop-chart{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px}
+body[data-design=atlas] #rpAtlas[hidden]{display:none!important}
+@media(max-width:790px){#same .source-bar>.source-actions{flex-basis:100%}.design-switch>div:last-child{width:100%;flex:1 1 auto}.design-switch select{min-width:0;width:100%}body[data-design=atlas] #rpAtlas.atlas-top .hop-chart{grid-template-columns:1fr}body[data-design]:not([data-design=original]) .tabs button{padding:10px 16px}}
+#rpAtlas.atlas-top h2{font-size:23px;letter-spacing:-.02em}
+
+.standalone header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:transparent}
+.standalone header nav,.standalone footer nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.standalone header a,.standalone footer a{min-height:44px;display:inline-flex;align-items:center;max-width:100%}
+.standalone header nav a{font-size:15px;font-weight:650}
+.standalone main{max-width:1600px;margin:0 auto}
+.standalone .intro .kicker{font-size:13px;line-height:1.4}
+.standalone .intro h1{font-size:clamp(42px,5vw,70px)}
+.standalone .source-disclosure summary{min-height:44px;padding:9px 0;cursor:pointer;font-weight:650;font-size:14px}
+.standalone .source-disclosure[open]{border-top:1px solid var(--rule);margin-top:7px}
+.standalone .build-note{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;border-top:2px solid var(--ink);margin-top:32px;padding-top:24px}
+.standalone .build-note p{margin-top:10px;max-width:70ch;line-height:1.5}
+.standalone .build-note h2{font-size:24px}
+.standalone #dry .real-metrics span,.standalone #ripple .real-metrics span{font-size:14px}
+@media(max-width:790px){.standalone .build-note{grid-template-columns:1fr}.standalone header nav{gap:12px}.standalone footer nav{gap:6px}.standalone .intro h1{font-size:44px}}
+
+.demo-cap{border:2px solid #7f231b;background:#fff8ec;color:#352b21;padding:14px;margin:10px 0;line-height:1.45}.demo-cap p{margin:7px 0 12px}.demo-cap .demo-contact{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px;background:#49372b;color:#fff;font-weight:700;text-decoration:none;border-radius:3px;max-width:100%;overflow-wrap:anywhere}.demo-cap .demo-contact:hover{text-decoration:underline}.demo-cap .demo-contact:focus-visible{outline:3px solid #174e95;outline-offset:3px}.demo-cap[hidden]{display:none!important}
+
+.usage-optout{display:flex;align-items:center;gap:9px;min-height:44px;font-size:15px;cursor:pointer}.usage-optout input{width:20px;height:20px;flex:0 0 20px;accent-color:var(--ink)}.usage-optout:focus-within{outline:2px solid var(--focus);outline-offset:3px}

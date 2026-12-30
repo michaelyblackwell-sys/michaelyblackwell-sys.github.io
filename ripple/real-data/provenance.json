@@ -1,0 +1,10 @@
+{
+  "note": "Source snapshots transformed locally; raw source SHA-256 included. Date windows and query URLs retained. No real private PII. NIST government control catalog and public NYC data; npm CLI lock file from public Artistic-2.0 project. No dependency code is executed.",
+  "sources": {
+    "npm-lock-pinned": {
+      "url": "https://raw.githubusercontent.com/npm/cli/52714855e62a196fb853872f5106803605ab0ec4/package-lock.json",
+      "sha256": "fbe820835f0d9ff1d53d7130961ae306a76858803fd783f81e9d25d2af40d7ea",
+      "retrieved_at": "2026-12-30T11:26:08.801914+00:00"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "note": "Source snapshots transformed locally; raw source SHA-256 included. Date windows and query URLs retained. No real private PII. NIST government control catalog and public NYC data; npm CLI lock file from public Artistic-2.0 project. No dependency code is executed.",
+  "sources": {
+    "nist4-pinned": {
+      "url": "https://raw.githubusercontent.com/usnistgov/oscal-content/f0de6d8d8c059d374f15e0ae07508d82e370fc1d/nist.gov/SP800-53/rev4/json/NIST_SP-800-53_rev4_catalog.json",
+      "sha256": "9324021d5d88aeb4ba8f52dd225321bbc64ccc52af0270f9c1b26f1be18ed8ea",
+      "retrieved_at": "2026-12-30T11:26:09.374496+00:00"
+    },
+    "nist5-pinned": {
+      "url": "https://raw.githubusercontent.com/usnistgov/oscal-content/f0de6d8d8c059d374f15e0ae07508d82e370fc1d/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "sha256": "64ca6b4161de51ab6af098a7d101d326f14c95e1abf721396cd8a049e8115eeb",
+      "retrieved_at": "2026-12-30T11:26:09.597544+00:00"
+    }
+  }
+}
