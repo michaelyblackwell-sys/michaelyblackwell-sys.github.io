@@ -25,7 +25,7 @@
     // Landing page: "Open one at random" opens a project, never the same one twice in a row.
     const luck = $('luck');
     if (luck) {
-        const all = ['rent-vs-pay.html', 'medicare-part-d.html', 'medicaid.html', 'ai-rollout.html', 'clean-room/', 'root-words.html', 'one-too-many/index.html'];
+        const all = ['rent-vs-pay.html', 'medicare-part-d.html', 'medicaid.html', 'ai-rollout.html', 'clean-room/', 'fit/', 'one-too-many/index.html'];
         let last = '';
         const deal = () => {
             try {

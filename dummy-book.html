@@ -14,10 +14,10 @@
 <link rel="preload" href="assets/Jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css?v=14">
 <link rel="stylesheet" href="assets/details.css?v=22">
-</head>
+<style>.portfolio-links{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;font:600 14px/1.2 system-ui,sans-serif}.portfolio-links a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px}</style></head>
 <body class="p-db">
 <div class="screen">
-<header class="bar"><a class="name" href="index.html">Michael Blackwell</a><nav aria-label="Links"><a class="go code2" href="https://github.com/michaelyblackwell-sys/dummy-book">Get it on GitHub</a><a class="go" href="./" data-portfolio-home>← Home</a><a class="go" href="projects.html">All projects</a></nav></header>
+<header class="bar"><a class="name" href="index.html">Michael Blackwell</a><nav aria-label="Links"><a class="go code2" href="https://github.com/michaelyblackwell-sys/dummy-book">Get it on GitHub</a><a class="go" href="./" data-portfolio-home>← Home</a><span class="portfolio-links"><a href="Michael_Blackwell_Resume.pdf">Resume</a> <a href="index.html#contact">Contact</a></span><a class="go" href="projects.html">All projects</a></nav></header>
 <main class="stage"><div class="txt"><p style="font-weight:600">A tool for comic writers</p><h1>Dummy Book</h1><p class="find">I write comic scripts, and keeping my pages straight kept pulling me out of the writing. This turns a Scrivener script into a rough comic you can flip through before anything is drawn.</p><p>A surprise works best behind a page turn. Add one page too many and it slips onto a right-hand page, where readers see it early. Try it.</p><div class="pills"><button id="addpage" aria-pressed="false">Add a page</button></div><p class="find turnmsg" id="turnmsg" aria-live="polite"></p></div>
 <div class="toy"><div class="book" id="book"></div><div class="flipbar"><button id="prev" aria-label="Previous page">‹</button><p id="where"></p><button id="next" aria-label="Next page">›</button></div></div></main>
 </div>

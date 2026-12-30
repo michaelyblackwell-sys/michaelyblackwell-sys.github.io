@@ -20,11 +20,17 @@
 #full-version :focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 #bar .portfolio-home{display:inline-flex;align-items:center;flex:none;min-height:44px;color:var(--ink);font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
 </style>
+<style>.portfolio-links{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;font:600 14px/1.2 system-ui,sans-serif}.portfolio-links a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px}</style><meta name="description" content="Move sample furniture at true scale, check room and doorway clearances, and compare apartments.">
+<meta property="og:title" content="Will it fit">
+<meta property="og:description" content="Move sample furniture at true scale, check room and doorway clearances, and compare apartments.">
+<meta property="og:url" content="https://michaelyblackwell-sys.github.io/fit/">
+<meta property="og:image" content="https://michaelyblackwell-sys.github.io/assets/share-review.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <header id="bar">
   <h1>Will it fit</h1>
-  <a class="portfolio-home" href="../" data-portfolio-home>← Home</a>
+  <a class="portfolio-home" href="../" data-portfolio-home>← Home</a><span class="portfolio-links"><a href="../Michael_Blackwell_Resume.pdf">Resume</a> <a href="../index.html#contact">Contact</a></span>
   <nav aria-label="Views"><button id="v-room">Room</button><button id="v-compare">Compare</button><button id="v-life">Life Size</button></nav>
   <span id="saved" role="status"></span>
   <button id="backup">Export JSON</button><claude-share></claude-share>
@@ -48,9 +54,10 @@
 <dialog id="full-version" aria-labelledby="full-version-title" aria-describedby="full-version-copy">
   <h2 id="full-version-title">Make it your own</h2>
   <p id="full-version-copy">You can explore the sample apartments and furniture in this demo as much as you like. Creating new rooms, apartments or custom furniture is available in the full version.</p>
-  <p>Get the full download or web app on Patreon, or message me privately for access.</p>
+  <p>Get the full download or web app on Patreon, or contact me by email or LinkedIn for access.</p>
   <a class="upgrade-action" href="https://www.patreon.com/MBlackwell657/posts/will-it-fit-code-179757933" target="_blank" rel="noopener noreferrer">Get the full version on Patreon</a>
-  <a class="upgrade-action secondary" href="https://www.linkedin.com/in/michael-blackwell-umbc/" target="_blank" rel="noopener noreferrer">Message me privately</a>
+  <a class="upgrade-action secondary" href="mailto:michaelyblackwell@gmail.com?subject=Will%20It%20Fit%20access">Email me for access</a>
+  <a class="upgrade-action secondary" href="https://www.linkedin.com/in/michael-blackwell-umbc/" target="_blank" rel="noopener noreferrer">Message me on LinkedIn</a>
   <form method="dialog"><button type="submit" autofocus>Keep exploring the demo</button></form>
 </dialog>
 <script>
@@ -63,7 +70,7 @@
     if (!dialog.open) dialog.showModal();
   };
   // The public demo alone gates creation. Existing sample layouts, placement, editing
-  // and the Compare and Life Size views continue to use the unmodified full renderer.
+  // and the Compare and Life Size views remain available; creation handlers are omitted from this demo.
   document.addEventListener('click', event => {
     const button = event.target.closest?.('#panel button[data-a]');
     if (button && locked.has(button.dataset.a)) openFull(event);

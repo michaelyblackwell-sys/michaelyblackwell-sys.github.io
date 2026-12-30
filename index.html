@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>Michael Blackwell | Data Analyst · SQL &amp; Information Systems</title>
-<meta name="description" content="Michael Blackwell, data analyst and UMBC Information Systems graduate working with SQL, Python and Power BI. Six questions about rent, healthcare, AI, data quality and the origins of words.">
+<meta name="description" content="Michael Blackwell, data analyst and UMBC Information Systems graduate working with SQL, Python and Power BI. Six questions about rent, healthcare, AI, data quality and spatial planning.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="Michael Blackwell">
-<meta property="og:description" content="Michael Blackwell, data analyst and UMBC Information Systems graduate working with SQL, Python and Power BI. Six questions about rent, healthcare, AI, data quality and the origins of words.">
+<meta property="og:description" content="Michael Blackwell, data analyst and UMBC Information Systems graduate working with SQL, Python and Power BI. Six questions about rent, healthcare, AI, data quality and spatial planning.">
 <meta property="og:url" content="https://michaelyblackwell-sys.github.io/">
-<meta property="og:image" content="https://michaelyblackwell-sys.github.io/assets/share-home.png">
+<meta property="og:image" content="https://michaelyblackwell-sys.github.io/assets/share-review.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg?v=2" type="image/svg+xml">
 <link rel="preload" href="assets/Jost.woff2" as="font" type="font/woff2" crossorigin>
@@ -34,29 +34,80 @@
 #contact a{padding:11px 0;font-size:16px}
 #contact p{font-size:16px;margin-top:10px}
 #contact p:empty{display:none}
+
+.home[data-q=fit]{--g:#b9ded9}
+.proof{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;border-block:1px solid currentColor;margin:20px 0 12px;padding:12px 0;align-items:center}
+.proof div{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.proof strong{font-size:clamp(30px,3.4vw,54px);line-height:1;letter-spacing:-.04em}
+.proof span{font-size:clamp(14px,1.2vw,18px);font-weight:500;line-height:1.15}
+.first{grid-template-rows:auto auto minmax(0,1fr)}
+.list{grid-area:3/1}.stage2{grid-area:3/2}
+.asks a{padding:9px 0 2px;font-size:clamp(22px,2.1vw,34px)}
+.project-label{margin-left:42px;margin-bottom:8px;font-size:clamp(12px,1.05vw,16px);font-weight:500;line-height:1.2}
+@media(max-width:800px){
+ .proof{order:-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 16px;padding:12px 0}
+ .proof div{display:block}.proof strong{display:block;font-size:32px}.proof span{display:block;font-size:13px;margin-top:5px}
+ .stage2{order:0;position:sticky;top:0;z-index:2}.list{order:1}
+ .field{height:27svh;min-height:185px}
+ .asks{padding:6px 0 24px}.asks li{min-height:0!important;padding:15px 0;border-bottom:1px solid currentColor}
+ .asks a{font-size:clamp(23px,5.8vw,32px);padding:0;font-weight:600;text-decoration-thickness:2px}
+ .project-label{margin:6px 0;font-size:14px}.asks p{font-size:17px;margin:7px 0;line-height:1.3}.asks p small{font-size:14px}
+ .under{display:flex;flex-wrap:wrap;gap:16px}
+}
 </style>
-</head>
-<body class="home" data-q="rent">
-<main>
+<style>
+.proof.exp-carousel{display:flex;flex-direction:column;gap:3px;padding:8px 0;margin:15px 0 8px}
+.exp-carousel .exp-track{display:flex;flex-wrap:nowrap;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.exp-carousel .exp-track::-webkit-scrollbar{display:none}
+.exp-carousel .exp-card{flex:0 0 calc((100% - 36px)/3);scroll-snap-align:start;min-width:0}
+.proof .exp-card{padding:2px 0}.proof .exp-track{width:100%;align-items:stretch;flex-wrap:nowrap}.proof .exp-controls{width:100%;justify-content:flex-end;align-items:center;flex-wrap:nowrap}
+.proof .exp-name{display:block;font-size:14px;line-height:1.15;font-weight:650;margin-bottom:3px}
+.proof .exp-metric{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.proof .exp-metric strong{font-size:clamp(29px,3.2vw,52px);white-space:nowrap}
+.proof .exp-metric span{font-size:clamp(13px,1.2vw,17px);font-weight:500}
+.exp-carousel .exp-controls{display:flex;justify-content:flex-end;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.exp-carousel .exp-controls button{background:none;border:0;color:inherit;font:600 13px Jost,system-ui,sans-serif;text-decoration:none;min-height:30px;padding:0 6px}
+.exp-carousel .exp-controls button[data-prev],.exp-carousel .exp-controls button[data-next]{font-size:23px;line-height:1;min-width:34px}
+.exp-carousel .exp-controls button[data-play]{text-decoration:underline;text-underline-offset:3px}
+.exp-carousel .exp-controls [data-range]{min-width:53px;text-align:center}
+.exp-detailed .exp-track{padding-bottom:12px}
+.exp-detailed .exp-role{font-size:15px;line-height:1.35;font-weight:600}
+.exp-detailed .exp-controls button{min-height:44px}
+@media(max-width:800px){
+ .proof.exp-carousel{order:-1;margin:12px 0 16px}
+ .exp-carousel .exp-card{flex-basis:100%}
+ .proof .exp-name{font-size:14px}
+ .proof .exp-metric{display:flex;align-items:baseline;gap:10px;flex-wrap:nowrap}
+ .proof .exp-metric strong{font-size:36px}
+ .proof .exp-metric span{font-size:15px;margin:0}
+ .exp-carousel .exp-controls button{min-height:44px;min-width:44px}
+}
+@media(prefers-reduced-motion:reduce){.exp-carousel .exp-track{scroll-behavior:auto!important}}
+</style></head>
+<body class="home" data-q="cr">
+<a class="skip" href="#featured">Skip to projects</a>
+<main id="main">
 <section class="first">
 <header class="who"><div><h1><a class="about-link" href="about.html" aria-label="About Michael Blackwell"><span class="name-text">Michael <span class="mid">Yaw-Barima </span>Blackwell</span></a></h1></div>
 <div><p><strong>Data Analyst · UMBC Information Systems</strong><br>I use SQL, Python and Power BI to investigate housing, healthcare and business operations.</p>
 <nav aria-label="Elsewhere"><a class="go" href="https://github.com/michaelyblackwell-sys">GitHub</a><a class="go" href="https://www.linkedin.com/in/michael-blackwell-umbc">LinkedIn</a><a class="go" href="Michael_Blackwell_Resume.pdf">Resume</a><a class="go" href="#contact" data-contact>Contact</a><a class="go" href="projects.html">All projects</a></nav></div></header>
-<div class="list"><ul class="asks" aria-label="Projects">
-<li data-q="rent"><a href="rent-vs-pay.html" data-t="Can a new analyst afford Maryland?"><span>Can a new analyst afford Maryland?</span></a><p>4 of 24 places fit a one-bedroom on their own entry-level pay, after taxes.</p></li>
-<li data-q="med"><a href="medicare-part-d.html" data-t="What is driving Medicare drug spending?"><span>What is driving Medicare drug spending?</span></a><p>Mostly, people are using more of these drugs.<small>Each coin represents about $1 billion in increases.</small></p></li>
-<li data-q="mcd"><a href="medicaid.html" data-t="How has Medicaid held up in Maryland?"><span>How has Medicaid held up in Maryland?</span></a><p>Better than its neighbors, with one exception (adults).<small>One dot is 1% fewer people enrolled.</small></p></li>
-<li data-q="ai"><a href="ai-rollout.html" data-t="How do you roll out an AI copilot?"><span>How do you roll out an AI copilot?</span></a><p>Slowly, and starting with the people.<small>One dot is one sales rep.</small></p></li>
-<li data-q="cr"><a href="clean-room/" data-t="Can you trust your data?"><span>Can you trust your data?</span></a><p>Clean Room flagged 19 of 37 fictional records for review.<small>Explore data quality, consistency and privacy.</small></p></li>
-<li data-q="rw"><a href="root-words.html" data-t="Where does a word come from?"><span>Where does a word come from?</span></a><p>Usually from another word, and that one from another, until nobody can remember any further back.</p></li></ul>
+<section class="proof exp-carousel" aria-label="Professional experience highlights" aria-roledescription="carousel"><div class="exp-track" tabindex="0" aria-label="Browse six roles"><article class="exp-card"><div class="exp-name">Telesat</div><div class="exp-metric"><strong>30%</strong><span>less manual reporting time</span></div></article><article class="exp-card"><div class="exp-name">Fernhollow Media Group</div><div class="exp-metric"><strong>17%</strong><span>higher weekday evening engagement</span></div></article><article class="exp-card"><div class="exp-name">Ashcombe Freight &amp; Distribution</div><div class="exp-metric"><strong>18%</strong><span>higher on-time tracking accuracy</span></div></article><article class="exp-card"><div class="exp-name">ALDI</div><div class="exp-metric"><strong>$75K</strong><span>average daily store sales</span></div></article><article class="exp-card"><div class="exp-name">Chesapeake Home Health Care</div><div class="exp-metric"><strong>2,500</strong><span>records migrated to Access</span></div></article><article class="exp-card"><div class="exp-name">UMBC</div><div class="exp-metric"><strong>15+</strong><span>students tutored weekly</span></div></article></div><div class="exp-controls"><button type="button" data-prev aria-label="Previous experience">‹</button><span data-range aria-hidden="true">1–3 of 6</span><button type="button" data-next aria-label="Next experience">›</button><button type="button" data-play aria-label="Pause experience carousel" aria-pressed="false">Pause</button></div></section>
+<div class="list" id="featured" tabindex="-1"><ul class="asks" aria-label="Projects">
+<li data-q="cr"><a href="clean-room/" data-t="Can you trust your data?"><span>Can you trust your data?</span></a><div class="project-label">Clean Room · JavaScript, data quality</div><p>Clean Room flagged 19 of 37 fictional records for review.<small>Explore data quality, consistency and privacy.</small></p></li>
+<li data-q="rent"><a href="rent-vs-pay.html" data-t="Can a new analyst afford Maryland?"><span>Can a new analyst afford Maryland?</span></a><div class="project-label">Maryland Rent vs. Pay · SQL, Python</div><p>4 of 24 places fit a one-bedroom on their own entry-level pay, after taxes.</p></li>
+<li data-q="ai"><a href="ai-rollout.html" data-t="How do you roll out an AI copilot?"><span>How do you roll out an AI copilot?</span></a><div class="project-label">AI rollout · Change management, KPIs</div><p>Slowly, and starting with the people.<small>One dot is one sales rep.</small></p></li>
+<li data-q="med"><a href="medicare-part-d.html" data-t="What is driving Medicare drug spending?"><span>What is driving Medicare drug spending?</span></a><div class="project-label">Medicare Part D · SQL, Python</div><p>Mostly, people are using more of these drugs.<small>Each coin represents about $1 billion in increases.</small></p></li>
+<li data-q="mcd"><a href="medicaid.html" data-t="How has Medicaid held up in Maryland?"><span>How has Medicaid held up in Maryland?</span></a><div class="project-label">Medicaid · SQLite, Python</div><p>Better than its neighbors, with one exception (adults).<small>One dot is 1% fewer people enrolled.</small></p></li>
+<li data-q="fit"><a href="fit/" data-t="Will my furniture fit before I move?"><span>Will my furniture fit before I move?</span></a><div class="project-label">Will It Fit · SVG, spatial geometry</div><p>Plan furniture at true scale, spot conflicts and compare apartments.<small>Sample plan: doorway clearance highlighted in red.</small></p></li></ul>
 <div class="under"><button id="pause">Pause</button><a id="luck" href="projects.html">Open one at random</a></div></div>
 <div class="stage2"><div class="field"><canvas aria-hidden="true"></canvas><a class="extra" href="one-too-many/" aria-label="One too many, a dinner party game"><svg viewBox="0 0 100 114" aria-hidden="true"><path d="M50 6a23 23 0 0 1 14 41C67 72 76 86 86 97Q90 108 80 108H20Q10 108 14 97C24 86 33 72 36 47A23 23 0 0 1 50 6Z" fill="#C62F1D" stroke="#171717" stroke-width="4.5" stroke-linejoin="round"/></svg><em>One too many</em></a></div>
-<div class="say2" aria-hidden="true"><p></p><a class="btn" id="openit" href="rent-vs-pay.html" tabindex="-1">Open it<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+<div class="say2" aria-hidden="true"><p></p><a class="btn" id="openit" href="clean-room/" tabindex="-1">Open it<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
 </section>
-<section class="lab"><h2>Experience</h2><div class="trio"><article><h3>Telesat</h3><p>I tracked 12 client accounts in SQL and Power BI and cut weekly reporting time by 30%.</p></article><article><h3>Fernhollow Media Group</h3><p>I led five interns and used R to identify when audiences engaged most.</p></article><article><h3>ALDI</h3><p>I managed a team of 10 at a store averaging $75,000 in daily sales through December 24, 2026.</p></article></div></section><section class="why"><p>I like projects that start with a question and end with something a person could decide or do. Can a new analyst afford Maryland, for instance? (Some of it.) There are also creative experiments in the fun builds.</p></section>
+<section class="lab exp-carousel exp-detailed" aria-labelledby="experience-title" aria-roledescription="carousel"><h2 id="experience-title">Experience</h2><div class="exp-track" tabindex="0" aria-label="Browse six roles"><article class="exp-card"><h3>Telesat</h3><p class="exp-role">Data Analyst Intern · Jan–May 2026</p><p>Built SQL queries and Power BI dashboards for 12 clients and automated weekly reporting, saving approximately three hours a week.</p></article><article class="exp-card"><h3>Fernhollow Media Group</h3><p class="exp-role">Team Lead, Marketing Analytics · Jan–May 2026</p><p>Led five interns and analyzed content engagement in R, finding that weekday evening posts averaged 17% higher engagement.</p></article><article class="exp-card"><h3>Ashcombe Freight &amp; Distribution</h3><p class="exp-role">Business Systems Intern · Aug–Dec 2025</p><p>Traced discrepancies to delayed warehouse inventory updates and documented changes that improved on-time tracking accuracy by 18%.</p></article><article class="exp-card"><h3>ALDI</h3><p class="exp-role">Assistant Store Manager · Jul 2025–Dec 2026</p><p>Managed daily operations for a team of 10, maintained labor costs approximately 3% below budget for two quarters and was promoted from cashier.</p></article><article class="exp-card"><h3>Chesapeake Home Health Care</h3><p class="exp-role">Junior IT Support and Data Assistant · May 2024–Aug 2025</p><p>Resolved 25 CRM and IT tickets a week for 35 staff, reduced data-entry errors by 15%, and migrated 2,500 records into Microsoft Access.</p></article><article class="exp-card"><h3>UMBC</h3><p class="exp-role">Peer Data Mentor · Jan–May 2025</p><p>Tutored students in SQL and database fundamentals each week.</p></article></div><div class="exp-controls"><button type="button" data-prev aria-label="Previous experience">‹</button><span data-range aria-hidden="true">1–3 of 6</span><button type="button" data-next aria-label="Next experience">›</button><button type="button" data-play aria-label="Pause experience carousel" aria-pressed="false">Pause</button></div></section><section class="why"><p>I like projects that start with a question and end with something a person could decide or do. Can a new analyst afford Maryland, for instance? (Some of it.) There are also creative experiments in the fun builds.</p></section>
+
+<section class="lab"><h2>Projects by skill</h2><div class="trio"><article><h3>Analytics</h3><p><a href="rent-vs-pay.html">Maryland Rent vs. Pay</a><small>SQL · Python · HUD and BLS</small></p><p><a href="medicare-part-d.html">Medicare Part D</a><small>SQL · Python · CMS Part D</small></p><p><a href="medicaid.html">Medicaid</a><small>SQLite · Python · CMS enrollment</small></p><p><a href="clean-room/">Clean Room</a><small>JavaScript · Data quality · Privacy</small></p></article><article><h3>Business systems</h3><p><a href="ai-rollout.html">AI rollout</a><small>Change management · KPI design</small></p><p><a href="handoff/">The Handoff</a><small>JavaScript · Developer tooling · Local-first</small></p></article><article><h3>Creative coding</h3><p><a href="dummy-book.html">Dummy Book</a><small>JavaScript · PDF generation</small></p><p><a href="root-words.html">Root Words</a><small>JavaScript · SVG · Wiktionary</small></p><p><a href="fit/">Will It Fit</a><small>SVG · Spatial geometry</small></p><p><a href="first-year-out/">First Year Out</a><small>JavaScript · Cost of living simulation</small></p><a href="https://github.com/michaelyblackwell-sys/fun-builds">All fun builds</a></article></div></section>
 <section class="table"><a class="play2" href="one-too-many/"><h2>One too many</h2><span class="sub"><span>A dinner party game</span></span><span class="seven" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></a></section>
-</main><section class="lab"><h2>Projects by skill</h2><div class="trio"><article><h3>Analytics</h3><p><a href="rent-vs-pay.html">Maryland Rent vs. Pay</a><small>SQL · Python · HUD and BLS</small></p><p><a href="medicare-part-d.html">Medicare Part D</a><small>SQL · Python · CMS Part D</small></p><p><a href="medicaid.html">Medicaid</a><small>SQLite · Python · CMS enrollment</small></p><p><a href="clean-room/">Clean Room</a><small>JavaScript · Data quality · Privacy</small></p></article><article><h3>Business systems</h3><p><a href="ai-rollout.html">AI rollout</a><small>Change management · KPI design</small></p><p><a href="handoff/">The Handoff</a><small>JavaScript · Developer tooling · Local-first</small></p></article><article><h3>Creative coding</h3><p><a href="dummy-book.html">Dummy Book</a><small>JavaScript · PDF generation</small></p><p><a href="root-words.html">Root Words</a><small>JavaScript · SVG · Wiktionary</small></p><p><a href="fit/">Will It Fit</a><small>SVG · Spatial geometry</small></p><p><a href="first-year-out/">First Year Out</a><small>JavaScript · Cost of living simulation</small></p><a href="https://github.com/michaelyblackwell-sys/fun-builds">All fun builds</a></article></div></section>
-<footer class="end"><nav aria-label="Links"><a class="go" href="https://github.com/michaelyblackwell-sys">GitHub</a><a class="go" href="https://www.linkedin.com/in/michael-blackwell-umbc">LinkedIn</a><a class="go" href="Michael_Blackwell_Resume.pdf">Resume</a><a class="go" href="#contact" data-contact>Contact</a><a class="go" href="projects.html">All projects</a></nav><ul class="links"></ul></footer>
+</main><footer class="end"><nav aria-label="Links"><a class="go" href="https://github.com/michaelyblackwell-sys">GitHub</a><a class="go" href="https://www.linkedin.com/in/michael-blackwell-umbc">LinkedIn</a><a class="go" href="Michael_Blackwell_Resume.pdf">Resume</a><a class="go" href="#contact" data-contact>Contact</a><a class="go" href="projects.html">All projects</a></nav><ul class="links"></ul></footer>
 <section id="contact" aria-labelledby="contactTitle">
 <h2 id="contactTitle">Contact me</h2>
 <input aria-label="Email address" value="michaelyblackwell@gmail.com" readonly>
@@ -113,8 +164,37 @@
 </script>
 <script src="assets/data.js?v=22"></script>
 <script src="assets/map.js?v=1"></script>
-<script src="assets/counters.js?v=23"></script>
-<script src="assets/site.js?v=23"></script>
+<script src="assets/counters.js?v=24"></script>
+<script src="assets/site.js?v=24"></script>
 <script src="assets/root-words.js?v=23"></script>
-</body>
+<script>
+(() => {
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ document.querySelectorAll('.exp-carousel').forEach(section=>{
+  const track=section.querySelector('.exp-track'), cards=[...track.children];
+  const prev=section.querySelector('[data-prev]'), next=section.querySelector('[data-next]'), play=section.querySelector('[data-play]'), range=section.querySelector('[data-range]');
+  let paused=reduced.matches, visible=false, hovering=false, focused=false, timer, index=0;
+  const count=()=>matchMedia('(max-width:800px)').matches?1:3;
+  const step=()=>cards[1].offsetLeft-cards[0].offsetLeft;
+  const max=()=>cards.length-count();
+  const update=()=>{index=Math.max(0,Math.min(max(),Math.round(track.scrollLeft/(step()||1))));range.textContent=(index+1)+(count()>1?'–'+(index+count()):'')+' of '+cards.length;};
+  const select=i=>{index=(i+max()+1)%(max()+1);track.scrollTo({left:index*step(),behavior:reduced.matches?'instant':'smooth'});};
+  const reset=()=>{clearInterval(timer);if(!paused&&!hovering&&!focused&&visible&&!document.hidden)timer=setInterval(()=>select(index+1),5000)};
+  const appearance=()=>{play.textContent=paused?'Play':'Pause';play.setAttribute('aria-label',paused?'Play experience carousel':'Pause experience carousel');play.setAttribute('aria-pressed',String(paused));};
+  prev.addEventListener('click',()=>{select(index-1);reset()});
+  next.addEventListener('click',()=>{select(index+1);reset()});
+  play.addEventListener('click',()=>{paused=!paused;appearance();reset()});
+  track.addEventListener('scroll',update,{passive:true});
+  track.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();select(index+(event.key==='ArrowRight'?1:-1));reset()}});
+  section.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovering=true;reset()}});
+  section.addEventListener('pointerleave',()=>{hovering=false;reset()});
+  section.addEventListener('focusin',()=>{focused=true;reset()});
+  section.addEventListener('focusout',e=>{if(!section.contains(e.relatedTarget)){focused=false;reset()}});
+  document.addEventListener('visibilitychange',reset);
+  reduced.addEventListener('change',()=>{if(reduced.matches){paused=true;appearance();reset()}});
+  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;reset()},{threshold:.4}).observe(section);
+  new ResizeObserver(update).observe(track);appearance();update();
+ });
+})();
+</script></body>
 </html>

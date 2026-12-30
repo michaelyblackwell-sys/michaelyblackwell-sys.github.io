@@ -13,7 +13,7 @@ med:()=>{const g=[[92,'66%','More use',1],[32,'22%','New to data',0],[11,'8%','A
 mcd:()=>{const p=[],t=[],S={'Maryland':'MD','District of Columbia':'DC','Virginia':'VA','Pennsylvania':'PA','New Jersey':'NJ','Delaware':'DE','West Virginia':'WV'};PLACES.forEach((q,k)=>{const d=100-q.all[q.all.length-1],x=k*3.5;p.push(...row(x,0,Math.round(d),2,k?0:1));t.push([phone()?S[q.n]:q.n.replace('District of ','District of<br>'),x+.5,q.n[0]==='D'&&!phone()&&q.n!=='Delaware'?-2.45:-1.75]);t.push([`<b>-${d.toFixed(1)}%</b>`,x+.5,Math.ceil(Math.round(d)/2)-.2,'s'])});return{p,r:.44,box:[-1.2,-2.6,23.4,17.6],t,x:[.5,15]}},
 ai:()=>({p:[...row(0,0,40,20,1),...row(0,3.6,340,20,0)],r:.43,box:[-.6,-1.9,24,22.4],t:[['Pilot, 40 reps',-.45,-1.75,'l'],['The other 340 reps',-.45,1.95,'l']],x:[21.6,20.05]}),
 cr:()=>({p:[...row(0,0,19,5,1,1.32),...row(8,0,18,5,0,1.32)],r:.38,box:[-1,-1.4,14.8,8.6],t:[['<b>19</b>Flagged for review',2,5.4],['<b>18</b>Not flagged',10,5.4]],x:[13,6.8]}),
-rw:()=>tree()};
+fit:()=>{const p=[],outline=(x,y,w,h,c)=>[...line(x,y,x+w,y,c),...line(x+w,y,x+w,y+h,c),...line(x+w,y+h,x,y+h,c),...line(x,y+h,x,y,c)];p.push(...line(0,0,24,0,1),...line(0,0,0,19,1),...line(24,0,24,19,1),...line(0,19,15,19,1),...line(21,19,24,19,1),...line(21,19,21,13,1),...line(21,13,15,19,2),...outline(2,2,10,5,3),...outline(15,2,7,8,1),...outline(5,11,6,5,0),...row(15.5,15.2,24,6,2,.8));return {p,r:.27,box:[-1,-2,26,24],t:[['Sofa',7,7.5],['Bed',18.5,10.5],['Table',8,16.4],['Door clearance',18,20,'s']],x:[25,23]}}};
 let dots=[],W=0,H=0,k=1,run=0,now='',picked=-1e4;
 // The word tree: the drawing from the first version of this site, and it grows the way the trees on the Root Words page do, up from the ground.
 const OAK=[['b','M280 196C262 170 214 176 176 160M280 168C300 146 346 152 384 134M281 138C262 116 222 118 190 100M279 112C298 92 334 92 362 74M280 86C268 66 244 62 222 50'],['r','M272 214C262 232 232 238 206 240M288 214C298 232 328 238 354 240'],['k','M277 20L273 120L268 222L292 222L287 120L283 20Z']],BUDS=[['salário',170,158,20],['salario',391,131,-22],['salaris',184,97,24],['salaire',369,71,-24],['salær',216,47,24]];
@@ -36,15 +36,15 @@ a.forEach((d,i)=>{const take=Math.floor((i+1)*f.p.length/N)>Math.floor(i*f.p.len
 plant(f,jump);label(f.t,jump);$('.extra').style.transform=`translate(${Math.min(W-60,f.x[0]-30)}px,${Math.min(H-60,f.x[1]-59)}px)`;
 if(jump||calm){for(const d of dots){[d.x,d.y,d.r]=d.b;d.c=d.n}return draw()}
 const t0=performance.now(),T=1050;const step=n=>{let live=0;for(const d of dots){const u=Math.max(0,Math.min(1,(n-t0)/T*1.32-d.w)),e=1-(1-u)**4;if(u<1)live=1;d.x=d.a[0]+(d.b[0]-d.a[0])*e;d.y=d.a[1]+(d.b[1]-d.a[1])*e-Math.sin(e*Math.PI)*22;d.r=d.a[2]+(d.b[2]-d.a[2])*e;if(u>.4)d.c=d.n}draw();if(live)run=requestAnimationFrame(step)};run=requestAnimationFrame(step)};
-const size=()=>{const w=field.clientWidth,h=field.clientHeight;if(!w||(w===W&&Math.abs(h-H)<2))return;W=w;H=h;k=Math.min(2,devicePixelRatio||1);cv.width=W*k;cv.height=H*k;if(!dots.length)dots=Array.from({length:N},(_,i)=>({x:spread(i)*W,y:-40-spread(i*7)*H*.5,r:6,c:i%3?0:1}));show(now||'rent',!!now&&performance.now()-picked>900)};
+const size=()=>{const w=field.clientWidth,h=field.clientHeight;if(!w||(w===W&&Math.abs(h-H)<2))return;W=w;H=h;k=Math.min(2,devicePixelRatio||1);cv.width=W*k;cv.height=H*k;if(!dots.length)dots=Array.from({length:N},(_,i)=>({x:spread(i)*W,y:-40-spread(i*7)*H*.5,r:6,c:i%3?0:1}));show(now||'cr',!!now&&performance.now()-picked>900)};
 const asks=[...document.querySelectorAll('.asks li')],pause=$('#pause');let auto=!calm,timer=0;
 const pick=li=>{const q=li.dataset.q;asks.forEach(x=>x.classList.toggle('on',x===li));$('.say2 p').innerHTML=li.querySelector('p').innerHTML;$('#openit').href=li.querySelector('a').href;$('#openit').target=li.querySelector('a').target;document.body.dataset.q=q;if(q!==now&&W){picked=performance.now();show(q)}};
 const tell=()=>{pause.textContent=auto?'Pause':'Play them all';pause.hidden=calm};
 const turn=()=>{clearInterval(timer);if(auto&&!phone())timer=setInterval(()=>{if(!document.hidden)pick(asks[(asks.findIndex(x=>x.classList.contains('on'))+1)%asks.length])},5200);tell()};
 const stop=()=>{if(auto){auto=false;turn()}};
-asks.forEach(li=>{const a=li.querySelector('a');a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!phone()){stop();pick(li)}});a.addEventListener('focus',()=>{if(!phone()){stop();pick(li)}})});
+asks.forEach(li=>{const a=li.querySelector('a');a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!phone()){stop();pick(li)}});a.addEventListener('focus',()=>{{stop();pick(li)}})});
 pause.onclick=()=>{auto=!auto;turn()};
 // phones: the picture stays put while the questions scroll past it
-const eye=new IntersectionObserver(es=>{if(phone())for(const e of es)if(e.isIntersecting)pick(e.target)},{rootMargin:'-62% 0px -30% 0px'});asks.forEach(li=>eye.observe(li));
+const eye=new IntersectionObserver(es=>{if(phone())for(const e of es)if(e.isIntersecting)pick(e.target)},{rootMargin:'-36% 0px -49% 0px'});asks.forEach(li=>eye.observe(li));
 pick(asks[0]);const ro=new ResizeObserver(size);ro.observe(field);size();turn();
 }
