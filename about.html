@@ -22,6 +22,13 @@ p{margin:0 0 16px;max-width:44ch}
 figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:4px;aspect-ratio:3/4;object-fit:cover;object-position:center 30%;background:#e5ddcf}figcaption{font-size:14px;margin-top:5px;color:#51564e}
 nav{display:flex;align-items:center;flex-wrap:wrap;gap:6px 20px;margin-top:23px}nav a{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
 .primary{border:1px solid var(--pine);background:var(--pine);color:white;border-radius:999px;padding:4px 17px;text-decoration:none}
+.token-field{position:relative;height:clamp(116px,18vw,156px);margin:0 0 12px;overflow:hidden}
+.token-link{position:absolute;right:10%;top:25%;width:60px;height:60px;display:grid;place-items:center;cursor:pointer;transition:transform .17s ease-out}
+.token-link svg{width:44px;height:50px;overflow:visible;transform-origin:50% 100%;transition:transform .2s ease-out}
+.token-link:hover svg,.token-link:focus-visible svg{transform:scale(1.14)}
+.token-link em{position:absolute;top:100%;left:50%;translate:-50% 0;white-space:nowrap;color:var(--pine);font-size:12px;font-style:normal;font-weight:600;opacity:0;pointer-events:none}
+.token-link:hover em,.token-link:focus-visible em{opacity:1}
+@media(prefers-reduced-motion:reduce){.token-link,.token-link svg{transition:none}}
 footer{font-size:14px;color:#51564e;border-top:1px solid var(--line);padding-top:12px}
 @media(max-width:560px){main{grid-template-columns:1fr;gap:25px;padding-top:34px}figure{max-width:220px}nav{margin-top:15px}body{font-size:17px}}
 </style>
@@ -39,7 +46,77 @@ footer{font-size:14px;color:#51564e;border-top:1px solid var(--line);padding-top
 </section>
 <figure><img src="https://raw.githubusercontent.com/michaelyblackwell-sys/michaelyblackwell-sys/main/assets/Michael_and_Soup.jpg" width="230" height="307" alt="Michael with Soup, a tabby cat resting on his shoulder."><figcaption>Me and Soup.</figcaption></figure>
 </main>
+<div class="token-field">
+<a class="token-link" href="one-too-many/" aria-label="One too many, a dinner party game"><svg viewBox="0 0 100 114" aria-hidden="true"><path d="M50 6a23 23 0 0 1 14 41C67 72 76 86 86 97Q90 108 80 108H20Q10 108 14 97C24 86 33 72 36 47A23 23 0 0 1 50 6Z" fill="#C62F1D" stroke="#171717" stroke-width="4.5" stroke-linejoin="round"/></svg><em aria-hidden="true">One too many</em></a>
+</div>
 <footer>Data analytics · Information systems · Creative software</footer>
 </div>
+<script>
+(() => {
+  const field = document.querySelector('.token-field');
+  const token = field.querySelector('.token-link');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const dodgeDuration = 5000;
+  let started = null;
+  let lastDodge = -Infinity;
+  let timer = 0;
+  let settled = false;
+  let lastPointerType = "";
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  function unlock() {
+    settled = true;
+    field.dataset.state = 'caught';
+    clearTimeout(timer);
+  }
+  function dodge(event) {
+    if (settled || reducedMotion.matches || event.pointerType !== 'mouse') return;
+    const now = performance.now();
+    const box = token.getBoundingClientRect();
+    const distance = Math.hypot(event.clientX - (box.left + box.width / 2), event.clientY - (box.top + box.height / 2));
+    if (distance > 54) return;
+    if (started === null) {
+      started = now;
+      field.dataset.state = 'dodging';
+      timer = setTimeout(unlock, dodgeDuration);
+    }
+    if (now - started >= dodgeDuration) { unlock(); return; }
+    if (now - lastDodge < 105) return;
+    const bounds = field.getBoundingClientRect();
+    const originX = token.offsetLeft;
+    const originY = token.offsetTop;
+    const maxX = Math.max(8, bounds.width - box.width - 8);
+    const maxY = Math.max(8, bounds.height - box.height - 22);
+    const pointerX = event.clientX - bounds.left;
+    const pointerY = event.clientY - bounds.top;
+    const candidates = [8, maxX * .28, maxX * .55, maxX * .80, maxX].flatMap(a =>
+      [8, maxY].map(b => ({x: clamp(a, 8, maxX), y: b})));
+    candidates.sort((a, b) => {
+      const score = c => Math.hypot(c.x + box.width / 2 - pointerX, c.y + box.height / 2 - pointerY);
+      return score(b) - score(a);
+    });
+    const next = candidates[0];
+    token.style.transform = `translate(${next.x - originX}px,${next.y - originY}px)`;
+    lastDodge = now;
+  }
+  field.addEventListener('pointermove', dodge);
+  token.addEventListener('pointerenter', dodge);
+  token.addEventListener('pointerdown', event => { lastPointerType = event.pointerType; });
+  token.addEventListener('click', event => {
+    // Keyboard and touch remain normal links; only an actual mouse has to chase.
+    const pointerType = event.pointerType || lastPointerType;
+    if (event.detail === 0 || pointerType === 'touch' || pointerType === 'pen' || reducedMotion.matches || settled) return;
+    if (started !== null && performance.now() - started >= dodgeDuration) { unlock(); return; }
+    event.preventDefault();
+    if (started === null) {
+      started = performance.now();
+      field.dataset.state = 'dodging';
+      timer = setTimeout(unlock, dodgeDuration);
+    }
+  });
+  addEventListener('resize', () => {
+    token.style.transform = '';
+  });
+})();
+</script>
 </body>
 </html>
