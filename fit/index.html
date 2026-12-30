@@ -7,6 +7,18 @@
 <meta name="claude:search" content="Will it fit: an apartment floor plan tool. Move furniture around a room at true scale and see warnings when a piece overlaps another, blocks a door, covers a window or leaves too little space to walk. Compare the same furniture across several apartments, trace a listing's floor plan picture, and see one product at its real size on screen. Teal board with white floors and flat red, yellow and teal pieces.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
+
+<style>
+#full-version{width:min(440px,calc(100% - 32px));max-height:calc(100% - 32px);box-sizing:border-box;border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--panel);color:var(--ink);box-shadow:0 18px 60px #0006;overflow:auto}
+#full-version::backdrop{background:#102a3299}
+#full-version h2{margin:0 0 8px;font-size:1.55rem;line-height:1.15}
+#full-version p{margin:0 0 14px;line-height:1.5;color:var(--soft)}
+#full-version .upgrade-action{display:block;text-align:center;padding:12px 16px;border-radius:10px;font-weight:600;text-decoration:none;background:var(--field);color:var(--onfield);margin:8px 0}
+#full-version .upgrade-action.secondary{background:var(--box);color:var(--ink);border:1px solid var(--line)}
+#full-version form{margin-top:16px;text-align:center}
+#full-version button{min-height:42px}
+#full-version :focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+</style>
 </head>
 <body>
 <header id="bar">
@@ -30,6 +42,47 @@
 <main id="compare" hidden></main>
 <main id="life" hidden></main>
 <input type="file" id="file" accept="image/*" hidden>
+
+<dialog id="full-version" aria-labelledby="full-version-title" aria-describedby="full-version-copy">
+  <h2 id="full-version-title">Make it your own</h2>
+  <p id="full-version-copy">You can explore the sample apartments and furniture in this demo as much as you like. Creating new rooms, apartments or custom furniture is available in the full version.</p>
+  <p>Get the full download or web app on Patreon, or message me privately for access.</p>
+  <a class="upgrade-action" href="https://www.patreon.com/MBlackwell657/posts/will-it-fit-code-179757933" target="_blank" rel="noopener noreferrer">Get the full version on Patreon</a>
+  <a class="upgrade-action secondary" href="https://www.linkedin.com/in/michael-blackwell-umbc/" target="_blank" rel="noopener noreferrer">Message me privately</a>
+  <form method="dialog"><button type="submit" autofocus>Keep exploring the demo</button></form>
+</dialog>
+<script>
+(() => {
+  const dialog = document.getElementById('full-version');
+  const locked = new Set(['room','own','new','addfloor','copy']);
+  const openFull = (event) => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (!dialog.open) dialog.showModal();
+  };
+  // The public demo alone gates creation. Existing sample layouts, placement, editing
+  // and the Compare and Life Size views continue to use the unmodified full renderer.
+  document.addEventListener('click', event => {
+    const button = event.target.closest?.('#panel button[data-a]');
+    if (button && locked.has(button.dataset.a)) openFull(event);
+  }, true);
+  document.addEventListener('change', event => {
+    const select = event.target;
+    if (select.id !== 'place' || select.value !== '+') return;
+    const selected = select.querySelector('option[selected]');
+    const previous = selected && selected.value !== '+' ? selected :
+      Array.from(select.options).find(option => option.value !== '+');
+    if (previous) select.value = previous.value;
+    openFull(event);
+  }, true);
+  document.addEventListener('keydown', event => {
+    // Let the dialog handle Escape, Tab and keyboard activation, not the underlying app.
+    if (dialog.open) { event.stopImmediatePropagation(); return; }
+    if (event.key === 'Enter' && event.target.closest?.('#panel') &&
+        /^n-/.test(event.target.id || '')) openFull(event);
+  }, true);
+})();
+</script>
 <script src="fit.bundle.js"></script>
 </body>
 </html>
