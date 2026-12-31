@@ -44,3 +44,7 @@
     .lab .project-grid>article>p{min-width:0}
   }
 }
+
+/* Keep the creative showcase heading visually consistent with the other skill headings. */
+.lab .project-grid h3 a[href="creative.html"]{text-decoration:none;font-weight:inherit}
+.lab .project-grid h3 a[href="creative.html"]:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
