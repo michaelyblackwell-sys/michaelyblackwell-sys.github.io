@@ -48,25 +48,4 @@
   }
   standX.addEventListener('input',redrawDesktop);$('cat-hop').addEventListener('click',()=>{if(stand){perched=!perched;redrawDesktop()}});
   $('stand-toggle').addEventListener('click',()=>{stand=!stand;if(!stand)perched=false;redrawDesktop()});redrawDesktop();
-  document.querySelectorAll('[data-rule]').forEach(b=>b.addEventListener('click',()=>{$('glitch-status').textContent=b.dataset.rule==='yes'?'Correct: every answer begins with B.':'Try again: the answers do not all end with S. Look at their beginning.'}));
-  const wager=$('heist-wager'),answers=[...document.querySelectorAll('[data-answer]')];
-  let score=10,used=false,answered=false,lastWrong=false,lockedWager=0;
-  function refreshHeist(message){
-    $('heist-wager-value').textContent=wager.value+' points';
-    wager.disabled=answered||used;
-    answers.forEach(a=>a.disabled=answered);
-    $('heist-rewind').disabled=used||!answered||!lastWrong;
-    $('heist-status').textContent='Score: '+score+' points. '+message;
-  }
-  wager.addEventListener('input',()=>refreshHeist('One rewind available.'));
-  answers.forEach(a=>a.addEventListener('click',()=>{
-    if(answered)return;
-    if(!used)lockedWager=Number(wager.value);
-    lastWrong=a.dataset.answer==='wrong';answered=true;
-    score=10+(lastWrong?-(used?2:1)*lockedWager:lockedWager);
-    refreshHeist(lastWrong?(used?'Wrong again. The penalty doubles.':'Wrong. You may rewind once.'):'Correct! Mercury has the shortest orbital period.');
-  }));
-  $('heist-rewind').addEventListener('click',()=>{if(!used&&answered&&lastWrong){used=true;answered=false;score=10;refreshHeist('Rewound. Try again; a second miss costs double.')}});
-  $('heist-reset').addEventListener('click',()=>{score=10;used=false;answered=false;lastWrong=false;lockedWager=0;wager.value='3';refreshHeist('One rewind available.')});
-  refreshHeist('One rewind available.');
 })();
