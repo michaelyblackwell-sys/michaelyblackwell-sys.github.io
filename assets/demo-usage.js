@@ -1,7 +1,7 @@
 /* Privacy-minimal portfolio analytics: fixed tool + event only. No imported data. */
 (()=>{
   'use strict';
-  const origin='https://michaelyblackwell-sys.github.io',endpoint='https://portfolio-demo-counter.michaelyblackwell.workers.dev/count';
+  const origin='https://michaelyblackwell.com',endpoint='https://portfolio-demo-counter.michaelyblackwell.workers.dev/count';
   const toolByView=Object.freeze({same:'same-page',dry:'dry-run',ripple:'ripple'});
   const tool=toolByView[document.body.dataset.view];
   const events=new Set(['view','import','near_cap_import','export','sample_export','cap_hit']);
