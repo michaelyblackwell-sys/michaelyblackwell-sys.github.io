@@ -1,0 +1,52 @@
+/* Landing-page palette only: closely related teal-blue tones, warm cream ink.
+   Other projects retain their own branding. */
+.home{--ink:#f4ecd8;--g:#265b5b;--chart-empty:#f4ecd8;--chart-accent:#ef906b;--chart-soft:#8fc7c6;background:var(--g);color:var(--ink);transition:background .65s ease}
+.home[data-q=cr]{--g:#265b5b}.home[data-q=rent]{--g:#2d6262}.home[data-q=ai]{--g:#225555}.home[data-q=med]{--g:#2b6060}.home[data-q=mcd]{--g:#204e50}.home[data-q=fit]{--g:#315f60}
+.home .first{color:var(--ink)}
+.home .field canvas{display:block}
+.home .field span{font-weight:500;line-height:1.12;white-space:normal;text-wrap:balance}
+.home .field span b{font-size:1.28em;font-weight:600;line-height:1.08}
+.home .field span.s b{font-size:1.08em;font-variant-numeric:tabular-nums}
+.home .field span{font-variant-numeric:tabular-nums}
+.home .first .btn,.home .extra em{background:var(--ink);color:#204e50}
+.home .asks a:before{border-color:var(--ink)}
+.home .asks .on a:before{background:var(--ink)}
+.home .proof,.home .asks li{border-color:#f4ecd866}
+.home .extra svg{filter:drop-shadow(0 1px 0 #f4ecd8)}
+.home .why{background:#173c3e;color:#f4ecd8}
+.home .lab,.home .end{--ink:#24494a;background:#f3ebd7;color:#24494a}
+.home .table{background:#204e50;color:#f4ecd8}
+.home .table .seven{border-color:#f4ecd8}
+.home .chart-figure,.home .mobile-pawn{display:none}
+@media(max-width:800px){
+ .home .first{padding:20px clamp(16px,5vw,28px) 18px;gap:0}
+ .home .who{order:-2}
+ .home .who h1{font-size:clamp(36px,10vw,58px);line-height:1.06;white-space:normal;height:auto;min-height:1.06em;width:100%;max-width:100%;padding:0 0 4px}
+ .home .who h1 .about-link{height:auto;width:auto;display:inline}
+ .home .who h1:hover,.home .who h1:focus-within{font-size:clamp(36px,10vw,58px)}
+ .home .who h1 .mid,.home .who h1:hover .mid,.home .who h1:focus-within .mid{display:none}
+ .home .who p{padding-top:0;margin-top:9px;font-size:18px}
+ .home .who nav{gap:3px 18px}
+ .home .proof.exp-carousel{order:-1;margin:12px 0 4px}
+ .home .stage2{position:relative;top:auto;z-index:auto;display:block;background:transparent;margin:0}
+ .home.has-inline-charts .stage2{display:none}
+ .home:not(.has-inline-charts) .stage2 .field{height:300px;min-height:0}
+ .home .list{order:1;align-self:stretch}
+ .home .asks{padding:0 0 18px}
+ .home .asks li{position:relative;min-height:0!important;display:block;padding:24px 0 22px;border-bottom:1px solid #f4ecd866;scroll-margin-top:14px}
+ .home .asks a{font-size:clamp(23px,6vw,31px);line-height:1.13;text-decoration-thickness:1.5px;text-underline-offset:4px}
+ .home .asks p{font-size:17px;line-height:1.4;margin:8px 0 12px;max-width:43ch}
+ .home .asks p small{font-size:14px;line-height:1.35;margin-top:4px}
+ .home .project-label{font-size:14px;line-height:1.35;margin:7px 0 0}
+ .home .chart-figure{display:block;width:100%;margin:14px 0 2px;padding:0;min-width:0}
+ .home .chart-figure svg{display:block;width:100%;height:auto;max-height:none;overflow:visible;color:var(--ink)}
+ .home .chart-figure text{font-family:inherit;font-weight:500;fill:currentColor;font-variant-numeric:tabular-nums}
+ .home .chart-figure .numeric{font-weight:600}
+ .home .mobile-pawn{display:inline-flex;align-items:center;gap:10px;width:auto;margin:6px 0 0;text-decoration:none;font-size:14px;min-height:44px}
+ .home .mobile-pawn svg{display:block;width:23px;height:29px}
+ .home .under{display:flex;gap:20px;margin:8px 0 0}
+ .home .under #pause{display:none}
+ .home .under a{font-size:15px}
+ .home .proof .exp-metric{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){.home,.home .stage2{transition:none}}
