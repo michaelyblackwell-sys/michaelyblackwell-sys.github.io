@@ -15,7 +15,7 @@
 .home .extra svg{filter:drop-shadow(0 1px 0 #f4ecd8)}
 .home .why{background:#173c3e;color:#f4ecd8}
 .home .lab,.home .end{--ink:#24494a;background:#f3ebd7;color:#24494a}
-.home .table{background:#204e50;color:#f4ecd8}
+.home .table{background:var(--guest,#C62F1D);color:#fff}
 .home .table .seven{border-color:#f4ecd8}
 .home .chart-figure,.home .mobile-pawn{display:none}
 @media(max-width:800px){
