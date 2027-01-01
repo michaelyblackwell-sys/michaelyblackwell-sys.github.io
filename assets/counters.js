@@ -25,7 +25,7 @@ const p=Array.from({length:60},(_,i)=>[cX,G-(G-top)*i/59,0,1]);return{p,t,x:[cX+
 const spread=i=>((i*137.508)%360)/360; // a steady scatter, the same on every visit
 // Use actual plot dimensions for both positions and label metrics.
 const plot=(q,w,h,small=false)=>{
- const f=PICS[q](small||w<680), [x0,y0,w0,h0]=f.box,pad=small?8:10;
+ const f=PICS[q](small||w<(q==='mcd'?790:680)), [x0,y0,w0,h0]=f.box,pad=small?8:10;
  const bx=Math.min(x0,...f.p.map(d=>d[0]-f.r)),by=Math.min(y0,...f.p.map(d=>d[1]-f.r)),bw=Math.max(x0+w0,...f.p.map(d=>d[0]+f.r))-bx,bh=Math.max(y0+h0,...f.p.map(d=>d[1]+f.r))-by;
  const scale=Math.min((w-pad*2)/bw,(h-pad*2)/bh),ox=(w-bw*scale)/2-bx*scale,oy=(h-bh*scale)/2-by*scale;
  const labelSize=q==='rent'?Math.min(small?13:16,Math.max(10.6,w/49)):

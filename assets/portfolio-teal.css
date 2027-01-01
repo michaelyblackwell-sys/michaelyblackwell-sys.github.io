@@ -50,3 +50,39 @@
  .home .proof .exp-metric{flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){.home,.home .stage2{transition:none}}
+
+/* Approved direction B: Inter with calmer editorial hierarchy. */
+@font-face{font-family:Inter;src:url(Inter.woff) format('woff');font-weight:100 900;font-style:normal;font-display:swap}
+.home{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-weight:400;letter-spacing:-.012em}
+.home :is(button,input,select,.amount input,.pick select,.growform input),.home .exp-carousel .exp-controls button,.home #contact{font-family:inherit}
+.home .who h1{--fs:clamp(30px,4.18vw,76px);--open:min(2.62vw,52px);--row:calc(var(--fs)*1.08);width:100%;max-width:100%;font-weight:400;letter-spacing:-.04em}
+.home .who h1 .mid{font-weight:350}
+.home .who p{font-size:clamp(17px,1.36vw,20px);line-height:1.46;letter-spacing:-.014em}
+.home .who p strong{font-weight:550}
+.home :is(h2,h3){font-weight:500;letter-spacing:-.035em}
+.home .proof .exp-name{font-weight:500;letter-spacing:-.015em}
+.home .proof .exp-metric strong{font-weight:450;letter-spacing:-.045em}
+.home .proof .exp-metric span{font-weight:400}
+.home .exp-controls,.home .exp-carousel .exp-controls button{font-weight:450}
+.home .asks a{font-weight:450;letter-spacing:-.026em;line-height:1.16}
+.home .asks .on a,.home .asks a:after{font-weight:550}
+.home .project-label{font-weight:400;letter-spacing:-.01em}
+.home .say2 p,.home .why p{font-weight:450}
+.home .say2 small,.home .asks small,.home .note{font-weight:400}
+.home .field span,.home .chart-figure text{font-weight:450}
+.home .field span b,.home .chart-figure .numeric{font-weight:550}
+.home .lab :is(strong,h3,output){font-weight:500}
+.home .lab a,.home .lab button,.home .go,.home .under a,.home .under button,.home .btn,.home .extra em,.home .exp-role{font-weight:500}
+.home .table h2{font-weight:450}
+.home .table .sub,.home .mobile-pawn{font-weight:450}
+.home a,.home a:hover,.home .go,.home .lab a,.home .lab button,.home .under a,.home .under button,.home .asks a,.home .asks a:hover,.home .exp-carousel .exp-controls button[data-play],.home .table a:hover h2{ text-decoration-thickness:1px;text-underline-offset:4px }
+.home .field span,.home .chart-figure text{letter-spacing:-.015em}
+@media(max-width:800px){
+ .home .who h1,.home .who h1:hover,.home .who h1:focus-within{font-size:clamp(29px,9.2vw,54px);line-height:1.08;height:auto;letter-spacing:-.045em}
+ .home .who p{font-size:17px;line-height:1.45}
+ .home .asks a{font-size:clamp(22px,5.8vw,30px);line-height:1.2}
+ .home .asks a,.home .asks a:hover{font-weight:500;text-decoration-thickness:1px;text-underline-offset:4px}
+ .home .asks p{font-weight:400}
+ .home .chart-figure text{letter-spacing:-.025em}
+ .home .proof .exp-metric strong{font-weight:450}
+}
