@@ -27,13 +27,13 @@ const spread=i=>((i*137.508)%360)/360; // a steady scatter, the same on every vi
 const plot=(q,w,h,small=false)=>{
  const f=PICS[q](small||w<(q==='mcd'?790:680)), [x0,y0,w0,h0]=f.box,pad=small?8:10;
  const bx=Math.min(x0,...f.p.map(d=>d[0]-f.r)),by=Math.min(y0,...f.p.map(d=>d[1]-f.r)),bw=Math.max(x0+w0,...f.p.map(d=>d[0]+f.r))-bx,bh=Math.max(y0+h0,...f.p.map(d=>d[1]+f.r))-by;
- const scale=Math.min((w-pad*2)/bw,(h-pad*2)/bh),ox=(w-bw*scale)/2-bx*scale,oy=(h-bh*scale)/2-by*scale;
+ const scale=Math.min((w-pad*2)/bw,(h-(q==='rent'?54:pad*2))/bh),ox=(w-bw*scale)/2-bx*scale,oy=(h-bh*scale)/2-by*scale;
  const labelSize=q==='rent'?Math.min(small?13:16,Math.max(10.6,w/49)):
  q==='mcd'?Math.min(small?12:17,Math.max(10.8,scale*.67)):
  q==='ai'?Math.min(small?14:20,Math.max(11,scale*.78)):
  Math.min(small?14:20,Math.max(11,scale*.72));
- const maxWidth=q==='mcd'?3.25*scale:q==='med'?7.1*scale:q==='cr'?6.3*scale:Math.min(w-16,scale*11);
- return{p:f.p.slice(0,N).map(([x,y,c])=>[ox+x*scale,oy+y*scale,f.r*scale,c]),t:f.t.map(([h,x,y,a])=>[h,ox+x*scale,oy+y*scale,a,null,labelSize,maxWidth]),x:[ox+f.x[0]*scale,oy+f.x[1]*scale]};
+ const maxWidth=q==='rent'?Math.min(w-16,Math.max(155,w*.54)):q==='mcd'?3.25*scale:q==='med'?7.1*scale:q==='cr'?6.3*scale:Math.min(w-16,scale*11);
+ const dots=f.p.slice(0,N).map(([x,y,c])=>[ox+x*scale,oy+y*scale,f.r*scale,c]);const top=Math.min(...dots.map(d=>d[1]-d[2])),bottom=Math.max(...dots.map(d=>d[1]+d[2]));return{p:dots,t:f.t.map(([h,x,y,a])=>[h,ox+x*scale,q==='rent'?(y<0?Math.max(2,top-labelSize*1.25-4):bottom+4):oy+y*scale,a,null,labelSize,maxWidth]),x:[ox+f.x[0]*scale,oy+f.x[1]*scale]};
 };
 const layout=q=>{const f=plot(q,Math.max(200,W-66),H,phone());if(W>260)f.x=[W-32,Math.max(60,Math.min(H-4,f.x[1]))];return f};
 const COL=['transparent',INK,'#ef906b','#8fc7c6'];
