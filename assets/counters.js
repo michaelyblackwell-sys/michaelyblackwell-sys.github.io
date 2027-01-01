@@ -8,7 +8,7 @@ const line=(x1,y1,x2,y2,c,step=.62)=>{const n=Math.max(1,Math.round(Math.hypot(x
 const ring=(x,y,r,c,n)=>Array.from({length:n},(_,i)=>[x+r*Math.cos(i/n*6.2832),y+r*Math.sin(i/n*6.2832),c]);
 // Each picture: p = [x, y, colour (0 white, 1 ink, 2 red, 3 blue)], r = counter size, box = its frame, t = labels [html, x, y, align], x = the spot the uninvited guest stands on
 const PICS={
-rent:(small=phone())=>small?{p:MAP_SMALL,r:.45*MAPSTEP_SMALL,box:[0,-46,868,500],t:[['Garrett, Allegany, Washington',-6,-62,'l'],['Somerset',660,432,'r']],x:[375,440]}:({p:MAP,r:.45*MAPSTEP,box:[0,-26,868,470],t:[['Garrett',0,-30,'l'],['Allegany',108,-30,'l'],['Washington',228,-30,'l'],['Somerset',668,440,'r']],x:[420,440]}),
+rent:(small=phone())=>small?{p:MAP_SMALL,r:.45*MAPSTEP_SMALL,box:[0,-46,868,500],t:[['Garrett, Allegany, Washington',-6,-50,'l'],['Somerset',660,432,'r']],x:[375,440]}:({p:MAP,r:.45*MAPSTEP,box:[0,-26,868,470],t:[['Garrett',0,-30,'l'],['Allegany',108,-30,'l'],['Washington',228,-30,'l'],['Somerset',668,440,'r']],x:[420,440]}),
 med:()=>{const g=[[92,'66%','More use',1],[32,'22%','New to data',0],[11,'8%','A mix',0],[5,'4%','Higher prices',0]],p=[],t=[];g.forEach(([n,a,b,c],k)=>{const x=k*7.6;p.push(...row(x,15,n,6,c,-1));t.push([`<b>${a}</b>${b}`,x+2.5,16.0])});return{p,r:.44,box:[-.9,-.8,29.0,20.2],t,x:[24.8,14.5]}},
 mcd:(small=phone())=>{const p=[],t=[],S={'Maryland':'MD','District of Columbia':'DC','Virginia':'VA','Pennsylvania':'PA','New Jersey':'NJ','Delaware':'DE','West Virginia':'WV'};PLACES.forEach((q,k)=>{const d=100-q.all[q.all.length-1],x=k*3.5;p.push(...row(x,0,Math.round(d),2,k?0:1));t.push([small?S[q.n]:q.n.replace('District of ','District of<br>'),x+.5,q.n==='District of Columbia'&&!small?-2.65:-2.08]);t.push([`<b>-${d.toFixed(1)}%</b>`,x+.5,14.25,'s'])});return{p,r:.44,box:[-1.45,-3,23.9,19.1],t,x:[.5,15.6]}},
 ai:()=>({p:[...row(0,0,40,20,1),...row(0,4.4,340,20,0)],r:.43,box:[-.7,-2.4,23,24.4],t:[['Pilot, 40 reps',-.45,-2.05,'l'],['The other 340 reps',-.45,2.1,'l']],x:[21.6,20.8]}),
@@ -35,7 +35,7 @@ const plot=(q,w,h,small=false)=>{
  const maxWidth=q==='mcd'?3.25*scale:q==='med'?7.1*scale:q==='cr'?6.3*scale:Math.min(w-16,scale*11);
  return{p:f.p.slice(0,N).map(([x,y,c])=>[ox+x*scale,oy+y*scale,f.r*scale,c]),t:f.t.map(([h,x,y,a])=>[h,ox+x*scale,oy+y*scale,a,null,labelSize,maxWidth]),x:[ox+f.x[0]*scale,oy+f.x[1]*scale]};
 };
-const layout=q=>plot(q,W,H,phone());
+const layout=q=>{const f=plot(q,Math.max(200,W-66),H,phone());if(W>260)f.x=[W-32,Math.max(60,Math.min(H-4,f.x[1]))];return f};
 const COL=['transparent',INK,'#ef906b','#8fc7c6'];
 const visualRadius=r=>Math.max(0,r*.91);
 const visualStroke=r=>Math.min(1.6,Math.max(.55,r*.22));
