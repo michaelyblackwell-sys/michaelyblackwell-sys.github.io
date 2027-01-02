@@ -71,3 +71,6 @@ input[type=range]{padding:0;accent-color:var(--red);border:0;background:none}
 @media(max-width:380px){h1{display:none}}
 
 @media(max-width:860px){#bar{flex-wrap:wrap}#bar #saved:not(:empty){display:block;flex-basis:100%;order:5;font-size:14px}#backup{font-size:14px;padding:6px}}
+
+/* Readable closest-surface measurement */
+.nearline{stroke:var(--red,#c62f1d);fill:none;stroke-dasharray:4 2}.neardot{fill:var(--red,#c62f1d);stroke:none}.neartxt{fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-linejoin:round;text-anchor:middle;font-weight:700}.near-readout{font-size:14px;margin:8px 0;padding:7px 9px;border:1px solid var(--line);border-radius:7px}.fit-evidence p{font-size:13px;line-height:1.5}
