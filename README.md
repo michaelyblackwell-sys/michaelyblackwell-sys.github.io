@@ -14,8 +14,9 @@ The source of Michael Blackwell's portfolio site. Plain HTML, CSS and JavaScript
 
 Run `python3 scripts/refresh.py ../maryland-rent-vs-pay ../medicare-part-d-drug-spending ../maryland-medicaid-eligibility` after rebuilding the three analysis exports. The script keeps local outlines and tax brackets. Review those whenever the tax year changes. Run `node tests/check.js` before deploying.
 
-Each project loads its own script. The full comic app in book/ is a static build of Dummy Book. The floor planner lives in fit/. Keep the public resume limited to professional contact links; verify all PDF link annotations and the evidence behind every project metric. Public Clean Room and Will It Fit are restricted demonstration builds; never deploy their private full source editions to this repository.
+Each project loads its own script. The full comic app in book/ is a static build of Dummy Book. Comic Panels is a separate native Mac editor case study at comic-panels.html (the original app release was named Comic Pages). The floor planner lives in fit/. Keep the public resume limited to professional contact links; verify all PDF link annotations and the evidence behind every project metric. Public Clean Room and Will It Fit are restricted demonstration builds; never deploy their private full source editions to this repository.
 
 ## Evidence and project versions
 
 Project pages describe inputs, verification and limitations. The public Clean Room demo uses entirely fictional sample data; the 39-test result refers to the full private edition. Will It Fit's public demo passes 4,774 geometry assertions against its actual bundled engine (`node tests/fit-public.test.cjs`); private creation and restoration functions remain excluded. Analysis source repositories publish data provenance and query outputs. Fictional simulations are not reported as realized business impact.
+
