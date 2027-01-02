@@ -76,19 +76,18 @@ footer{font-size:14px;color:#51564e;border-top:1px solid var(--line);padding-top
   let lastDodge = -Infinity;
   let timer = 0;
   let settled = false;
-  let lastPointerType = "";
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
   function unlock() {
     settled = true;
     field.dataset.state = 'caught';
     clearTimeout(timer);
   }
-  function dodge(event) {
-    if (settled || reducedMotion.matches || event.pointerType !== 'mouse') return;
+  function dodge(event, fromClick = false) {
+    if (settled || reducedMotion.matches || (!fromClick && event.pointerType !== 'mouse')) return;
     const now = performance.now();
     const box = token.getBoundingClientRect();
     const distance = Math.hypot(event.clientX - (box.left + box.width / 2), event.clientY - (box.top + box.height / 2));
-    if (distance > 54) return;
+    if (!fromClick && distance > 54) return;
     if (started === null) {
       started = now;
       field.dataset.state = 'dodging';
@@ -120,20 +119,15 @@ footer{font-size:14px;color:#51564e;border-top:1px solid var(--line);padding-top
     token.style.transform = `translate(${Math.round(next.x - originX)}px,${Math.round(next.y - originY)}px)`;
     lastDodge = now;
   }
-  field.addEventListener('pointermove', dodge);
-  token.addEventListener('pointerenter', dodge);
-  token.addEventListener('pointerdown', event => { lastPointerType = event.pointerType; });
+  field.addEventListener('pointermove', event => dodge(event));
+  token.addEventListener('pointerenter', event => dodge(event));
   token.addEventListener('click', event => {
-    // Keyboard and touch remain normal links; only an actual mouse has to chase.
-    const pointerType = event.pointerType || lastPointerType;
-    if (event.detail === 0 || pointerType === 'touch' || pointerType === 'pen' || reducedMotion.matches || settled) return;
+    // A completed tap or mouse click dodges; no pointerdown handler steals scrolling.
+    // Keyboard activation and reduced-motion visitors keep a normal accessible link.
+    if (event.detail === 0 || reducedMotion.matches || settled) return;
     if (started !== null && performance.now() - started >= dodgeDuration) { unlock(); return; }
     event.preventDefault();
-    if (started === null) {
-      started = performance.now();
-      field.dataset.state = 'dodging';
-      timer = setTimeout(unlock, dodgeDuration);
-    }
+    dodge(event, true);
   });
   addEventListener('resize', () => {
     token.style.transform = '';
